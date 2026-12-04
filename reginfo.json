@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "note": "注册码表：本机一个码只能注册一个账号；新码找张轶尘加",
+  "tokens": [
+    {
+      "token": "GUMI-6974A05E",
+      "label": "首发码1"
+    },
+    {
+      "token": "GUMI-BBC80E89",
+      "label": "首发码2"
+    },
+    {
+      "token": "GUMI-21AAE63C",
+      "label": "首发码3"
+    },
+    {
+      "token": "GUMI-56F57536",
+      "label": "首发码4"
+    },
+    {
+      "token": "GUMI-CAC6EB9D",
+      "label": "首发码5"
+    }
+  ]
+}
