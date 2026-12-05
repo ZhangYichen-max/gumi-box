@@ -1,6 +1,6 @@
 {
-  "versionCode": 23,
-  "versionName": "1.4.8",
-  "apk": "GumiAuth-1.4.8.apk",
-  "changelog": "新增注册功能：凭注册码手动注册账号，本机账号可离线登录、全家桶通用。"
+  "versionCode": 24,
+  "versionName": "1.4.9",
+  "apk": "GumiAuth-1.4.9.apk",
+  "changelog": "注册改为 GitHub Token 写仓库制：输入有 gumi-box 写权限的 Token，账号直接写入 usrinfo.json 全设备通用；注册码机制已移除。"
 }
