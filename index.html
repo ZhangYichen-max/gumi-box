@@ -3,28 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZhangYichen — Pages 测试页</title>
+<title>张轶尘的网页</title>
 <style>
+  *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
        background:linear-gradient(135deg,#0d1f12 0%,#122b1a 60%,#0d1f12 100%);
        font-family:-apple-system,"Segoe UI",sans-serif;color:#e8f5ec;text-align:center}
+  #loginBtn{position:fixed;top:18px;right:20px;padding:8px 20px;border-radius:99px;cursor:pointer;
+    background:#3fae6a22;border:1px solid #3fae6a66;color:#7ee2a8;font-size:14px;
+    font-family:inherit;transition:background .2s;z-index:10}
+  #loginBtn:hover{background:#3fae6a3a}
   .card{padding:48px 40px;border:1px solid #3fae6a55;border-radius:16px;
         background:#0a170ecc;box-shadow:0 0 40px #3fae6a22;max-width:520px}
-  h1{margin:0 0 8px;font-size:28px;color:#7ee2a8}
   .leaf{font-size:40px}
+  h1{margin:8px 0 4px;font-size:26px;color:#7ee2a8}
   p{margin:6px 0;color:#b9d9c4;line-height:1.7}
   .ok{display:inline-block;margin-top:16px;padding:6px 16px;border-radius:99px;
       background:#3fae6a22;border:1px solid #3fae6a66;color:#7ee2a8;font-size:14px}
-  code{color:#7ee2a8;background:#3fae6a15;padding:2px 6px;border-radius:4px}
+  #modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+    background:#000a;z-index:20}
+  .mbox{background:#0a170e;border:1px solid #3fae6a55;border-radius:14px;padding:30px 32px;width:300px;text-align:left}
+  .mbox h3{margin:0 0 14px;color:#7ee2a8;text-align:center}
+  .mbox input{width:100%;margin:6px 0;padding:9px 12px;border-radius:8px;border:1px solid #3fae6a55;
+    background:#122b1a;color:#e8f5ec;font-family:inherit;font-size:14px}
+  .mbox button{width:100%;margin-top:12px;padding:9px;border-radius:8px;border:none;cursor:pointer;
+    background:#3fae6a;color:#0d1f12;font-weight:bold;font-size:14px;font-family:inherit}
+  .mbox .err{color:#ff8a8a;font-size:13px;text-align:center;min-height:18px;margin-top:8px}
+  .mbox .close{background:none;border:none;color:#8fae9b;font-weight:normal;margin-top:4px;font-size:13px}
 </style>
 </head>
 <body>
+<button id="loginBtn" onclick="openModal()">登录</button>
 <div class="card">
   <div class="leaf">🍃</div>
-  <h1>zhangyichen.asia</h1>
-  <p>GitHub Pages 自定义域名测试页</p>
-  <p>部署自仓库 <code>ZhangYichen-max/gumi-box</code></p>
-  <span class="ok">✓ Pages is alive</span>
+  <h1>张轶尘的网页</h1>
+  <p>Music · Code · Life</p>
+  <span class="ok">✓ 站点运行中</span>
 </div>
+<div id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="mbox">
+    <h3>账号登录</h3>
+    <input id="u" placeholder="账号" autocomplete="off">
+    <input id="p" type="password" placeholder="密码">
+    <div class="err" id="err"></div>
+    <button onclick="doLogin()">登录</button>
+    <button class="close" onclick="closeModal()">取消</button>
+  </div>
+</div>
+<script>
+const KEY='zyc_login';
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)render(s)}catch(e){}
+function render(s){const b=document.getElementById('loginBtn');
+  b.textContent=s.username+' · '+s.points+' 积分';b.onclick=()=>{if(confirm('退出登录？')){localStorage.removeItem(KEY);location.reload()}}}
+function openModal(){document.getElementById('err').textContent='';document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+async function doLogin(){
+  const u=document.getElementById('u').value.trim(),p=document.getElementById('p').value;
+  if(!u||!p){document.getElementById('err').textContent='请输入账号和密码';return}
+  try{
+    const d=await (await fetch('usrinformation.json?t='+Date.now())).json();
+    const user=(d.users||[]).find(x=>x.username===u&&x.password===p);
+    if(!user){document.getElementById('err').textContent='账号或密码错误';return}
+    const s={username:user.username,points:user.points};
+    localStorage.setItem(KEY,JSON.stringify(s));render(s);closeModal();
+  }catch(e){document.getElementById('err').textContent='加载用户数据失败'}
+}
+</script>
 </body>
 </html>
