@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — 页面走丢了</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:linear-gradient(135deg,#0d1f12 0%,#122b1a 60%,#0d1f12 100%);
+       font-family:-apple-system,"Segoe UI",sans-serif;color:#e8f5ec;text-align:center}
+  .card{padding:48px 40px;border:1px solid #3fae6a55;border-radius:16px;
+        background:#0a170ecc;box-shadow:0 0 40px #3fae6a22;max-width:520px}
+  h1{margin:0 0 4px;font-size:56px;color:#7ee2a8;letter-spacing:4px}
+  h2{margin:0 0 16px;font-size:17px;font-weight:normal;color:#b9d9c4}
+  p{margin:6px 0;color:#8fae9b;line-height:1.7;font-size:14px}
+  a{display:inline-block;margin-top:18px;padding:8px 20px;border-radius:99px;
+    background:#3fae6a22;border:1px solid #3fae6a66;color:#7ee2a8;
+    text-decoration:none;font-size:14px;transition:background .2s}
+  a:hover{background:#3fae6a3a}
+  .glitch{animation:flick 3s infinite}
+  @keyframes flick{0%,93%,97%,100%{opacity:1}95%{opacity:.3}}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 class="glitch">404</h1>
+  <h2>这页的回响消散在镜像里了</h2>
+  <p>The page you're looking for doesn't exist.</p>
+  <p>你要找的页面不存在，或者已被移走。</p>
+  <a href="/">← 回到首页</a>
+</div>
+</body>
+</html>
