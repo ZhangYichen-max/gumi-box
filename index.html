@@ -6,20 +6,32 @@
 <title>张轶尘的网页</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:linear-gradient(135deg,#0d1f12 0%,#122b1a 60%,#0d1f12 100%);
-       font-family:-apple-system,"Segoe UI",sans-serif;color:#e8f5ec;text-align:center}
+  body{margin:0;min-height:100vh;background:linear-gradient(135deg,#0d1f12 0%,#122b1a 60%,#0d1f12 100%);
+       font-family:-apple-system,"Segoe UI",sans-serif;color:#e8f5ec}
   #loginBtn{position:fixed;top:18px;right:20px;padding:8px 20px;border-radius:99px;cursor:pointer;
     background:#3fae6a22;border:1px solid #3fae6a66;color:#7ee2a8;font-size:14px;
     font-family:inherit;transition:background .2s;z-index:10}
   #loginBtn:hover{background:#3fae6a3a}
-  .card{padding:48px 40px;border:1px solid #3fae6a55;border-radius:16px;
-        background:#0a170ecc;box-shadow:0 0 40px #3fae6a22;max-width:520px}
+  .hero{text-align:center;padding:64px 20px 40px}
   .leaf{font-size:40px}
   h1{margin:8px 0 4px;font-size:26px;color:#7ee2a8}
-  p{margin:6px 0;color:#b9d9c4;line-height:1.7}
+  .hero p{margin:6px 0;color:#b9d9c4}
   .ok{display:inline-block;margin-top:16px;padding:6px 16px;border-radius:99px;
       background:#3fae6a22;border:1px solid #3fae6a66;color:#7ee2a8;font-size:14px}
+  .boards{max-width:760px;margin:0 auto;padding:0 20px 60px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .board{border:1px solid #3fae6a55;border-radius:16px;background:#0a170ecc;
+    box-shadow:0 0 40px #3fae6a1a;padding:28px 26px;text-align:left;transition:transform .2s,border-color .2s}
+  .board:hover{transform:translateY(-3px);border-color:#3fae6a99}
+  .board .icon{font-size:34px}
+  .board h2{margin:10px 0 4px;font-size:20px;color:#7ee2a8}
+  .board .sub{margin:0 0 14px;color:#8fae9b;font-size:13px}
+  .board ul{list-style:none;margin:0;padding:0}
+  .board li{padding:7px 0;border-top:1px solid #3fae6a22;font-size:14px;color:#b9d9c4}
+  .board li:first-child{border-top:none}
+  .board li a{color:#b9d9c4;text-decoration:none;transition:color .15s}
+  .board li a:hover{color:#7ee2a8}
+  .board li .tag{float:right;font-size:12px;color:#5f8f74}
   #modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
     background:#000a;z-index:20}
   .mbox{background:#0a170e;border:1px solid #3fae6a55;border-radius:14px;padding:30px 32px;width:300px;text-align:left}
@@ -34,11 +46,33 @@
 </head>
 <body>
 <button id="loginBtn" onclick="openModal()">登录</button>
-<div class="card">
+<div class="hero">
   <div class="leaf">🍃</div>
   <h1>张轶尘的网页</h1>
   <p>Music · Code · Life</p>
   <span class="ok">✓ 站点运行中</span>
+</div>
+<div class="boards">
+  <div class="board">
+    <div class="icon">📚</div>
+    <h2>学习板块</h2>
+    <p class="sub">笔记 · 资源 · 计划</p>
+    <ul>
+      <li><a href="#" onclick="soon();return false">学科笔记</a><span class="tag">整理中</span></li>
+      <li><a href="#" onclick="soon();return false">学习资源</a><span class="tag">整理中</span></li>
+      <li><a href="#" onclick="soon();return false">目标与计划</a><span class="tag">整理中</span></li>
+    </ul>
+  </div>
+  <div class="board">
+    <div class="icon">🎤</div>
+    <h2>Vocaloid 板块</h2>
+    <p class="sub">作品 · 工程 · 折腾记录</p>
+    <ul>
+      <li><a href="#" onclick="soon();return false">作品《散步》</a><span class="tag">92 BPM</span></li>
+      <li><a href="#" onclick="soon();return false">《ECHO》翻配</a><span class="tag">制作中</span></li>
+      <li><a href="#" onclick="soon();return false">调声与工程笔记</a><span class="tag">整理中</span></li>
+    </ul>
+  </div>
 </div>
 <div id="modal" onclick="if(event.target===this)closeModal()">
   <div class="mbox">
@@ -57,6 +91,7 @@ function render(s){const b=document.getElementById('loginBtn');
   b.textContent=s.username+' · '+s.points+' 积分';b.onclick=()=>{if(confirm('退出登录？')){localStorage.removeItem(KEY);location.reload()}}}
 function openModal(){document.getElementById('err').textContent='';document.getElementById('modal').style.display='flex'}
 function closeModal(){document.getElementById('modal').style.display='none'}
+function soon(){alert('这个页面还在施工中 🚧')}
 async function doLogin(){
   const u=document.getElementById('u').value.trim(),p=document.getElementById('p').value;
   if(!u||!p){document.getElementById('err').textContent='请输入账号和密码';return}
