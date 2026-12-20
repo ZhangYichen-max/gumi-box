@@ -36,6 +36,8 @@
   .board{border:1px solid var(--border);border-radius:16px;background:var(--card);
     box-shadow:var(--shadow);padding:28px 26px;text-align:left;transition:transform .2s,border-color .2s}
   .board:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .boardlink{text-decoration:none;color:inherit;display:block}
+  .go{margin:14px 0 0;color:var(--accent);font-size:14px;font-weight:bold}
   .board .icon{font-size:34px}
   .board h2{margin:10px 0 4px;font-size:20px;color:var(--title)}
   .board .sub{margin:0 0 14px;color:var(--muted);font-size:13px}
@@ -69,16 +71,12 @@
   <span class="ok">✓ 站点运行中</span>
 </div>
 <div class="boards">
-  <div class="board">
+  <a class="board boardlink" href="study.html">
     <div class="icon">📚</div>
     <h2>学习板块</h2>
     <p class="sub">笔记 · 资源 · 计划</p>
-    <ul>
-      <li><a href="study.html">学科笔记</a><span class="tag">整理中</span></li>
-      <li><a href="study.html">学习资源</a><span class="tag">整理中</span></li>
-      <li><a href="study.html">目标与计划</a><span class="tag">整理中</span></li>
-    </ul>
-  </div>
+    <p class="go">进入板块 →</p>
+  </a>
   <div class="board">
     <div class="icon">🎤</div>
     <h2>Vocaloid 板块</h2>
