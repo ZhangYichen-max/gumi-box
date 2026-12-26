@@ -1,142 +1,165 @@
 <!DOCTYPE html>
-<html lang="zh" data-theme="light">
+<html lang="zh">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
 <title>2D Minecraft — 张轶尘的网页</title>
-<script>document.documentElement.setAttribute('data-theme',(/(?:^|;\s*)theme=(light|dark)/.exec(document.cookie)||[,'light'])[1])</script>
 <style>
-:root,[data-theme="light"]{--hud:#1a3326cc;--hudtext:#fff;--border:#3fae6a66}
-[data-theme="dark"]{--hud:#0a170ecc;--hudtext:#e8f5ec;--border:#3fae6a55}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,sans-serif;background:#87ceeb;touch-action:none;user-select:none}
-#game{position:fixed;inset:0}
-canvas{display:block;image-rendering:pixelated}
-#topbar{position:fixed;top:10px;right:12px;display:flex;gap:8px;z-index:30}
-.tbtn{padding:7px 14px;border-radius:99px;cursor:pointer;font-size:13px;background:#ffffffcc;border:1px solid var(--border);color:#2e8b57;font-family:inherit;text-decoration:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:sans-serif;background:#87ceeb;touch-action:none;-webkit-user-select:none;user-select:none}
+#game{position:fixed;top:0;left:0;right:0;bottom:0}
+canvas{display:block}
+#topbar{position:fixed;top:10px;right:12px;z-index:30}
+.tbtn{padding:7px 14px;border-radius:99px;font-size:13px;background:rgba(255,255,255,.8);border:1px solid #3fae6a;color:#2e8b57;text-decoration:none;display:inline-block}
 #hearts{position:fixed;top:12px;left:14px;font-size:18px;letter-spacing:2px;text-shadow:0 1px 2px #000;z-index:20}
 #info{position:fixed;top:44px;left:14px;color:#fff;font-size:12px;text-shadow:0 1px 2px #000;z-index:20}
-#hotbar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:25}
-.hslot{width:46px;height:46px;border:2px solid #ffffff88;border-radius:6px;background:#00000066;position:relative;cursor:pointer}
-.hslot.sel{border-color:#7ee2a8;box-shadow:0 0 0 2px #7ee2a866}
-.hslot .n{position:absolute;right:3px;bottom:1px;font-size:11px;font-weight:bold;color:#fff;text-shadow:0 1px 1px #000}
-#ctrl{position:fixed;bottom:70px;left:12px;display:none;gap:10px;z-index:25}
-#ctrl button{width:58px;height:58px;border-radius:50%;border:2px solid #ffffffaa;background:#00000055;color:#fff;font-size:20px}
-#jump{position:fixed;bottom:70px;right:12px;width:64px;height:64px;border-radius:50%;border:2px solid #ffffffaa;background:#00000055;color:#fff;font-size:20px;display:none;z-index:25}
-#death{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#c0392b99;z-index:40;color:#fff;text-align:center}
-#death button{margin-top:14px;padding:10px 26px;border:none;border-radius:8px;background:#fff;color:#c0392b;font-weight:bold;font-size:15px;cursor:pointer}
-@media (pointer:coarse){#ctrl,#jump{display:flex}}
-</style></head><body>
+#hotbar{position:fixed;bottom:12px;left:50%;margin-left:-161px;display:flex;z-index:25}
+.hslot{width:44px;height:44px;border:2px solid rgba(255,255,255,.5);border-radius:6px;background:rgba(0,0,0,.4);position:relative;cursor:pointer;margin-right:2px}
+.hslot.sel{border-color:#7ee2a8}
+.hslot .sw{width:28px;height:28px;margin:5px;border-radius:3px}
+.hslot .n{position:absolute;right:3px;bottom:1px;font-size:11px;font-weight:bold;color:#fff}
+#ctrl{position:fixed;bottom:70px;left:12px;display:none;z-index:25}
+#ctrl button,#jump{width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.35);color:#fff;font-size:20px}
+#jump{position:fixed;bottom:70px;right:12px;width:64px;height:64px;display:none;z-index:25}
+#errbox{position:fixed;top:0;left:0;right:0;background:#c0392b;color:#fff;font-size:12px;padding:4px 8px;z-index:99;display:none;white-space:pre-wrap}
+#death{position:fixed;top:0;left:0;right:0;bottom:0;display:none;background:rgba(192,57,43,.6);z-index:40;color:#fff;text-align:center}
+#death button{margin-top:14px;padding:10px 26px;border:none;border-radius:8px;background:#fff;color:#c0392b;font-weight:bold;font-size:15px}
+.touch-ui #ctrl{display:block}.touch-ui #jump{display:block}
+</style>
+</head>
+<body>
+<div id="errbox"></div>
 <div id="game"><canvas id="cv"></canvas></div>
-<div id="topbar"><button id="themeBtn" class="tbtn" onclick="toggleTheme()">🌙</button><a class="tbtn" href="games.html">← 板块</a></div>
+<div id="topbar"><a class="tbtn" href="games.html">← 板块</a></div>
 <div id="hearts"></div><div id="info"></div><div id="hotbar"></div>
-<div id="ctrl"><button id="bl">◀</button><button id="br">▶</button></div>
+<div id="ctrl"><button id="bl">◀</button> <button id="br">▶</button></div>
 <button id="jump">⤒</button>
-<div id="death"><div><h2 style="margin:0">你死了！</h2><button onclick="respawn()">重生</button></div></div>
-<script src="theme.js"></script>
+<div id="death"><div style="margin-top:40vh"><h2>你死了！</h2><button onclick="respawn()">重生</button></div></div>
 <script>
+window.onerror=function(msg,src,line){var b=document.getElementById('errbox');
+ b.style.display='block';b.textContent='ERR: '+msg+' @'+line;return false};
+(function(){
 'use strict';
+/* 触屏设备检测 */
+var IS_TOUCH=('ontouchstart' in window)||('maxTouchPoints' in navigator&&navigator.maxTouchPoints>0);
+if(IS_TOUCH)document.body.className+=' touch-ui';
 /* ============ 世界 ============ */
-const W=240,H=80,S=28;
-const grid=new Uint8Array(W*H);
-const BK={0:null,1:['#7ac74f','#5a9e3a','草',.35],2:['#8b6d4b','#6d5338','泥土',.4],
- 3:['#8a8a8a','#6e6e6e','石头',1.1],4:['#9c7b4a','#7a5f39','木头',.75],
- 5:['#3f9e4d','#2e7a3a','树叶',.15],6:['#d8c98a','#b5a765','沙子',.3],7:['#aee4f0','#67c3d6','玻璃',.25]};
-const g=(x,y)=>(x<0||x>=W||y<0||y>=H)?3:grid[y*W+x];
-const sg=(x,y,v)=>{if(x>=0&&x<W&&y>=0&&y<H)grid[y*W+x]=v};
-const rnd=Math.random;
-function gen(){grid.fill(0);
- for(let x=0;x<W;x++){const h=46+Math.floor(5*Math.sin(x*.11)+4*Math.sin(x*.31)+3*Math.sin(x*.05));
-  for(let y=h;y<H;y++){if(y===h)sg(x,y,x%17<2?6:1);else if(y<=h+3)sg(x,y,2);else sg(x,y,3);}
-  for(let y=h+5;y<H-2;y++)if(rnd()<.05)sg(x,y,0);}
- for(let x=4;x<W-4;x++)if(x%9===4&&g(x,45)===1&&rnd()<.6){const th=3+Math.floor(rnd()*2);
-  for(let i=1;i<=th;i++)sg(x,45-i,4);
-  for(let dx=-2;dx<=2;dx++)for(let dy=0;dy<=2;dy++)if(Math.abs(dx)+dy<4&&rnd()<.9)sg(x+dx,43-th+dy,5);}}
+var W=240,H=80,S=28;
+var grid=new Uint8Array(W*H);
+var BK={1:['#7ac74f','#5a9e3a','草',0.35],2:['#8b6d4b','#6d5338','泥土',0.4],
+ 3:['#8a8a8a','#6e6e6e','石头',1.1],4:['#9c7b4a','#7a5f39','木头',0.75],
+ 5:['#3f9e4d','#2e7a3a','树叶',0.15],6:['#d8c98a','#b5a765','沙子',0.3],7:['#aee4f0','#67c3d6','玻璃',0.25]};
+function g(x,y){if(x<0||x>=W||y<0||y>=H)return 3;return grid[y*W+x]}
+function sg(x,y,v){if(x>=0&&x<W&&y>=0&&y<H)grid[y*W+x]=v}
+function gen(){
+ var x,y,h,i,dx,dy,th;
+ for(i=0;i<grid.length;i++)grid[i]=0;
+ for(x=0;x<W;x++){
+  h=46+Math.floor(5*Math.sin(x*0.11)+4*Math.sin(x*0.31)+3*Math.sin(x*0.05));
+  for(y=h;y<H;y++){
+   if(y===h)sg(x,y,(x%17<2)?6:1);
+   else if(y<=h+3)sg(x,y,2);
+   else sg(x,y,3);}
+  for(y=h+5;y<H-2;y++)if(Math.random()<0.05)sg(x,y,0);}
+ for(x=4;x<W-4;x++)if(x%9===4&&g(x,45)===1&&Math.random()<0.6){
+  th=3+Math.floor(Math.random()*2);
+  for(i=1;i<=th;i++)sg(x,45-i,4);
+  for(dx=-2;dx<=2;dx++)for(dy=0;dy<=2;dy++)
+   if(Math.abs(dx)+dy<4&&Math.random()<0.9)sg(x+dx,43-th+dy,5);}}
 gen();
 /* ============ 玩家 ============ */
-const P={x:30,y:20,w:.72,h:1.75,vx:0,vy:0,dir:1,ground:false,fall:0,hp:20,max:20,walk:0};
-function findSpawn(){for(let y=0;y<H;y++)if(g(30,y)!==0)return y-2;return 20}
+var P={x:30,y:20,w:0.72,h:1.75,vx:0,vy:0,dir:1,ground:false,fall:0,hp:20,maxhp:20,walk:0};
+function findSpawn(){var y;for(y=0;y<H;y++)if(g(30,y)!==0)return y-2;return 20}
 P.y=findSpawn();
-/* ============ 输入 ============ */
-const keys={};let mine={x:-1,y:-1,t:0},mode='mine';
-addEventListener('keydown',e=>{keys[e.key]=1;
- const n=parseInt(e.key);if(n>=1&&n<=7)selectSlot(n-1);
- if(e.key==='r'||e.key==='R'){gen();P.y=findSpawn();respawn()}
- if(e.key==='e'||e.key==='E')toggleMode()});
-addEventListener('keyup',e=>keys[e.key]=0);
-/* 指针事件兼容封装:老 webview 无 PointerEvent 时回退 touch/mouse */
-function ev(el,type,fn){
- if(window.PointerEvent){el.addEventListener('pointer'+type,e=>{fn(e)},{passive:false});return}
- const m={down:['touchstart','mousedown'],move:['touchmove','mousemove'],up:['touchend','mouseup']}[type]||[];
- m.forEach(t=>el.addEventListener(t,e=>{fn(e)},{passive:false}))}
-let bl=0,br=0,jb=0;
-const bind=(id,fn)=>{const el=document.getElementById(id);
- ev(el,'down',e=>{e.preventDefault();fn(1)});
- for(const t of['up','leave'])t==='up'?ev(el,'up',()=>fn(0)):el.addEventListener('pointerleave',()=>fn(0))};
-bind('bl',v=>bl=v);bind('br',v=>br=v);bind('jump',v=>jb=v);
+/* ============ 状态 ============ */
+var keys={},mine={x:-1,y:-1,t:0},mode='mine';
+var inv=[0,0,0,1,0,0,0],sel=0;
+var bl=0,br=0,jb=0;
+var cam={x:0,y:0};
 /* ============ 画布 ============ */
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-let vw=0,vh=0,dpr=1;
-function resize(){dpr=Math.min(devicePixelRatio||1,2);vw=innerWidth;vh=innerHeight;
- cv.width=vw*dpr;cv.height=vh*dpr}
-addEventListener('resize',resize);resize();
-const cam={x:0,y:0};
-function buzz(p){if(navigator.vibrate)navigator.vibrate(p)}
-/* ============ 物品栏 ============ */
-const inv=new Array(7).fill(0);inv[3]=1;
-let sel=0;
-const hbEl=document.getElementById('hotbar');
-function drawHotbar(){let h='';for(let i=1;i<=7;i++){const q=inv[i-1],b=BK[i];
- h+=`<div class="hslot${i-1===sel?' sel':''}" onclick="selectSlot(${i-1})" title="${b[2]}">
- <div style="width:30px;height:30px;margin:6px;border-radius:3px;background:${b[0]};border-bottom:7px solid ${b[1]}"></div>
- ${q?`<span class="n">${q}</span>`:''}</div>`}hbEl.innerHTML=h}
-function selectSlot(i){sel=i;drawHotbar();info()}
-function toggleMode(){mode=mode==='mine'?'place':'mine';info()}
-/* ============ HUD ============ */
-const heartsEl=document.getElementById('hearts'),infoEl=document.getElementById('info');
-function hud(){const full=Math.ceil(P.hp/2-0.01);
- heartsEl.textContent='❤️'.repeat(Math.max(0,full))+'🖤'.repeat(Math.max(0,P.max/2-full))}
-function info(){infoEl.textContent=`模式:${mode==='mine'?'挖掘(按住方块)':'放置(点空格)'} · E切换 · 手持:${BK[sel+1][2]}x${inv[sel]}`}
-drawHotbar();info();hud();
-/* ============ 挖掘/放置 ============ */
-function worldPos(e){const r=cv.getBoundingClientRect();
- const t=e.touches?e.touches[0]:e,cx=t.clientX,cy=t.clientY;
- return[Math.floor((cx-r.left)/S+cam.x),Math.floor((cy-r.top)/S+cam.y)]}
-ev(cv,'down',e=>{e.preventDefault();const[x,y]=worldPos(e);
- if(mode==='place')place(x,y);else startMine(x,y)});
-ev(cv,'move',e=>{if(mine.x>=0){e.preventDefault();const[x,y]=worldPos(e);if(x!==mine.x||y!==mine.y)startMine(x,y)}});
-for(const t of['up','cancel'])t==='up'?ev(window,'up',()=>{mine.x=-1;mine.t=0}):addEventListener('pointercancel',()=>{mine.x=-1;mine.t=0});
-ev(cv,'down',e=>{if(e.button===2)e.preventDefault()});
-cv.addEventListener('contextmenu',e=>e.preventDefault());
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var vw=0,vh=0,dpr=1;
+function resize(){dpr=Math.min(window.devicePixelRatio||1,2);vw=window.innerWidth;vh=window.innerHeight;
+ cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr)}
+window.addEventListener('resize',resize);resize();
+function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+/* ============ 物品栏/HUD ============ */
+var hbEl=document.getElementById('hotbar'),heartsEl=document.getElementById('hearts'),infoEl=document.getElementById('info');
+function drawHotbar(){var i,h='',b,q;
+ for(i=1;i<=7;i++){q=inv[i-1];b=BK[i];
+  h+='<div class="hslot'+(i-1===sel?' sel':'')+'" onclick="selectSlot('+(i-1)+')" title="'+b[2]+'">';
+  h+='<div class="sw" style="background:'+b[0]+';border-bottom:7px solid '+b[1]+'"></div>';
+  if(q)h+='<span class="n">'+q+'</span>';
+  h+='</div>'}
+ hbEl.innerHTML=h}
+window.selectSlot=function(i){sel=i;drawHotbar();info()};
+function hud(){var full=Math.ceil(P.hp/2-0.01),h='',i;
+ for(i=0;i<full;i++)h+='\u2764';
+ for(i=0;i<Math.max(0,P.maxhp/2-full);i++)h+='\u1F5A4';
+ heartsEl.textContent=h}
+function info(){infoEl.textContent='模式:'+(mode==='mine'?'挖掘(按住方块)':'放置(点空格)')+' · E切换 · 手持:'+BK[sel+1][2]+'x'+inv[sel]}
+drawHotbar();hud();info();
+/* ============ 输入 ============ */
+function keydown(e){keys[e.key]=1;var n=parseInt(e.key,10);
+ if(n>=1&&n<=7)window.selectSlot(n-1);
+ if(e.key==='r'||e.key==='R'){gen();P.y=findSpawn();respawn()}
+ if(e.key==='e'||e.key==='E'){mode=(mode==='mine')?'place':'mine';info()}}
+function keyup(e){keys[e.key]=0}
+window.addEventListener('keydown',keydown);
+window.addEventListener('keyup',keyup);
+/* 按钮: touch + mouse 双绑 */
+function bindHold(id,set){var el=document.getElementById(id);
+ function dn(e){e.preventDefault();set(1)}
+ function up(e){set(0)}
+ el.addEventListener('touchstart',dn);el.addEventListener('touchend',up);el.addEventListener('touchcancel',up);
+ el.addEventListener('mousedown',dn);el.addEventListener('mouseup',up);el.addEventListener('mouseleave',up)}
+bindHold('bl',function(v){bl=v});
+bindHold('br',function(v){br=v});
+bindHold('jump',function(v){jb=v});
+/* canvas 触控 */
+function evPos(e){var r=cv.getBoundingClientRect(),t=(e.touches&&e.touches[0])||e;
+ return[Math.floor((t.clientX-r.left)/S+cam.x),Math.floor((t.clientY-r.top)/S+cam.y)]}
+function cvDown(e){e.preventDefault();var p=evPos(e);
+ if(mode==='place')place(p[0],p[1]);else startMine(p[0],p[1])}
+function cvMove(e){if(mine.x<0)return;e.preventDefault();var p=evPos(e);
+ if(p[0]!==mine.x||p[1]!==mine.y)startMine(p[0],p[1])}
+function cvUp(){mine.x=-1;mine.t=0}
+cv.addEventListener('touchstart',cvDown);cv.addEventListener('touchmove',cvMove);
+window.addEventListener('touchend',cvUp);window.addEventListener('touchcancel',cvUp);
+cv.addEventListener('mousedown',cvDown);cv.addEventListener('mousemove',cvMove);
+window.addEventListener('mouseup',cvUp);
+cv.addEventListener('contextmenu',function(e){e.preventDefault()});
 function startMine(x,y){mine.x=x;mine.y=y;mine.t=0}
-function place(x,y){if(!inv[sel])return buzz(10);
+function place(x,y){if(!inv[sel]){buzz(10);return}
  if(x+1>P.x&&x<P.x+P.w&&y+1>P.y&&y<P.y+P.h)return;
  if(g(x,y)!==0)return;
  sg(x,y,sel+1);inv[sel]--;buzz(15);drawHotbar();info()}
 /* ============ 物理 ============ */
 function solid(x,y){return g(Math.floor(x),Math.floor(y))!==0}
 function hurt(n){P.hp-=n;buzz(60);hud();if(P.hp<=0)die()}
-function die(){document.getElementById('death').style.display='flex';buzz([80,60,120])}
-function respawn(){P.hp=P.max;P.x=30;P.y=findSpawn();P.vx=P.vy=0;P.fall=0;
- document.getElementById('death').style.display='none';hud()}
+function die(){document.getElementById('death').style.display='block';buzz([80,60,120])}
+window.respawn=function(){P.hp=P.maxhp;P.x=30;P.y=findSpawn();P.vx=0;P.vy=0;P.fall=0;
+ document.getElementById('death').style.display='none';hud()};
 function step(dt){
- const L=keys.a||keys.A||keys.ArrowLeft||bl,R=keys.d||keys.D||keys.ArrowRight||br;
- const J=keys.w||keys.W||keys[' ']||keys.ArrowUp||jb;
- P.vx=(R?1:0)-(L?1:0);P.vx*=6.2;
+ var L=keys.a||keys.A||keys.ArrowLeft||bl,R=keys.d||keys.D||keys.ArrowRight||br;
+ var J=keys.w||keys.W||keys[' ']||keys.ArrowUp||jb;
+ var moved=(R?1:0)-(L?1:0);
+ P.vx=moved*6.2;
  if(L&&!R)P.dir=-1;if(R&&!L)P.dir=1;
- if((L||R)&&P.ground)P.walk+=dt*10;
+ if(moved&&P.ground)P.walk+=dt*10;
  if(J&&P.ground){P.vy=-10.5;P.ground=false;buzz(8)}
  P.vy+=26*dt;if(P.vy>18)P.vy=18;
- /* 分轴移动+碰撞 */
- let nx=P.x+P.vx*dt,ny=P.y;
- const hitH=(x)=>solid(x,P.y+.02)||solid(x,P.y+P.h-.02);
- if(P.vx>0){while(hitH(nx+P.w))nx-=.02}if(P.vx<0){while(hitH(nx))nx+=.02}
+ var nx=P.x+P.vx*dt,ny;
+ function hitH(x){return solid(x,P.y+0.02)||solid(x,P.y+P.h-0.02)}
+ if(P.vx>0){while(hitH(nx+P.w))nx-=0.02}
+ if(P.vx<0){while(hitH(nx))nx+=0.02}
  P.x=nx;
  ny=P.y+P.vy*dt;
- const hitV=(y)=>solid(P.x+.02,y)||solid(P.x+P.w-.02,y);
- if(P.vy>0){while(hitV(ny+P.h))ny-=.02}
- if(P.vy<0){while(hitV(ny))ny+=.02;P.vy=0}
- P.ground=hitV(ny+P.h+.05);
- if(P.vy>0&&P.ground){ // 落地:摔落结算
+ function hitV(y){return solid(P.x+0.02,y)||solid(P.x+P.w-0.02,y)}
+ if(P.vy>0){while(hitV(ny+P.h))ny-=0.02}
+ if(P.vy<0){while(hitV(ny))ny+=0.02;P.vy=0}
+ P.ground=hitV(ny+P.h+0.05);
+ if(P.vy>0&&P.ground){
   if(P.fall>4.5)hurt(Math.ceil((P.fall-4.5)*1.2));
   P.fall=0;P.vy=0}
  else if(P.vy<0)P.fall=0;
@@ -144,55 +167,68 @@ function step(dt){
  if(P.vy>0)P.fall+=P.vy*dt;
  if(P.y>H+3)die()}
 /* ============ 主循环 ============ */
-let last=performance.now(),anim=0;
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;anim+=dt;
+var last=performance.now(),anim=0;
+function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;anim+=dt;
  step(dt);
- if(mine.x>=0){const b=g(mine.x,mine.y);
+ if(mine.x>=0){var b=g(mine.x,mine.y);
   if(b===0){mine.x=-1}
   else{mine.t+=dt;
    if(mine.t>=BK[b][3]){sg(mine.x,mine.y,0);inv[b-1]++;buzz(35);drawHotbar();info();
-    if(g(mine.x,mine.y+1)===5){sg(mine.x,mine.y+1,0);inv[4]++;info()}
+    if(g(mine.x,mine.y+1)===5){sg(mine.x,mine.y+1,0);inv[4]++}
     mine.t=0}}}
  cam.x=P.x-vw/S/2;cam.y=P.y-vh/S/2;
- cam.x=Math.max(0,Math.min(W-vw/S,cam.x));cam.y=Math.max(0,Math.min(H-vh/S,cam.y));
- render();requestAnimationFrame(frame)}
+ if(cam.x<0)cam.x=0;if(cam.x>W-vw/S)cam.x=W-vw/S;
+ if(cam.y<0)cam.y=0;if(cam.y>H-vh/S)cam.y=H-vh/S;
+ render();
+ window.requestAnimationFrame(frame)}
 /* ============ 渲染 ============ */
-function render(){ctx.setTransform(dpr,0,0,dpr,0,0);
- const sky=ctx.createLinearGradient(0,0,0,vh);sky.addColorStop(0,'#87ceeb');sky.addColorStop(1,'#b8e4f5');
+function render(){var x,y,t,b,i;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ var sky=ctx.createLinearGradient(0,0,0,vh);
+ sky.addColorStop(0,'#87ceeb');sky.addColorStop(1,'#b8e4f5');
  ctx.fillStyle=sky;ctx.fillRect(0,0,vw,vh);
  ctx.translate(-cam.x*S,-cam.y*S);
- const x0=Math.floor(cam.x),y0=Math.floor(cam.y),x1=Math.ceil(cam.x+vw/S),y1=Math.ceil(cam.y+vh/S);
- for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const t=g(x,y);if(!t)continue;const b=BK[t];
-  ctx.fillStyle=b[0];ctx.fillRect(x*S,y*S,S,S);ctx.fillStyle=b[1];ctx.fillRect(x*S,y*S,S,6);
-  if(t===7){ctx.fillStyle='#ffffff77';ctx.fillRect(x*S+4,y*S+4,S-8,6)}
-  if(t===5){ctx.fillStyle='#2e7a3a99';ctx.fillRect(x*S+4,y*S+4,6,6)}
-  if(t===4){ctx.fillStyle='#7a5f39';for(let i=1;i<3;i++)ctx.fillRect(x*S,y*S+i*10,S,2)}}
- if(mine.x>=0){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect(mine.x*S+1,mine.y*S+1,S-2,S-2);
-  const b=g(mine.x,mine.y);
-  if(b){const p=mine.t/BK[b][3];
-   ctx.fillStyle='#000000aa';ctx.fillRect(mine.x*S,mine.y*S+S-6,S,6);
+ var x0=Math.floor(cam.x),y0=Math.floor(cam.y),x1=Math.ceil(cam.x+vw/S),y1=Math.ceil(cam.y+vh/S);
+ for(y=y0;y<=y1;y++)for(x=x0;x<=x1;x++){t=g(x,y);if(!t)continue;b=BK[t];
+  ctx.fillStyle=b[0];ctx.fillRect(x*S,y*S,S,S);
+  ctx.fillStyle=b[1];ctx.fillRect(x*S,y*S,S,6);
+  if(t===7){ctx.fillStyle='rgba(255,255,255,0.45)';ctx.fillRect(x*S+4,y*S+4,S-8,6)}
+  if(t===5){ctx.fillStyle='rgba(46,122,58,0.6)';ctx.fillRect(x*S+4,y*S+4,6,6)}
+  if(t===4){ctx.fillStyle='#7a5f39';for(i=1;i<3;i++)ctx.fillRect(x*S,y*S+i*10,S,2)}}
+ if(mine.x>=0){ctx.strokeStyle='#fff';ctx.lineWidth=2;
+  ctx.strokeRect(mine.x*S+1,mine.y*S+1,S-2,S-2);
+  var bb=g(mine.x,mine.y);
+  if(bb){var p=mine.t/BK[bb][3];
+   ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillRect(mine.x*S,mine.y*S+S-6,S,6);
    ctx.fillStyle='#7ee2a8';ctx.fillRect(mine.x*S,mine.y*S+S-6,S*p,6);
-   ctx.strokeStyle='#000000aa';ctx.beginPath();
-   const cx=mine.x*S+S/2,cy=mine.y*S+S/2;
-   for(let i=0;i<Math.floor(p*6);i++){const a=i*1.05+anim;ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*S*.45,cy+Math.sin(a)*S*.45)}
+   ctx.strokeStyle='rgba(0,0,0,0.6)';ctx.beginPath();
+   var cx=mine.x*S+S/2,cy=mine.y*S+S/2,a;
+   var ncr=Math.floor(p*6);
+   for(i=0;i<ncr;i++){a=i*1.05+anim;ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*S*0.45,cy+Math.sin(a)*S*0.45)}
    ctx.stroke()}}
  drawSteve()}
-function drawSteve(){const x=P.x*S,y=P.y*S,w=P.w*S,h=P.h*S,px=Math.round(w/4);
- const bob=(P.ground&&Math.abs(P.vx)>0.1)?Math.abs(Math.sin(P.walk))*2:0;
- const la=(P.ground&&Math.abs(P.vx)>0.1)?Math.sin(P.walk)*.6:(!P.ground ? .3 : 0);
- ctx.save();ctx.translate(x+w/2,y);if(P.dir<0)ctx.scale(-1,1);ctx.translate(-w/2,0);
- const d=(dx,dy,ww,hh,c)=>{ctx.fillStyle=c;ctx.fillRect(dx,dy,ww,hh)};
- ctx.save();ctx.translate(px*1.2,h*.62);ctx.rotate(la);d(-px*.7,0,px*1.5,h*.4,'#3b4a9e');ctx.restore();
- ctx.save();ctx.translate(px*2.6,h*.62);ctx.rotate(-la);d(-px*.7,0,px*1.5,h*.4,'#2e3a85');ctx.restore();
- d(px*.7,h*.34+bob,w-px*1.5,h*.3,'#2fa39a');
- ctx.save();ctx.translate(px*.9,h*.38+bob);ctx.rotate(P.ground&&Math.abs(P.vx)>0.1?Math.sin(P.walk)*.5:-.4);
- d(-px*.5,0,px,h*.3,'#2fa39a');d(-px*.5,h*.26,px,px,'#c98d5f');ctx.restore();
- ctx.save();ctx.translate(w-px*.9,h*.38+bob);ctx.rotate(P.ground&&Math.abs(P.vx)>0.1?-Math.sin(P.walk)*.5:.4);
- d(-px*.5,0,px,h*.3,'#2fa39a');d(-px*.5,h*.26,px,px,'#c98d5f');ctx.restore();
- d(px*.7,bob,w-px*1.4,h*.3,'#c98d5f');
- d(px*.7,bob,w-px*1.4,h*.1,'#5a3d28');
- d(w*.6,bob+h*.12,px*.8,px*.8,'#3b2a1e');
- d(w*.55,bob+h*.21,px*.6,h*.04,'#8a5a3a');
+function drawSteve(){var x=P.x*S,y=P.y*S,w=P.w*S,h=P.h*S,px=Math.round(w/4);
+ var moving=P.ground&&Math.abs(P.vx)>0.1;
+ var bob=moving?Math.abs(Math.sin(P.walk))*2:0;
+ var la=moving?Math.sin(P.walk)*0.6:(!P.ground?0.3:0);
+ ctx.save();ctx.translate(x+w/2,y);
+ if(P.dir<0)ctx.scale(-1,1);
+ ctx.translate(-w/2,0);
+ function d(dx,dy,ww,hh,c){ctx.fillStyle=c;ctx.fillRect(dx,dy,ww,hh)}
+ ctx.save();ctx.translate(px*1.2,h*0.62);ctx.rotate(la);d(-px*0.7,0,px*1.5,h*0.4,'#3b4a9e');ctx.restore();
+ ctx.save();ctx.translate(px*2.6,h*0.62);ctx.rotate(-la);d(-px*0.7,0,px*1.5,h*0.4,'#2e3a85');ctx.restore();
+ d(px*0.7,h*0.34+bob,w-px*1.5,h*0.3,'#2fa39a');
+ ctx.save();ctx.translate(px*0.9,h*0.38+bob);ctx.rotate(moving?Math.sin(P.walk)*0.5:-0.4);
+ d(-px*0.5,0,px,h*0.3,'#2fa39a');d(-px*0.5,h*0.26,px,px,'#c98d5f');ctx.restore();
+ ctx.save();ctx.translate(w-px*0.9,h*0.38+bob);ctx.rotate(moving?-Math.sin(P.walk)*0.5:0.4);
+ d(-px*0.5,0,px,h*0.3,'#2fa39a');d(-px*0.5,h*0.26,px,px,'#c98d5f');ctx.restore();
+ d(px*0.7,bob,w-px*1.4,h*0.3,'#c98d5f');
+ d(px*0.7,bob,w-px*1.4,h*0.1,'#5a3d28');
+ d(w*0.6,bob+h*0.12,px*0.8,px*0.8,'#3b2a1e');
+ d(w*0.55,bob+h*0.21,px*0.6,h*0.04,'#8a5a3a');
  ctx.restore()}
-requestAnimationFrame(frame);
-</script></body></html>
+window.requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
