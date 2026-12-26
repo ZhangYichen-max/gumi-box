@@ -127,13 +127,14 @@ function step(dt){
  ny=P.y+P.vy*dt;
  const hitV=(y)=>solid(P.x+.02,y)||solid(P.x+P.w-.02,y);
  if(P.vy>0){while(hitV(ny+P.h))ny-=.02}
- if(P.vy<0){while(hitV(ny))ny+=.02}
- if(ny>P.y+P.vy*dt+1e-9&&P.vy>0){ // 落地:摔落判定
+ if(P.vy<0){while(hitV(ny))ny+=.02;P.vy=0}
+ P.ground=hitV(ny+P.h+.05);
+ if(P.vy>0&&P.ground){ // 落地:摔落结算
   if(P.fall>4.5)hurt(Math.ceil((P.fall-4.5)*1.2));
-  P.fall=0;P.vy=0;P.ground=true}
- else{if(P.vy<0&&ny>P.y+P.vy*dt+1e-9)P.vy=0;P.ground=hitV(P.y+P.h+.05)}
- if(P.vy>0)P.fall+=P.vy*dt;else if(P.vy<0)P.fall=0;
+  P.fall=0;P.vy=0}
+ else if(P.vy<0)P.fall=0;
  P.y=ny;
+ if(P.vy>0)P.fall+=P.vy*dt;
  if(P.y>H+3)die()}
 /* ============ 主循环 ============ */
 let last=performance.now(),anim=0;
