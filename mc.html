@@ -63,10 +63,15 @@ addEventListener('keydown',e=>{keys[e.key]=1;
  if(e.key==='r'||e.key==='R'){gen();P.y=findSpawn();respawn()}
  if(e.key==='e'||e.key==='E')toggleMode()});
 addEventListener('keyup',e=>keys[e.key]=0);
+/* 指针事件兼容封装:老 webview 无 PointerEvent 时回退 touch/mouse */
+function ev(el,type,fn){
+ if(window.PointerEvent){el.addEventListener('pointer'+type,e=>{fn(e)},{passive:false});return}
+ const m={down:['touchstart','mousedown'],move:['touchmove','mousemove'],up:['touchend','mouseup']}[type]||[];
+ m.forEach(t=>el.addEventListener(t,e=>{fn(e)},{passive:false}))}
 let bl=0,br=0,jb=0;
 const bind=(id,fn)=>{const el=document.getElementById(id);
- el.addEventListener('pointerdown',e=>{e.preventDefault();fn(1)});
- for(const ev of['pointerup','pointerleave','pointercancel'])el.addEventListener(ev,()=>fn(0))};
+ ev(el,'down',e=>{e.preventDefault();fn(1)});
+ for(const t of['up','leave'])t==='up'?ev(el,'up',()=>fn(0)):el.addEventListener('pointerleave',()=>fn(0))};
 bind('bl',v=>bl=v);bind('br',v=>br=v);bind('jump',v=>jb=v);
 /* ============ 画布 ============ */
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
@@ -94,11 +99,13 @@ function info(){infoEl.textContent=`模式:${mode==='mine'?'挖掘(按住方块)
 drawHotbar();info();hud();
 /* ============ 挖掘/放置 ============ */
 function worldPos(e){const r=cv.getBoundingClientRect();
- return[Math.floor((e.clientX-r.left)/S+cam.x),Math.floor((e.clientY-r.top)/S+cam.y)]}
-cv.addEventListener('pointerdown',e=>{e.preventDefault();const[x,y]=worldPos(e);
+ const t=e.touches?e.touches[0]:e,cx=t.clientX,cy=t.clientY;
+ return[Math.floor((cx-r.left)/S+cam.x),Math.floor((cy-r.top)/S+cam.y)]}
+ev(cv,'down',e=>{e.preventDefault();const[x,y]=worldPos(e);
  if(mode==='place')place(x,y);else startMine(x,y)});
-cv.addEventListener('pointermove',e=>{if(mine.x>=0){const[x,y]=worldPos(e);if(x!==mine.x||y!==mine.y)startMine(x,y)}});
-for(const ev of['pointerup','pointercancel'])addEventListener(ev,()=>{mine.x=-1;mine.t=0});
+ev(cv,'move',e=>{if(mine.x>=0){e.preventDefault();const[x,y]=worldPos(e);if(x!==mine.x||y!==mine.y)startMine(x,y)}});
+for(const t of['up','cancel'])t==='up'?ev(window,'up',()=>{mine.x=-1;mine.t=0}):addEventListener('pointercancel',()=>{mine.x=-1;mine.t=0});
+ev(cv,'down',e=>{if(e.button===2)e.preventDefault()});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 function startMine(x,y){mine.x=x;mine.y=y;mine.t=0}
 function place(x,y){if(!inv[sel])return buzz(10);
@@ -172,7 +179,7 @@ function render(){ctx.setTransform(dpr,0,0,dpr,0,0);
  drawSteve()}
 function drawSteve(){const x=P.x*S,y=P.y*S,w=P.w*S,h=P.h*S,px=Math.round(w/4);
  const bob=(P.ground&&Math.abs(P.vx)>0.1)?Math.abs(Math.sin(P.walk))*2:0;
- const la=(P.ground&&Math.abs(P.vx)>0.1)?Math.sin(P.walk)*.6:(!P.ground?.3:0);
+ const la=(P.ground&&Math.abs(P.vx)>0.1)?Math.sin(P.walk)*.6:(!P.ground ? .3 : 0);
  ctx.save();ctx.translate(x+w/2,y);if(P.dir<0)ctx.scale(-1,1);ctx.translate(-w/2,0);
  const d=(dx,dy,ww,hh,c)=>{ctx.fillStyle=c;ctx.fillRect(dx,dy,ww,hh)};
  ctx.save();ctx.translate(px*1.2,h*.62);ctx.rotate(la);d(-px*.7,0,px*1.5,h*.4,'#3b4a9e');ctx.restore();
