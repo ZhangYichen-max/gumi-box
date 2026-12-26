@@ -94,8 +94,8 @@ function drawHotbar(){var i,h='',b,q;
  hbEl.innerHTML=h}
 window.selectSlot=function(i){sel=i;drawHotbar();info()};
 function hud(){var full=Math.ceil(P.hp/2-0.01),h='',i;
- for(i=0;i<full;i++)h+='\u2764';
- for(i=0;i<Math.max(0,P.maxhp/2-full);i++)h+='\u1F5A4';
+ for(i=0;i<full;i++)h+='\u2764\uFE0F';
+ for(i=0;i<Math.max(0,P.maxhp/2-full);i++)h+='\uD83D\uDDA4';
  heartsEl.textContent=h}
 function info(){infoEl.textContent='模式:'+(mode==='mine'?'挖掘(按住方块)':'放置(点空格)')+' · E切换 · 手持:'+BK[sel+1][2]+'x'+inv[sel]}
 drawHotbar();hud();info();
