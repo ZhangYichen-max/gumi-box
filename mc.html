@@ -85,7 +85,7 @@ function resize(){vw=window.innerWidth;vh=window.innerHeight;
  cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);
  cv.style.width=vw+'px';cv.style.height=vh+'px'}
 window.addEventListener('resize',resize);resize();
-function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function buzz(p){if(!vibOn)return;try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 /* ============ 物品栏/HUD ============ */
 var hbEl=document.getElementById('hotbar'),heartsEl=document.getElementById('hearts'),infoEl=document.getElementById('info');
 function drawHotbar(){var i,h='',b,q;
@@ -100,18 +100,25 @@ function hud(){var full=Math.ceil(P.hp/2-0.01),h='',i;
  for(i=0;i<full;i++)h+='\u2764\uFE0F';
  for(i=0;i<Math.max(0,P.maxhp/2-full);i++)h+='\uD83D\uDDA4';
  heartsEl.textContent=h}
-function setMode(m){mode=m;info();
- var bt=document.getElementById('modeBtn');
- if(bt)bt.textContent=(mode==='mine'?'⛏️ 挖掘':'➕ 放置')}
-window.addEventListener('load',function(){document.getElementById('modeBtn').addEventListener('touchstart',function(e){e.preventDefault();setMode(mode==='mine'?'place':'mine')});
- document.getElementById('modeBtn').addEventListener('click',function(){setMode(mode==='mine'?'place':'mine')})});
-function info(){infoEl.textContent='模式:'+(mode==='mine'?'挖掘(按住方块)':'放置(点空格)')+' · E切换 · 手持:'+BK[sel+1][2]+'x'+inv[sel]}
+/* 振动开关,cookie 记忆 */
+function readVib(){var m=/mcVib=(\d)/.exec(document.cookie||'');return m?m[1]!=='0':true}
+var vibOn=readVib();
+function setVib(v){vibOn=v;
+ try{document.cookie='mcVib='+(v?1:0)+';path=/;max-age=31536000'}catch(e){}
+ var bt=document.getElementById('vibBtn');
+ if(bt)bt.textContent=v?'🔊 振动开':'🔇 振动关'}
+window.addEventListener('load',function(){
+ var bt=document.getElementById('vibBtn');
+ bt.addEventListener('touchstart',function(e){e.preventDefault();setVib(!vibOn)});
+ bt.addEventListener('click',function(){setVib(!vibOn)});
+ setVib(vibOn)});
+function info(){infoEl.textContent='短按放置 · 长按破坏'+' · E切换 · 手持:'+BK[sel+1][2]+'x'+inv[sel]}
 drawHotbar();hud();info();
 /* ============ 输入 ============ */
 function keydown(e){keys[e.key]=1;var n=parseInt(e.key,10);
  if(n>=1&&n<=7)window.selectSlot(n-1);
  if(e.key==='r'||e.key==='R'){gen();P.y=findSpawn();respawn()}
- if(e.key==='e'||e.key==='E'){setMode(mode==='mine'?'place':'mine')}}
+ if(e.key==='e'||e.key==='E'){setVib(!vibOn)}}
 function keyup(e){keys[e.key]=0}
 window.addEventListener('keydown',keydown);
 window.addEventListener('keyup',keyup);
@@ -130,11 +137,19 @@ jbEl.addEventListener('mousedown',function(e){e.preventDefault();doJump()});
 /* canvas 触控 */
 function evPos(e){var r=cv.getBoundingClientRect(),t=(e.touches&&e.touches[0])||e;
  return[Math.floor((t.clientX-r.left)/S+cam.x),Math.floor((t.clientY-r.top)/S+cam.y)]}
+var downT=0,downGX=-1,downGY=-1;
 function cvDown(e){e.preventDefault();var p=evPos(e);
- if(mode==='place')place(p[0],p[1]);else startMine(p[0],p[1])}
+ downT=(window.performance&&performance.now)?performance.now():Date.now();
+ downGX=p[0];downGY=p[1];
+ if(e.button===2){place(p[0],p[1]);return}
+ startMine(p[0],p[1])}
 function cvMove(e){if(mine.x<0)return;e.preventDefault();var p=evPos(e);
  if(p[0]!==mine.x||p[1]!==mine.y)startMine(p[0],p[1])}
-function cvUp(){mine.x=-1;mine.t=0}
+function cvUp(){mine.x=-1;mine.t=0;
+ var now=(window.performance&&performance.now)?performance.now():Date.now();
+ if(downT&&now-downT<250){ // 短按 -> 放置
+  place(downGX,downGY)}
+ downT=0}
 cv.addEventListener('touchstart',cvDown);cv.addEventListener('touchmove',cvMove);
 window.addEventListener('touchend',cvUp);window.addEventListener('touchcancel',cvUp);
 cv.addEventListener('mousedown',cvDown);cv.addEventListener('mousemove',cvMove);
