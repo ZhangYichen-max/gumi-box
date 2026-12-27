@@ -79,7 +79,9 @@ var cam={x:0,y:0};
 /* ============ 画布 ============ */
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 var vw=0,vh=0,dpr=1;
-function resize(){dpr=Math.min(window.devicePixelRatio||1,2);vw=window.innerWidth;vh=window.innerHeight;
+function resize(){vw=window.innerWidth;vh=window.innerHeight;
+ /* canvas 最长边不超过 4096,防止老 webview 静默缩成 300x150 */
+ dpr=Math.min(window.devicePixelRatio||1,2,4096/Math.max(vw,vh,1));
  cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr)}
 window.addEventListener('resize',resize);resize();
 function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
