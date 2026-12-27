@@ -30,7 +30,7 @@ canvas{display:block}
 <body>
 <div id="errbox"></div>
 <div id="game"><canvas id="cv"></canvas></div>
-<div id="topbar"><a class="tbtn" href="games.html">← 板块</a></div>
+<div id="topbar"><button id="modeBtn" class="tbtn" style="border:none;cursor:pointer">⛏️ 挖掘</button> <a class="tbtn" href="games.html">← 板块</a></div>
 <div id="hearts"></div><div id="info"></div><div id="diag" style="position:fixed;top:62px;left:14px;color:#ff0;font-size:11px;text-shadow:0 1px 2px #000;z-index:20"></div><div id="hotbar"></div>
 <div id="ctrl"><button id="bl">◀</button> <button id="br">▶</button></div>
 <button id="jump">⤒</button>
@@ -73,7 +73,7 @@ function findSpawn(){var y;for(y=0;y<H;y++)if(g(30,y)!==0)return y-2;return 20}
 P.y=findSpawn();
 /* ============ 状态 ============ */
 var keys={},mine={x:-1,y:-1,t:0},mode='mine';
-var inv=[0,0,0,1,0,0,0],sel=0;
+var inv=[0,0,0,20,0,0,15],sel=3;
 var bl=0,br=0,jb=0;
 var cam={x:0,y:0};
 /* ============ 画布 ============ */
@@ -100,13 +100,18 @@ function hud(){var full=Math.ceil(P.hp/2-0.01),h='',i;
  for(i=0;i<full;i++)h+='\u2764\uFE0F';
  for(i=0;i<Math.max(0,P.maxhp/2-full);i++)h+='\uD83D\uDDA4';
  heartsEl.textContent=h}
+function setMode(m){mode=m;info();
+ var bt=document.getElementById('modeBtn');
+ if(bt)bt.textContent=(mode==='mine'?'⛏️ 挖掘':'➕ 放置')}
+window.addEventListener('load',function(){document.getElementById('modeBtn').addEventListener('touchstart',function(e){e.preventDefault();setMode(mode==='mine'?'place':'mine')});
+ document.getElementById('modeBtn').addEventListener('click',function(){setMode(mode==='mine'?'place':'mine')})});
 function info(){infoEl.textContent='模式:'+(mode==='mine'?'挖掘(按住方块)':'放置(点空格)')+' · E切换 · 手持:'+BK[sel+1][2]+'x'+inv[sel]}
 drawHotbar();hud();info();
 /* ============ 输入 ============ */
 function keydown(e){keys[e.key]=1;var n=parseInt(e.key,10);
  if(n>=1&&n<=7)window.selectSlot(n-1);
  if(e.key==='r'||e.key==='R'){gen();P.y=findSpawn();respawn()}
- if(e.key==='e'||e.key==='E'){mode=(mode==='mine')?'place':'mine';info()}}
+ if(e.key==='e'||e.key==='E'){setMode(mode==='mine'?'place':'mine')}}
 function keyup(e){keys[e.key]=0}
 window.addEventListener('keydown',keydown);
 window.addEventListener('keyup',keyup);
@@ -118,7 +123,10 @@ function bindHold(id,set){var el=document.getElementById(id);
  el.addEventListener('mousedown',dn);el.addEventListener('mouseup',up);el.addEventListener('mouseleave',up)}
 bindHold('bl',function(v){bl=v});
 bindHold('br',function(v){br=v});
-bindHold('jump',function(v){jb=v});
+var jbEl=document.getElementById('jump');
+function doJump(){if(P.ground){P.vy=-10.5;P.ground=false;buzz(8)}}
+jbEl.addEventListener('touchstart',function(e){e.preventDefault();doJump()});
+jbEl.addEventListener('mousedown',function(e){e.preventDefault();doJump()});
 /* canvas 触控 */
 function evPos(e){var r=cv.getBoundingClientRect(),t=(e.touches&&e.touches[0])||e;
  return[Math.floor((t.clientX-r.left)/S+cam.x),Math.floor((t.clientY-r.top)/S+cam.y)]}
