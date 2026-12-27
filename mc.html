@@ -31,7 +31,7 @@ canvas{display:block}
 <div id="errbox"></div>
 <div id="game"><canvas id="cv"></canvas></div>
 <div id="topbar"><a class="tbtn" href="games.html">← 板块</a></div>
-<div id="hearts"></div><div id="info"></div><div id="hotbar"></div>
+<div id="hearts"></div><div id="info"></div><div id="diag" style="position:fixed;top:62px;left:14px;color:#ff0;font-size:11px;text-shadow:0 1px 2px #000;z-index:20"></div><div id="hotbar"></div>
 <div id="ctrl"><button id="bl">◀</button> <button id="br">▶</button></div>
 <button id="jump">⤒</button>
 <div id="death"><div style="margin-top:40vh"><h2>你死了！</h2><button onclick="respawn()">重生</button></div></div>
@@ -82,7 +82,8 @@ var vw=0,vh=0,dpr=1;
 function resize(){vw=window.innerWidth;vh=window.innerHeight;
  /* canvas 最长边不超过 4096,防止老 webview 静默缩成 300x150 */
  dpr=Math.min(window.devicePixelRatio||1,2,4090/Math.max(vw,vh,1));
- cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr)}
+ cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);
+ cv.style.width=vw+'px';cv.style.height=vh+'px'}
 window.addEventListener('resize',resize);resize();
 function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 /* ============ 物品栏/HUD ============ */
@@ -182,6 +183,8 @@ function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;anim+=dt;
  if(cam.x<0)cam.x=0;if(cam.x>W-vw/S)cam.x=W-vw/S;
  if(cam.y<0)cam.y=0;if(cam.y>H-vh/S)cam.y=H-vh/S;
  render();
+ var nz=0;for(var di=0;di<grid.length;di++)if(grid[di])nz++;
+ document.getElementById('diag').textContent='canvas:'+cv.width+'x'+cv.height+' css:'+vw+'x'+vh+' dpr:'+dpr.toFixed(2)+' cam:'+cam.x.toFixed(1)+','+cam.y.toFixed(1)+' P:'+P.x.toFixed(1)+','+P.y.toFixed(1)+' blocks:'+nz;
  window.requestAnimationFrame(frame)}
 /* ============ 渲染 ============ */
 function render(){var x,y,t,b,i;
