@@ -114,7 +114,7 @@
     -webkit-transition:color .25s ease;transition:color .25s ease}
   #navbar.show{display:-webkit-flex;display:flex}
   #navbar.dark{color:#3c4048}
-  .navbtn{width:64px;height:42px;margin:0 6px;display:-webkit-flex;display:flex;
+  .navbtn{width:64px;height:42px;margin:0 16px;display:-webkit-flex;display:flex;
     -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
     border-radius:14px;cursor:pointer;
     -webkit-transition:background .15s;transition:background .15s}
@@ -215,13 +215,27 @@
   .swb.sel svg{display:block}
   .hint{padding:16px 24px;font-size:12.5px;color:#8a93a3;line-height:1.7}
   /* 关于手机 */
-  .aboutHero{text-align:center;padding:34px 0 26px}
-  .oslogo{width:86px;height:86px;margin:0 auto;border-radius:26px;background:#2e8b57;
-    -webkit-box-shadow:0 14px 30px #2e8b5733;box-shadow:0 14px 30px #2e8b5733;
+  .aboutHero{text-align:center;padding:40px 20px 26px;position:relative;overflow:hidden}
+  .aboutHero::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+    left:50%;top:-140px;margin-left:-170px;
+    background:radial-gradient(circle,#2e8b5714 0%,transparent 65%);pointer-events:none}
+  .oslogo{width:92px;height:92px;margin:0 auto;border-radius:28px;background:#2e8b57;
+    -webkit-box-shadow:0 18px 36px #2e8b5740;box-shadow:0 18px 36px #2e8b5740;
     display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
-    -webkit-justify-content:center;justify-content:center}
-  .oslogo span{color:#fff;font-size:34px;font-weight:700;letter-spacing:1px}
-  .aboutHero h2{margin-top:16px;font-size:22px;color:#1c2330}
+    -webkit-justify-content:center;justify-content:center;position:relative;overflow:hidden}
+  .oslogo::after{content:"";position:absolute;inset:0;border-radius:28px;
+    background:-webkit-radial-gradient(circle at 30% 22%,#ffffff4d 0%,transparent 52%)}
+  .oslogo span{color:#fff;font-size:38px;font-weight:700;letter-spacing:1px;position:relative}
+  .aboutHero h2{margin-top:18px;font-size:28px;font-weight:300;letter-spacing:8px;
+    color:#1c2330;text-indent:8px}
+  .osSub{margin-top:8px;font-size:12.5px;color:#8a93a3;letter-spacing:2px}
+  .verBig{margin-top:26px;font-size:64px;font-weight:200;color:#1c2330;line-height:1;
+    letter-spacing:-1px}
+  .verBig i{font-style:normal;font-size:30px;color:#2e8b57;font-weight:300}
+  .verLbl{margin-top:6px;font-size:12px;color:#8a93a3;letter-spacing:1.5px}
+  .aboutFt{text-align:center;padding:26px 0 30px;font-size:11.5px;color:#b7bdc7;letter-spacing:1px}
+  #app.dk .aboutHero h2,#app.dk .verBig{color:#eef2f6}
+  #app.dk .verLbl,#app.dk .osSub{color:#8a93a3}
   .grp{background:#fff;border-radius:14px;margin:0 14px 10px;overflow:hidden;
     -webkit-box-shadow:0 1px 2px #0000000a;box-shadow:0 1px 2px #0000000a;
     -webkit-transition:background-color .25s ease;transition:background-color .25s ease}
@@ -240,8 +254,6 @@
   /* ===== 多任务（后台卡片） ===== */
   #mtask{position:absolute;inset:0;background:#000000b0;z-index:39;display:none}
   #mtask.show{display:block}
-  #mtask .mthint{position:absolute;left:0;right:0;bottom:9%;text-align:center;
-    color:#ffffff8c;font-size:12.5px;letter-spacing:1px}
   #app.mt{opacity:1;pointer-events:auto;
     -webkit-transform:scale(.72) translateY(4%);transform:scale(.72) translateY(4%);
     border-radius:20px;
@@ -414,17 +426,23 @@
         <div class="aboutHero">
           <div class="oslogo"><span>S</span></div>
           <h2>SkyOS</h2>
+          <div class="osSub">纯 HTML 打造的移动操作系统</div>
+          <div class="verBig">1.1<i>.0</i></div>
+          <div class="verLbl">VERSION 1.1.0 · 正式版</div>
         </div>
+        <div class="sec">设备信息</div>
         <div class="grp">
           <div class="row"><span class="k">设备名称</span><span class="v">SkyOS Phone</span></div>
-          <div class="row"><span class="k">版本</span><span class="v">SkyOS 1.1.0</span></div>
           <div class="row"><span class="k">内核</span><span class="v">MegpoidKernel</span></div>
+          <div class="row"><span class="k">界面引擎</span><span class="v">HTML5 · CSS3</span></div>
+          <div class="row"><span class="k">多任务</span><span class="v">后台卡片 · 界面保留</span></div>
         </div>
+        <div class="aboutFt">© 2027 ZhangYichen · zhangyichen.asia</div>
       </div>
     </div>
 
     <!-- 多任务后台层 + 模态弹窗 -->
-    <div id="mtask"><div class="mthint" id="mthint">上滑卡片清除后台 · 点击卡片返回应用</div></div>
+    <div id="mtask"></div>
     <div id="modal">
       <div class="mbox">
         <div class="mtitle" id="mTitle"></div>
@@ -770,7 +788,6 @@
   function openMtask(){
     if(!inApp||animating)return;
     mtMode=true;
-    setHint('上滑卡片清除后台 · 点击卡片返回应用');
     app.style.webkitTransformOrigin='50% 50%'; app.style.transformOrigin='50% 50%';
     app.style.webkitTransform=''; app.style.transform=''; app.style.opacity='';
     app.className=(P.dark?'dk ':'')+'open mt';
@@ -1027,7 +1044,6 @@
   var bgApp=false;      /* 应用是否在后台 */
   var emptyMt=false;   /* 多任务空态（无后台应用） */
   var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(f){setTimeout(f,16);};
-  function setHint(t){ document.getElementById('mthint').innerHTML=t; }
   function ts(e){
     if(mtMode||animating)return;
     lastTouchT=Date.now();
@@ -1077,7 +1093,6 @@
           openMtask();
         }else{
           emptyMt=true;
-          setHint('无后台应用 · 点击空白返回桌面');
           mtask.className='show';
           updateHomebar();
         }
