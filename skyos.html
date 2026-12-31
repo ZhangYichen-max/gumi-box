@@ -910,7 +910,13 @@
   },false);
   document.getElementById('nbMt').addEventListener('click',function(){
     if(mtMode){ exitMtask(); return; }
-    if(inApp&&!animating)openMtask();
+    if(animating)return;
+    if(inApp){ openMtask(); }
+    else if(bgApp){        /* 主屏：有后台应用 → 直达多任务 */
+      inApp=true;
+      launcher.className='dim';
+      openMtask();
+    }
   },false);
 
   /* ===== 主题色 / 壁纸选择器 ===== */
@@ -989,6 +995,35 @@
   function nearest(v,arr){var b=arr[0],d=1e9;for(var i=0;i<arr.length;i++){var dd=Math.abs(v-arr[i]);if(dd<d){d=dd;b=arr[i];}}return b;}
   function snapGrid(xp,yp){return [nearest(xp,GRID_X),nearest(yp,GRID_Y)];}
   function placeIcon(xp,yp){ slot.style.left=xp+'%'; slot.style.top=yp+'%'; }
+  /* 小组件占用检测：图标格中心与任一小组件矩形相交 = 占用 */
+  function widgetRects(){
+    var out=[], ws=qsAll('widget');
+    for(var i=0;i<ws.length;i++)out.push(ws[i].getBoundingClientRect());
+    return out;
+  }
+  function cellFree(cx,cy,rects,sr){
+    for(var i=0;i<rects.length;i++){
+      var w=rects[i];
+      if(cx+sr.width/2>w.left&&cx-sr.width/2<w.right&&
+         cy+sr.height/2>w.top&&cy-sr.height/2<w.bottom)return false;
+    }
+    return true;
+  }
+  /* 落点碰撞则安置到最近空格（小组件占用的格进不去） */
+  function settleCell(g,x,y){
+    var dr=desk.getBoundingClientRect(), sr=slot.getBoundingClientRect();
+    var cx=dr.left+dr.width*g[0]/100, cy=dr.top+dr.height*g[1]/100;
+    var rects=widgetRects();
+    if(cellFree(cx,cy,rects,sr))return g;
+    var best=null,bd=1e9;
+    for(var xi=0;xi<GRID_X.length;xi++)for(var yi=0;yi<GRID_Y.length;yi++){
+      var px2=dr.left+dr.width*GRID_X[xi]/100, py2=dr.top+dr.height*GRID_Y[yi]/100;
+      if(!cellFree(px2,py2,rects,sr))continue;
+      var d=(GRID_X[xi]-x)*(GRID_X[xi]-x)+(GRID_Y[yi]-y)*(GRID_Y[yi]-y);
+      if(d<bd){bd=d;best=[GRID_X[xi],GRID_Y[yi]];}
+    }
+    return best||g;
+  }
   (function(){
     var v=getCookie(CK),ok=false;
     if(v){var p=v.split('_');var x=parseFloat(p[0]),y=parseFloat(p[1]);
@@ -1008,7 +1043,7 @@
     dragging=false;
     slot.className='appslot';
     var x=parseFloat(slot.style.left),y=parseFloat(slot.style.top);
-    var g=snapGrid(x,y);
+    var g=settleCell(snapGrid(x,y),x,y);
     slot.className='appslot snap';
     placeIcon(g[0],g[1]);
     justDragged=true;
@@ -1069,9 +1104,10 @@
     dy=y-sy;
     /* 抖动容差：位移不足 3px 不算移动，不刷新停顿计时 */
     if(Math.abs(y-sigY)>3){ sigY=y; lastMv=now; }
-    if(dy<0&&wasInApp){
+    /* 上滑一律拦截默认行为（防老 webview 原生手势抢事件） */
+    if(dy<0){
       e.preventDefault&&e.preventDefault();
-      if(!tmPend){ tmPend=true; raf(applyDrag); }
+      if(wasInApp&&!tmPend){ tmPend=true; raf(applyDrag); }
     }
   }
   function te(){
@@ -1123,6 +1159,17 @@
 
   /* 初始应用偏好 */
   applyNav(); applyWall(); applyDark(); applyPct(); renderWidgets();
+
+  /* 载入后校验图标位：若与小组件重叠 → 挪到最近空格 */
+  (function(){
+    var x=parseFloat(slot.style.left), y=parseFloat(slot.style.top);
+    if(isNaN(x)||isNaN(y))return;
+    var g=settleCell(snapGrid(x,y),x,y);
+    if(g[0]!==snapGrid(x,y)[0]||g[1]!==snapGrid(x,y)[1]){
+      placeIcon(g[0],g[1]);
+      setCookie(CK,g[0]+'_'+g[1]);
+    }
+  })();
 
   /* 页面滚动时标题栏吸顶（滚动补偿，比 sticky 兼容老内核） */
   (function(){
