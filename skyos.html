@@ -106,6 +106,24 @@
   #homebar b{display:block;width:110px;height:4.5px;border-radius:99px;background:#ffffffb8;
     -webkit-transition:opacity .2s, background .25s;transition:opacity .2s, background .25s}
   #homebar.inapp b,#homebar.indeskl b{background:#00000066}
+  /* ===== 虚拟按键导航栏 ===== */
+  #navbar{position:absolute;left:0;right:0;bottom:0;height:54px;z-index:60;display:none;
+    -webkit-justify-content:space-around;justify-content:space-around;
+    -webkit-align-items:center;align-items:center;
+    color:#ffffffe0;pointer-events:auto;
+    -webkit-transition:color .25s ease;transition:color .25s ease}
+  #navbar.show{display:-webkit-flex;display:flex}
+  #navbar.dark{color:#3c4048}
+  .navbtn{width:70px;height:42px;display:-webkit-flex;display:flex;
+    -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+    border-radius:14px;cursor:pointer;
+    -webkit-transition:background .15s;transition:background .15s}
+  .navbtn:active{background:#ffffff1a}
+  #navbar.dark .navbtn:active{background:#00000012}
+  .navbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;
+    stroke-linecap:round;stroke-linejoin:round}
+  /* ===== 电量百分比 ===== */
+  .pct{display:none;font-size:12px;font-weight:700;margin-right:4px;letter-spacing:.2px}
   /* ===== App 层 ===== */
   #app{position:absolute;inset:0;background:#f2f4f7;color:#1c2330;z-index:40;
     opacity:0;-webkit-transform:scale(.35);transform:scale(.35);pointer-events:none;
@@ -141,10 +159,10 @@
   .pg{position:absolute;inset:0;background:#f2f4f7;padding-top:44px;overflow:hidden;
     -webkit-transition:-webkit-transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1);
     transition:transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1)}
-  #pgSettings,#pgTheme,#pgMore{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgSettings,#pgTheme,#pgMore,#pgBattery{-webkit-transform:translateX(0);transform:translateX(0)}
   #pgSettings{z-index:1}
-  #pgTheme,#pgMore,#pgAbout{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgTheme.show,#pgMore.show,#pgAbout.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgTheme,#pgMore,#pgAbout,#pgBattery{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgTheme.show,#pgMore.show,#pgAbout.show,#pgBattery.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -212,6 +230,12 @@
   .row:first-child{border-top:none}
   .row .k{color:#8a93a3;width:110px;flex-shrink:0;-webkit-flex-shrink:0}
   .row .v{flex:1;-webkit-flex:1;text-align:right;color:#1c2330;font-weight:600}
+  .navopt{cursor:pointer;-webkit-transition:background .15s;transition:background .15s}
+  .navopt:active{background:#0000000a}
+  .nopt{flex:1;-webkit-flex:1;font-size:14.5px;color:#1c2330}
+  .chk{color:#2e8b57;font-weight:700;font-size:16px;visibility:hidden}
+  .chk.on{visibility:visible}
+  #app.dk .nopt{color:#eef2f6}
   .red{color:#e0483e}
   /* ===== 多任务（后台卡片） ===== */
   #mtask{position:absolute;inset:0;background:#000000b0;z-index:39;display:none}
@@ -257,6 +281,7 @@
         <span id="clock">21:00</span>
         <span class="sbico">
           <span class="sig"><i></i><i></i><i></i><i></i></span>
+          <span class="pct">72%</span>
           <span class="batt"><i></i></span>
         </span>
       </div>
@@ -281,6 +306,7 @@
         <span class="clock">21:00</span>
         <span class="sbico">
           <span class="sig"><i></i><i></i><i></i><i></i></span>
+          <span class="pct">72%</span>
           <span class="batt"><i></i></span>
         </span>
       </div>
@@ -301,6 +327,13 @@
             </div>
             <div class="ct">深色模式</div>
             <div class="sw" id="swDark"><b></b></div>
+          </div>
+          <div class="cell" id="cellBattery">
+            <div class="cico acc-tint" id="cicoBattery">
+              <svg viewBox="0 0 24 24"><rect x="2.6" y="8" width="15" height="8" rx="2.6" fill="none" class="acc-s" stroke-width="1.8"/><path d="M20.6 10.6v2.8" class="acc-s" stroke-width="2.4"/><rect x="5" y="10.2" width="7" height="3.6" rx="1" class="acc-f"/></svg>
+            </div>
+            <div class="ct">电池</div>
+            <div class="chev"></div>
           </div>
           <div class="cell" id="cellMore">
             <div class="cico acc-tint" id="cicoMore">
@@ -348,6 +381,29 @@
           </div>
         </div>
         <div class="hint">将清空全部 SkyOS 设置（主题、壁纸、小组件、图标位置等）并还原到初始状态。</div>
+        <div class="sec">系统导航方式</div>
+        <div class="grp">
+          <div class="row navopt" id="navGesture"><span class="nopt">全面屏手势</span><span class="chk" id="chkGesture">✓</span></div>
+          <div class="row navopt" id="navButtons"><span class="nopt">虚拟按键</span><span class="chk" id="chkButtons">✓</span></div>
+        </div>
+        <div class="hint">选择后立即生效，并通过 Cookie 记忆。</div>
+      </div>
+
+      <div class="pg" id="pgBattery">
+        <div class="nav">
+          <span class="back" data-back="pgBattery"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>电池</h1><span class="navsp"></span>
+        </div>
+        <div class="list">
+          <div class="cell" id="cellPct">
+            <div class="cico acc-tint" id="cicoPct">
+              <svg viewBox="0 0 24 24"><rect x="2.6" y="8" width="15" height="8" rx="2.6" fill="none" class="acc-s" stroke-width="1.8"/><path d="M20.6 10.6v2.8" class="acc-s" stroke-width="2.4"/><rect x="5" y="10.2" width="7" height="3.6" rx="1" class="acc-f"/></svg>
+            </div>
+            <div class="ct">电量百分比</div>
+            <div class="sw" id="swPct"><b></b></div>
+          </div>
+        </div>
+        <div class="hint">开启后在状态栏电池图标左侧显示电量百分比。</div>
       </div>
 
       <div class="pg" id="pgAbout">
@@ -380,8 +436,13 @@
       </div>
     </div>
 
-    <!-- 全面屏手势 -->
+    <!-- 全面屏手势 / 虚拟按键 -->
     <div id="homebar"><b></b></div>
+    <div id="navbar">
+      <div class="navbtn" id="nbBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+      <div class="navbtn" id="nbHome"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/></svg></div>
+      <div class="navbtn" id="nbMt"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4"/></svg></div>
+    </div>
 
   </div>
 </div>
@@ -401,7 +462,9 @@
   var pgSettings=document.getElementById('pgSettings');
   var pgTheme=document.getElementById('pgTheme');
   var pgMore=document.getElementById('pgMore');
+  var pgBattery=document.getElementById('pgBattery');
   var pgAbout=document.getElementById('pgAbout');
+  var navbar=document.getElementById('navbar');
   var inApp=false, animating=false, mtMode=false;
   var mtask=document.getElementById('mtask');
   var curPage='pgSettings';   /* app 内当前页 */
@@ -438,18 +501,22 @@
   var GRID_Y=[14,31,48,65,82];
 
   /* ===== 偏好（Cookie 持久化） ===== */
-  var P={accent:ACCENTS[0].h, wall:0, dark:false, widgets:[]};
+  var P={accent:ACCENTS[0].h, wall:0, dark:false, widgets:[], nav:'gesture', pct:false};
   (function(){
     var v=getCookie('skyos_accent'); if(v)P.accent=v;
     v=getCookie('skyos_wall'); if(v!==null){var i=parseInt(v,10);if(i>=0&&i<WALLS.length)P.wall=i;}
     v=getCookie('skyos_dark'); if(v==='1')P.dark=true;
     v=getCookie('skyos_widgets'); if(v!==null){P.widgets=v?v.split('_'):[];}
+    v=getCookie('skyos_nav'); if(v==='buttons')P.nav='buttons';
+    v=getCookie('skyos_pct'); if(v==='1')P.pct=true;
   })();
   function savePrefs(){
     setCookie('skyos_accent',P.accent);
     setCookie('skyos_wall',String(P.wall));
     setCookie('skyos_dark',P.dark?'1':'0');
     setCookie('skyos_widgets',P.widgets.join('_'));
+    setCookie('skyos_nav',P.nav);
+    setCookie('skyos_pct',P.pct?'1':'0');
   }
 
   /* ===== 主题色应用 ===== */
@@ -461,8 +528,13 @@
     for(var j=0;j<f.length;j++)f[j].setAttribute('fill',h);
     for(var k=0;k<b.length;k++)b[k].style.background=h;
     for(var m=0;m<t.length;m++)t[m].style.background=h+'1a';
-    var sw=document.getElementById('swDark');
-    if(P.dark)sw.style.background=h; else sw.style.background='';
+    var sws=qsAll('sw');
+    for(var n=0;n<sws.length;n++){
+      if(sws[n].className.indexOf('on')>=0)sws[n].style.background=h;
+      else sws[n].style.background='';
+    }
+    var cks=qsAll('chk');
+    for(var c=0;c<cks.length;c++)cks[c].style.color=h;
     renderSwatchSel();
   }
   function applyDark(){
@@ -488,6 +560,25 @@
     if(inApp) c=P.dark?'':'inapp';
     else if(wallIsLight()) c='indeskl';
     homebar.className=c;
+    /* 虚拟按键栏：颜色随背景，仅按键模式显示 */
+    var nd=(inApp? !P.dark : wallIsLight());
+    navbar.className=(P.nav==='buttons'?('show'+(nd?' dark':'')):'');
+  }
+  /* 导航方式 / 电量百分比 */
+  function applyNav(){
+    homebar.style.display=(P.nav==='buttons')?'none':'';
+    document.getElementById('chkGesture').className='chk'+(P.nav==='gesture'?' on':'');
+    document.getElementById('chkButtons').className='chk'+(P.nav==='buttons'?' on':'');
+    updateHomebar();
+    savePrefs();
+  }
+  function applyPct(){
+    var d=P.pct?'inline':'none';
+    var ps=qsAll('pct');
+    for(var i=0;i<ps.length;i++)ps[i].style.display=d;
+    document.getElementById('swPct').className='sw'+(P.pct?' on':'');
+    applyAccent();
+    savePrefs();
   }
   function setAppClass(){ app.className=(inApp?'open':'')+(P.dark?' dk':''); }
 
@@ -657,7 +748,7 @@
   /* 清后台：重置应用内页面状态 */
   function resetAppState(){
     pgSettings.className='pg';
-    pgTheme.className='pg'; pgMore.className='pg'; pgAbout.className='pg';
+    pgTheme.className='pg'; pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
     curPage='pgSettings';
   }
   /* ===== 多任务：后台卡片模式 ===== */
@@ -742,23 +833,48 @@
 
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   function showPage(id){
-    var map={pgTheme:pgTheme,pgMore:pgMore,pgAbout:pgAbout};
+    var map={pgTheme:pgTheme,pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery};
     if(curPage!==id&&map[id]){curPage=id;map[id].className='pg show';pgSettings.className='pg under';}
   }
   function hidePage(id){
-    var map={pgTheme:pgTheme,pgMore:pgMore,pgAbout:pgAbout};
+    var map={pgTheme:pgTheme,pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery};
     if(curPage===id){curPage='pgSettings';map[id].className='pg';pgSettings.className='pg';}
   }
   icon.addEventListener('click',function(e){e.preventDefault();if(!justDragged)openSettings();});
   document.getElementById('cellAbout').addEventListener('click',function(){showPage('pgAbout');});
   document.getElementById('cellTheme').addEventListener('click',function(){showPage('pgTheme');});
   document.getElementById('cellMore').addEventListener('click',function(){showPage('pgMore');});
+  document.getElementById('cellBattery').addEventListener('click',function(){showPage('pgBattery');});
   var backs=document.getElementsByClassName('back');
   for(var bi=0;bi<backs.length;bi++){
     (function(btn){ btn.addEventListener('click',function(){hidePage(btn.getAttribute('data-back'));},false); })(backs[bi]);
   }
   document.getElementById('swDark').addEventListener('click',function(){
     P.dark=!P.dark; applyDark(); updateHomebar();
+  },false);
+  document.getElementById('swPct').addEventListener('click',function(){
+    P.pct=!P.pct; applyPct();
+  },false);
+  /* 导航方式选择 */
+  document.getElementById('navGesture').addEventListener('click',function(){
+    if(P.nav!=='gesture'){P.nav='gesture';applyNav();}
+  },false);
+  document.getElementById('navButtons').addEventListener('click',function(){
+    if(P.nav!=='buttons'){P.nav='buttons';applyNav();}
+  },false);
+  /* 虚拟按键功能 */
+  document.getElementById('nbBack').addEventListener('click',function(){
+    if(mtMode){ exitMtask(); return; }
+    if(curPage!=='pgSettings')hidePage(curPage);
+    else if(inApp)goHome();
+  },false);
+  document.getElementById('nbHome').addEventListener('click',function(){
+    if(mtMode){ exitMtask(); return; }
+    if(inApp)goHome();
+  },false);
+  document.getElementById('nbMt').addEventListener('click',function(){
+    if(mtMode){ exitMtask(); return; }
+    if(inApp&&!animating)openMtask();
   },false);
 
   /* ===== 主题色 / 壁纸选择器 ===== */
@@ -939,7 +1055,7 @@
   });
 
   /* 初始应用偏好 */
-  applyWall(); applyDark(); renderWidgets();
+  applyNav(); applyWall(); applyDark(); applyPct(); renderWidgets();
 })();
 </script>
 </body>
