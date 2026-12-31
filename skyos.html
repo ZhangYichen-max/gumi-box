@@ -29,14 +29,29 @@
   .sbar{position:absolute;top:0;left:0;right:0;height:44px;z-index:5;
     display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
     -webkit-justify-content:space-between;justify-content:space-between;
-    padding:0 22px;color:#dfeaf2;font-size:13px;font-weight:600;text-shadow:0 1px 2px #0006}
+    padding:0 22px;color:#dfeaf2;font-size:13px;font-weight:600;text-shadow:0 1px 2px #0006;
+    pointer-events:none}
+  .sbar.dark{color:#3c4048;text-shadow:none}
   #clock{letter-spacing:.5px}
-  .sbico{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:5px}
-  .sig{display:inline-block;width:16px;height:10px;background:
-    linear-gradient(to right,#dfeaf2 0 3px,transparent 3px 5px,#dfeaf2 5px 8px,transparent 8px 10px,#dfeaf2 10px 13px,transparent 13px 15px)}
-  .batt{display:inline-block;width:20px;height:10px;border:1px solid #dfeaf2;border-radius:3px;position:relative}
-  .batt::before{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:#dfeaf2;border-radius:0 1px 1px 0}
-  .batt i{display:block;height:100%;width:70%;background:#7ee2a8;border-radius:1px}
+  .sbico{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:6px}
+  /* 信号：四根阶梯条 */
+  .sig{display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end;gap:1.5px;height:11px}
+  .sig i{display:block;width:3px;border-radius:1px;background:#dfeaf2}
+  .sig i:nth-child(1){height:4px}
+  .sig i:nth-child(2){height:6px}
+  .sig i:nth-child(3){height:8.5px}
+  .sig i:nth-child(4){height:11px}
+  .sbar.dark .sig i{background:#3c4048}
+  /* 电池：灰壳 + 白电，壳电之间留空隙（苹果风） */
+  .batt{display:inline-block;width:23px;height:11.5px;border-radius:3.5px;position:relative;
+    border:1px solid #ffffff80;padding:1.5px}
+  .batt::before{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;
+    background:#ffffff80;border-radius:0 1.5px 1.5px 0}
+  .batt i{display:block;height:100%;width:72%;background:#ffffff;border-radius:1.5px}
+  .sbar.dark .batt{border-color:#00000059}
+  .sbar.dark .batt::before{background:#00000059}
+  .sbar.dark .batt i{background:#ffffff;
+    -webkit-box-shadow:0 0 0 1px #00000014;box-shadow:0 0 0 1px #00000014}
   .desk{position:absolute;top:64px;left:0;right:0;bottom:70px;
     display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
     -webkit-align-items:center;align-items:center;padding-top:26px}
@@ -75,7 +90,7 @@
     transition:opacity .3s ease, transform .3s cubic-bezier(.2,.8,.3,1);
     border-radius:0;overflow:hidden}
   #app.open{opacity:1;-webkit-transform:scale(1);transform:scale(1);pointer-events:auto}
-  .pg{position:absolute;inset:0;background:#f2f4f7;
+  .pg{position:absolute;inset:0;background:#f2f4f7;padding-top:44px;
     -webkit-transition:-webkit-transform .3s cubic-bezier(.3,.8,.3,1);transition:transform .3s cubic-bezier(.3,.8,.3,1)}
   #pgSettings{-webkit-transform:translateX(0);transform:translateX(0)}
   #pgAbout{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
@@ -129,7 +144,10 @@
     <div id="launcher">
       <div class="sbar">
         <span id="clock">21:00</span>
-        <span class="sbico"><span class="sig"></span><span class="batt"><i></i></span></span>
+        <span class="sbico">
+          <span class="sig"><i></i><i></i><i></i><i></i></span>
+          <span class="batt"><i></i></span>
+        </span>
       </div>
       <div class="desk">
         <div class="appslot" id="slotSettings">
@@ -147,6 +165,13 @@
 
     <!-- 设置 App -->
     <div id="app">
+      <div class="sbar dark">
+        <span class="clock">21:00</span>
+        <span class="sbico">
+          <span class="sig"><i></i><i></i><i></i><i></i></span>
+          <span class="batt"><i></i></span>
+        </span>
+      </div>
       <div class="pg" id="pgSettings">
         <div class="nav"><span class="navsp"></span><h1>设置</h1><span class="navsp"></span></div>
         <div class="list">
@@ -197,10 +222,13 @@
   var edgeL=document.getElementById('edgeL');
   var inApp=false, inAbout=false, animating=false;
 
-  /* 状态栏时钟 */
+  /* 状态栏时钟（桌面 + 应用内同步） */
   function tick(){
     var d=new Date(),h=d.getHours(),m=d.getMinutes();
-    document.getElementById('clock').innerHTML=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+    var s=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+    var cs=document.getElementsByClassName('clock');
+    for(var i=0;i<cs.length;i++)cs[i].innerHTML=s;
+    document.getElementById('clock').innerHTML=s;
   }
   tick(); setInterval(tick,15000);
 
