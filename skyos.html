@@ -50,8 +50,7 @@
   .batt i{display:block;height:100%;width:72%;background:#ffffff;border-radius:1.5px}
   .sbar.dark .batt{border-color:#00000059}
   .sbar.dark .batt::before{background:#00000059}
-  .sbar.dark .batt i{background:#ffffff;
-    -webkit-box-shadow:0 0 0 1px #00000014;box-shadow:0 0 0 1px #00000014}
+  .sbar.dark .batt i{background:#3c4048}
   .desk{position:absolute;top:64px;left:0;right:0;bottom:70px;
     display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
     -webkit-align-items:center;align-items:center;padding-top:26px}
@@ -80,7 +79,8 @@
     display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
     -webkit-justify-content:center;justify-content:center;cursor:pointer;touch-action:none}
   #homebar b{display:block;width:110px;height:4.5px;border-radius:99px;background:#ffffffb8;
-    -webkit-transition:opacity .2s;transition:opacity .2s}
+    -webkit-transition:opacity .2s, background .25s;transition:opacity .2s, background .25s}
+  #homebar.inapp b{background:#00000066}
   #edgeL{position:absolute;left:0;top:15%;bottom:15%;width:18px;z-index:59}
   /* ===== App 层 ===== */
   #app{position:absolute;inset:0;background:#f2f4f7;color:#1c2330;z-index:40;
@@ -249,6 +249,7 @@
       app.style.opacity=''; app.style.webkitTransform=''; app.style.transform='';
       app.className='open';
       launcher.className='dim';
+      homebar.className='inapp';
       setTimeout(function(){animating=false;},320);
     },30);
   }
@@ -260,6 +261,7 @@
     pgAbout.className='pg';
     app.className='';
     launcher.className='';
+    homebar.className='';
     /* 清掉手势留下的内联样式，让过渡动画接管，缩回隐藏 */
     app.style.webkitTransition=''; app.style.transition='';
     app.style.webkitTransform=''; app.style.transform='';
