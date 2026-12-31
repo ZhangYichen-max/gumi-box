@@ -217,25 +217,19 @@
   .swb.sel svg{display:block}
   .hint{padding:16px 24px;font-size:12.5px;color:#8a93a3;line-height:1.7}
   /* 关于手机 */
-  .aboutHero{text-align:center;padding:40px 20px 26px;position:relative;overflow:hidden}
-  .aboutHero::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
-    left:50%;top:-140px;margin-left:-170px;
-    background:radial-gradient(circle,#2e8b5714 0%,transparent 65%);pointer-events:none}
-  .oslogo{width:92px;height:92px;margin:0 auto;border-radius:28px;background:#2e8b57;
-    -webkit-box-shadow:0 18px 36px #2e8b5740;box-shadow:0 18px 36px #2e8b5740;
-    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
-    -webkit-justify-content:center;justify-content:center;position:relative;overflow:hidden}
-  .oslogo::after{content:"";position:absolute;inset:0;border-radius:28px;
-    background:-webkit-radial-gradient(circle at 30% 22%,#ffffff4d 0%,transparent 52%)}
-  .oslogo span{color:#fff;font-size:38px;font-weight:700;letter-spacing:1px;position:relative}
-  .aboutHero h2{margin-top:18px;font-size:28px;font-weight:300;letter-spacing:8px;
-    color:#1c2330;text-indent:8px}
-  .osSub{margin-top:8px;font-size:12.5px;color:#8a93a3;letter-spacing:2px}
-  .verBig{margin-top:26px;font-size:64px;font-weight:200;color:#1c2330;line-height:1;
+  .aboutHero{text-align:center;padding:38px 20px 22px;position:relative;overflow:hidden}
+  .brandRow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center}
+  .brandRow img{width:84px;height:84px;display:block;
+    -webkit-box-shadow:0 14px 30px #3d6b9c33;box-shadow:0 14px 30px #3d6b9c33}
+  .brandRow span{margin-left:20px;font-size:34px;font-weight:800;letter-spacing:1px;color:#2b3440}
+  .osSub{margin-top:14px;font-size:12.5px;color:#8a93a3;letter-spacing:2px}
+  .verBig{margin-top:24px;font-size:64px;font-weight:200;color:#1c2330;line-height:1;
     letter-spacing:-1px}
   .verBig i{font-style:normal;font-size:30px;color:#2e8b57;font-weight:300}
   .verLbl{margin-top:6px;font-size:12px;color:#8a93a3;letter-spacing:1.5px}
-  #app.dk .aboutHero h2,#app.dk .verBig{color:#eef2f6}
+  #app.dk .brandRow span{color:#eef2f6}
+  #app.dk .verBig{color:#eef2f6}
   #app.dk .verLbl,#app.dk .osSub{color:#8a93a3}
   .grp{background:#fff;border-radius:14px;margin:0 14px 10px;overflow:hidden;
     -webkit-box-shadow:0 1px 2px #0000000a;box-shadow:0 1px 2px #0000000a;
@@ -425,8 +419,7 @@
           <h1>关于手机</h1>
         </div>
         <div class="aboutHero">
-          <div class="oslogo"><span>S</span></div>
-          <h2>SkyOS</h2>
+          <div class="brandRow"><img src="skyos_logo.png" alt="SkyOS"><span>SkyOS</span></div>
           <div class="osSub">轻快 · 纯粹 · 安全</div>
           <div class="verBig">1.1<i>.0</i></div>
           <div class="verLbl">VERSION 1.1.0 · 正式版</div>
@@ -437,6 +430,13 @@
           <div class="row"><span class="k">内核</span><span class="v">MegpoidKernel</span></div>
           <div class="row"><span class="k">图形引擎</span><span class="v">MegpoidUI</span></div>
         </div>
+        <div class="grp">
+          <div class="row navopt" id="cellUpdate">
+            <span class="k">检查更新</span><span class="v" id="updateState">SkyOS 1.1.0</span>
+            <span class="chev"></span>
+          </div>
+        </div>
+        <div class="hint">检查系统是否有新版本可用。</div>
       </div>
     </div>
 
@@ -1156,6 +1156,20 @@
       else if(inApp)goHome();
     }
   });
+
+  /* 检查更新（模拟检查流程） */
+  var updBusy=false;
+  document.getElementById('cellUpdate').addEventListener('click',function(){
+    if(updBusy)return;
+    updBusy=true;
+    var st=document.getElementById('updateState');
+    st.innerHTML='正在检查…';
+    setTimeout(function(){
+      updBusy=false;
+      st.innerHTML='SkyOS 1.1.0';
+      showModal('已是最新版本','当前使用的是 SkyOS 1.1.0，暂无新版本推送。','知道了');
+    },1100);
+  },false);
 
   /* 初始应用偏好 */
   applyNav(); applyWall(); applyDark(); applyPct(); renderWidgets();
