@@ -108,13 +108,13 @@
   #homebar.inapp b,#homebar.indeskl b{background:#00000066}
   /* ===== 虚拟按键导航栏 ===== */
   #navbar{position:absolute;left:0;right:0;bottom:0;height:54px;z-index:60;display:none;
-    -webkit-justify-content:space-around;justify-content:space-around;
+    -webkit-justify-content:center;justify-content:center;
     -webkit-align-items:center;align-items:center;
     color:#ffffffe0;pointer-events:auto;
     -webkit-transition:color .25s ease;transition:color .25s ease}
   #navbar.show{display:-webkit-flex;display:flex}
   #navbar.dark{color:#3c4048}
-  .navbtn{width:70px;height:42px;display:-webkit-flex;display:flex;
+  .navbtn{width:64px;height:42px;margin:0 6px;display:-webkit-flex;display:flex;
     -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
     border-radius:14px;cursor:pointer;
     -webkit-transition:background .15s;transition:background .15s}
@@ -1003,11 +1003,11 @@
   document.addEventListener('mouseup',function(){ lp=false; clearTimeout(pressT); if(dragging)endDrag(); },false);
 
   /* ===== 全面屏手势 ===== */
-  var sy=0,dy=0,draggingApp=false,crossT=0,tmPend=false;
+  var sy=0,dy=0,draggingApp=false,lastMv=0,tmPend=false;
   var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(f){setTimeout(f,16);};
   function ts(e){
     if(!inApp||mtMode)return;
-    sy=e.touches[0].clientY; dy=0; crossT=0; draggingApp=true;
+    sy=e.touches[0].clientY; dy=0; lastMv=Date.now(); draggingApp=true;
     app.style.webkitTransition='none'; app.style.transition='none';
   }
   function applyDrag(){
@@ -1021,7 +1021,7 @@
   function tm(e){
     if(!draggingApp)return;
     dy=e.touches[0].clientY-sy;
-    if(dy<-120&&!crossT)crossT=Date.now();  /* 深滑过阈值开始计时，停顿即多任务 */
+    lastMv=Date.now();
     if(dy<0){
       e.preventDefault&&e.preventDefault();
       if(!tmPend){ tmPend=true; raf(applyDrag); }
@@ -1032,7 +1032,9 @@
     draggingApp=false;
     app.style.webkitTransition=''; app.style.transition='';
     if(dy<-70){
-      if(crossT&&(Date.now()-crossT)>240){ openMtask(); }
+      /* 停顿通道：过 80px 后手指停住 ≥150ms → 多任务；否则快滑回桌面 */
+      var held=dy<-80&&(Date.now()-lastMv)>=150;
+      if(held){ openMtask(); }
       else{ goHome(); }
     }
     else{ app.style.webkitTransform=''; app.style.transform=''; app.style.opacity=''; }
