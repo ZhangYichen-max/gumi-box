@@ -40,9 +40,6 @@
   .desk{position:absolute;top:64px;left:0;right:0;bottom:70px;
     display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
     -webkit-align-items:center;align-items:center;padding-top:26px}
-  #dt{color:#bcd7e8;text-align:center;margin-bottom:34px}
-  #dt .d1{font-size:52px;font-weight:200;letter-spacing:1px}
-  #dt .d2{font-size:14px;margin-top:4px;color:#7fa3b8}
   /* 极简圆角设置图标（纯 CSS/SVG 生成） */
   .appicon{width:74px;height:74px;border-radius:22px;position:relative;cursor:pointer;
     background:linear-gradient(145deg,#f4f7fa,#dfe6ee);
@@ -57,6 +54,7 @@
     -webkit-align-items:center;align-items:center;
     -webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
   .appslot.drag{z-index:30}
+  .appslot.snap{-webkit-transition:left .16s ease-out, top .16s ease-out;transition:left .16s ease-out, top .16s ease-out}
   .appslot.drag .appicon{-webkit-transform:scale(1.12);transform:scale(1.12);
     -webkit-box-shadow:0 22px 44px #00000080, inset 0 1px 0 #ffffffcc;
     box-shadow:0 22px 44px #00000080, inset 0 1px 0 #ffffffcc}
@@ -134,9 +132,7 @@
         <span class="sbico"><span class="sig"></span><span class="batt"><i></i></span></span>
       </div>
       <div class="desk">
-        <div id="dt"><div class="d1">SkyOS</div><div class="d2">OS on HTML</div></div>
-        <div>
-          <div class="appslot" id="slotSettings">
+        <div class="appslot" id="slotSettings">
             <div class="appicon" id="btnSettings">
               <svg viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="12" r="3.2" fill="#5b6675"/>
@@ -146,7 +142,6 @@
             </div>
             <div class="applabel">设置</div>
           </div>
-        </div>
       </div>
     </div>
 
@@ -175,13 +170,11 @@
         <div class="aboutHero">
           <div class="oslogo"><span>S</span></div>
           <h2>SkyOS</h2>
-          <p>运行在 HTML 中的虚拟系统</p>
         </div>
         <div class="grp">
           <div class="row"><span class="k">设备名称</span><span class="v">SkyOS Phone</span></div>
           <div class="row"><span class="k">版本</span><span class="v">SkyOS 1.0.0</span></div>
-          <div class="row"><span class="k">内核</span><span class="v">HTML / CSS / JS</span></div>
-          <div class="row"><span class="k">屏幕</span><span class="v">390 × 844</span></div>
+          <div class="row"><span class="k">内核</span><span class="v">MegpoidKernel</span></div>
         </div>
       </div>
     </div>
@@ -315,11 +308,16 @@
     if(e.keyCode===27){ if(inAbout)hideAbout(); else if(inApp)goHome(false); }
   });
 
-  /* ===== 图标长按拖动 + Cookie 存位 ===== */
+  /* ===== 图标长按拖动 + 网格吸附 + Cookie 存位 ===== */
   var desk=document.querySelector('.desk');
   var slot=document.getElementById('slotSettings');
   var CK='skyos_icon_settings';
   var justDragged=false;
+  /* 网格：4 列 5 行，值为桌面百分比坐标（单元格中心） */
+  var GRID_X=[12.5,37.5,62.5,87.5];
+  var GRID_Y=[14,31,48,65,82];
+  function nearest(v,arr){var b=arr[0],d=1e9;for(var i=0;i<arr.length;i++){var dd=Math.abs(v-arr[i]);if(dd<d){d=dd;b=arr[i];}}return b;}
+  function snapGrid(xp,yp){return [nearest(xp,GRID_X),nearest(yp,GRID_Y)];}
 
   function getCookie(k){
     var m=new RegExp('(?:^|;\\s*)'+k+'=([^;]*)').exec(document.cookie);
@@ -333,12 +331,12 @@
     slot.style.left=xp+'%';
     slot.style.top=yp+'%';
   }
-  /* 读 Cookie 恢复位置，默认桌面中上 */
+  /* 读 Cookie 恢复位置（吸附到网格），无记录则默认左上第一格 */
   (function(){
     var v=getCookie(CK),ok=false;
-    if(v){var p=v.split(',');var x=parseFloat(p[0]),y=parseFloat(p[1]);
-      if(x>0&&x<100&&y>0&&y<100){placeIcon(x,y);ok=true;}}
-    if(!ok)placeIcon(50,34);
+    if(v){var p=v.split('_');var x=parseFloat(p[0]),y=parseFloat(p[1]);
+      if(x>0&&x<100&&y>0&&y<100){var g=snapGrid(x,y);placeIcon(g[0],g[1]);ok=true;}}
+    if(!ok)placeIcon(GRID_X[0],GRID_Y[0]);
   })();
 
   function pct(e){
@@ -359,10 +357,15 @@
     if(!dragging)return;
     dragging=false;
     slot.className='appslot';
+    /* 吸附到最近的网格位 */
+    var x=parseFloat(slot.style.left),y=parseFloat(slot.style.top);
+    var g=snapGrid(x,y);
+    slot.className='appslot snap';
+    placeIcon(g[0],g[1]);
     justDragged=true;
     setTimeout(function(){justDragged=false;},350);
-    var x=parseFloat(slot.style.left),y=parseFloat(slot.style.top);
-    setCookie(CK,x.toFixed(1)+','+y.toFixed(1));
+    setTimeout(function(){slot.className='appslot';},180);
+    setCookie(CK,g[0]+'_'+g[1]);
   }
 
   /* 触摸：长按 450ms 进入拖动 */
