@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>SkyOS · OS on HTML</title>
+<title>SkyOS</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overflow:hidden;background:#05060a;
@@ -164,7 +164,8 @@
   #app.dk .aboutHero h2{color:#eef2f6}
   #app.dk .sw{background:#3a414b}
   #app.dk .sec{color:#8a93a3}
-  .pg{position:absolute;inset:0;background:#f2f4f7;padding-top:44px;overflow:hidden;
+  .pg{position:absolute;inset:0;background:#f2f4f7;padding-top:44px;overflow-x:hidden;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
     -webkit-transition:-webkit-transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1);
     transition:transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1)}
   #pgSettings,#pgTheme,#pgMore,#pgBattery{-webkit-transform:translateX(0);transform:translateX(0)}
@@ -174,7 +175,7 @@
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
-  #pgSettings::after{content:"";position:absolute;inset:0;background:#000;opacity:0;
+  #pgSettings::after{content:"";position:fixed;inset:0;background:#000;opacity:0;
     pointer-events:none;z-index:9;
     -webkit-transition:opacity .32s cubic-bezier(.32,.72,.36,1);transition:opacity .32s cubic-bezier(.32,.72,.36,1)}
   #pgSettings.under::after{opacity:.16}
@@ -435,7 +436,7 @@
         <div class="aboutHero">
           <div class="oslogo"><span>S</span></div>
           <h2>SkyOS</h2>
-          <div class="osSub">纯 HTML 打造的移动操作系统</div>
+          <div class="osSub">轻快 · 纯粹 · 安全</div>
           <div class="verBig">1.1<i>.0</i></div>
           <div class="verLbl">VERSION 1.1.0 · 正式版</div>
         </div>
@@ -443,7 +444,7 @@
         <div class="grp">
           <div class="row"><span class="k">设备名称</span><span class="v">SkyOS Phone</span></div>
           <div class="row"><span class="k">内核</span><span class="v">MegpoidKernel</span></div>
-          <div class="row"><span class="k">界面引擎</span><span class="v">HTML5 · CSS3</span></div>
+          <div class="row"><span class="k">图形引擎</span><span class="v">MegpoidUI</span></div>
           <div class="row"><span class="k">多任务</span><span class="v">后台卡片 · 界面保留</span></div>
         </div>
         <div class="aboutFt">© 2027 ZhangYichen · zhangyichen.asia</div>
