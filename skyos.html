@@ -169,7 +169,7 @@
           <div class="row"><span class="k">设备名称</span><span class="v">SkyOS Phone</span></div>
           <div class="row"><span class="k">版本</span><span class="v">SkyOS 1.0.0</span></div>
           <div class="row"><span class="k">内核</span><span class="v">HTML / CSS / JS</span></div>
-          <div class="row"><span class="k">屏幕</span><span id="scr">—</span></div>
+          <div class="row"><span class="k">屏幕</span><span class="v">390 × 844</span></div>
         </div>
       </div>
     </div>
@@ -198,7 +198,6 @@
     document.getElementById('clock').innerHTML=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
   }
   tick(); setInterval(tick,15000);
-  document.getElementById('scr').innerHTML=window.innerWidth+' × '+window.innerHeight;
 
   /* 打开设置：从图标位置放大过渡 */
   function openSettings(){
@@ -223,12 +222,15 @@
   /* 回桌面：缩小过渡 + 手势跟手 */
   function goHome(follow){
     if(!inApp||animating)return;
-    if(!follow){animating=true;}
+    if(!follow)animating=true;
     inApp=false; inAbout=false;
     pgAbout.className='pg';
     app.className='';
     launcher.className='';
-    if(follow){app.style.webkitTransition='';app.style.transition='';}
+    /* 清掉手势留下的内联样式，让过渡动画接管，缩回隐藏 */
+    app.style.webkitTransition=''; app.style.transition='';
+    app.style.webkitTransform=''; app.style.transform='';
+    app.style.opacity='';
     setTimeout(function(){
       if(!inApp){
         pgSettings.style.webkitTransform='';pgSettings.style.transform='';
