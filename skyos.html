@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>SkyOS · OS on HTML</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;background:#05060a;
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-user-select:none;user-select:none}
+  /* ===== 手机外框（桌面居中，手机上全屏） ===== */
+  #stage{position:fixed;inset:0;display:-webkit-flex;display:flex;
+    -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+    background:radial-gradient(900px 500px at 70% -10%,#1a2f4a66,transparent),#05060a}
+  #phone{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+  @media(min-width:560px) and (min-height:640px){
+    #phone{width:390px;height:760px;border-radius:44px;
+      border:10px solid #16181d;
+      -webkit-box-shadow:0 30px 80px #000c,0 0 0 2px #2a2d35;box-shadow:0 30px 80px #000c,0 0 0 2px #2a2d35}
+  }
+  /* ===== 桌面 ===== */
+  #launcher{position:absolute;inset:0;
+    background:linear-gradient(160deg,#0e2036 0%,#14324a 45%,#0b2a35 100%);
+    -webkit-transition:opacity .28s ease, -webkit-transform .28s ease;
+    transition:opacity .28s ease, transform .28s ease;
+    -webkit-transform:scale(1);transform:scale(1)}
+  #launcher.dim{-webkit-transform:scale(.92);transform:scale(.92);opacity:0;pointer-events:none}
+  .sbar{position:absolute;top:0;left:0;right:0;height:44px;z-index:5;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:space-between;justify-content:space-between;
+    padding:0 22px;color:#dfeaf2;font-size:13px;font-weight:600;text-shadow:0 1px 2px #0006}
+  #clock{letter-spacing:.5px}
+  .sbico{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:5px}
+  .sig{display:inline-block;width:16px;height:10px;background:
+    linear-gradient(to right,#dfeaf2 0 3px,transparent 3px 5px,#dfeaf2 5px 8px,transparent 8px 10px,#dfeaf2 10px 13px,transparent 13px 15px)}
+  .batt{display:inline-block;width:20px;height:10px;border:1px solid #dfeaf2;border-radius:3px;position:relative}
+  .batt::before{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:#dfeaf2;border-radius:0 1px 1px 0}
+  .batt i{display:block;height:100%;width:70%;background:#7ee2a8;border-radius:1px}
+  .desk{position:absolute;top:64px;left:0;right:0;bottom:70px;
+    display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
+    -webkit-align-items:center;align-items:center;padding-top:26px}
+  #dt{color:#bcd7e8;text-align:center;margin-bottom:34px}
+  #dt .d1{font-size:52px;font-weight:200;letter-spacing:1px}
+  #dt .d2{font-size:14px;margin-top:4px;color:#7fa3b8}
+  /* 极简圆角设置图标（纯 CSS/SVG 生成） */
+  .appicon{width:74px;height:74px;border-radius:22px;position:relative;cursor:pointer;
+    background:linear-gradient(145deg,#f4f7fa,#dfe6ee);
+    -webkit-box-shadow:0 10px 24px #00000059, inset 0 1px 0 #ffffffcc;
+    box-shadow:0 10px 24px #00000059, inset 0 1px 0 #ffffffcc;
+    -webkit-transition:-webkit-transform .18s ease;transition:transform .18s ease}
+  .appicon:active{-webkit-transform:scale(.9);transform:scale(.9)}
+  .appicon svg{position:absolute;inset:12px;width:50px;height:50px}
+  .applabel{margin-top:9px;font-size:12.5px;color:#e6f1f8;text-shadow:0 1px 3px #0008}
+  /* ===== 全面屏手势条 ===== */
+  #homebar{position:absolute;left:50%;bottom:0;margin-left:-60px;width:120px;height:26px;z-index:60;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;cursor:pointer;touch-action:none}
+  #homebar b{display:block;width:110px;height:4.5px;border-radius:99px;background:#ffffffb8;
+    -webkit-transition:opacity .2s;transition:opacity .2s}
+  #edgeL{position:absolute;left:0;top:15%;bottom:15%;width:18px;z-index:59}
+  /* ===== App 层 ===== */
+  #app{position:absolute;inset:0;background:#f2f4f7;color:#1c2330;z-index:40;
+    opacity:0;-webkit-transform:scale(.35);transform:scale(.35);pointer-events:none;
+    -webkit-transform-origin:50% 62%;transform-origin:50% 62%;
+    -webkit-transition:opacity .3s ease, -webkit-transform .3s cubic-bezier(.2,.8,.3,1);
+    transition:opacity .3s ease, transform .3s cubic-bezier(.2,.8,.3,1);
+    border-radius:0;overflow:hidden}
+  #app.open{opacity:1;-webkit-transform:scale(1);transform:scale(1);pointer-events:auto}
+  .pg{position:absolute;inset:0;background:#f2f4f7;
+    -webkit-transition:-webkit-transform .3s cubic-bezier(.3,.8,.3,1);transition:transform .3s cubic-bezier(.3,.8,.3,1)}
+  #pgSettings{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgAbout{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgAbout.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  .nav{height:56px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:0 18px;background:#f2f4f7cc;position:relative;z-index:3}
+  .nav h1{font-size:19px;font-weight:700;flex:1;-webkit-flex:1;text-align:center}
+  .back{width:34px;height:34px;border-radius:99px;display:-webkit-flex;display:flex;
+    -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+    cursor:pointer;-webkit-transition:background .15s;transition:background .15s}
+  .back:active{background:#00000014}
+  .back svg{width:20px;height:20px}
+  .navsp{width:34px}
+  .list{padding:8px 14px}
+  .cell{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    background:#fff;border-radius:14px;padding:15px 16px;margin-bottom:10px;cursor:pointer;
+    -webkit-box-shadow:0 1px 2px #0000000a;box-shadow:0 1px 2px #0000000a;
+    -webkit-transition:background .12s;transition:background .12s}
+  .cell:active{background:#e9edf3}
+  .cico{width:30px;height:30px;border-radius:8px;margin-right:13px;flex-shrink:0;-webkit-flex-shrink:0;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+  .cico svg{width:18px;height:18px}
+  .ct{flex:1;-webkit-flex:1;font-size:15.5px;color:#1c2330}
+  .chev{width:8px;height:8px;border-top:2px solid #b6bec9;border-right:2px solid #b6bec9;
+    -webkit-transform:rotate(45deg);transform:rotate(45deg);margin-left:8px}
+  .sub2{font-size:13px;color:#8a93a3}
+  /* 关于手机 */
+  .aboutHero{text-align:center;padding:34px 0 26px}
+  .oslogo{width:86px;height:86px;margin:0 auto;border-radius:26px;
+    background:linear-gradient(145deg,#2e8b57,#123c26);
+    -webkit-box-shadow:0 14px 30px #2e8b5733;box-shadow:0 14px 30px #2e8b5733;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center}
+  .oslogo span{color:#fff;font-size:34px;font-weight:700;letter-spacing:1px}
+  .aboutHero h2{margin-top:16px;font-size:22px;color:#1c2330}
+  .aboutHero p{font-size:13.5px;color:#8a93a3;margin-top:4px}
+  .grp{background:#fff;border-radius:14px;margin:0 14px 10px;overflow:hidden;
+    -webkit-box-shadow:0 1px 2px #0000000a;box-shadow:0 1px 2px #0000000a}
+  .row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:14px 16px;border-top:1px solid #eef1f5;font-size:14.5px}
+  .row:first-child{border-top:none}
+  .row .k{color:#8a93a3;width:110px;flex-shrink:0;-webkit-flex-shrink:0}
+  .row .v{flex:1;-webkit-flex:1;text-align:right;color:#1c2330;font-weight:600}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="phone">
+
+    <!-- 桌面 -->
+    <div id="launcher">
+      <div class="sbar">
+        <span id="clock">21:00</span>
+        <span class="sbico"><span class="sig"></span><span class="batt"><i></i></span></span>
+      </div>
+      <div class="desk">
+        <div id="dt"><div class="d1">SkyOS</div><div class="d2">OS on HTML</div></div>
+        <div>
+          <div class="appicon" id="btnSettings">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="3.2" fill="#5b6675"/>
+              <path d="M12 2.6l1.1 2.6a7.4 7.4 0 0 1 1.9.8l2.7-.8 1.9 1.9-.8 2.7c.4.6.6 1.2.8 1.9l2.6 1.1v2.4l-2.6 1.1a7.4 7.4 0 0 1-.8 1.9l.8 2.7-1.9 1.9-2.7-.8a7.4 7.4 0 0 1-1.9.8L12 21.4l-1.1-2.6a7.4 7.4 0 0 1-1.9-.8l-2.7.8-1.9-1.9.8-2.7a7.4 7.4 0 0 1-.8-1.9L1.8 12v-2.4l2.6-1.1c.2-.7.4-1.3.8-1.9L4.4 3.9l1.9-1.9 2.7.8a7.4 7.4 0 0 1 1.9-.8L12 2.6z"
+                stroke="#5b6675" stroke-width="1.7" fill="none" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="applabel">设置</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 设置 App -->
+    <div id="app">
+      <div class="pg" id="pgSettings">
+        <div class="nav"><span class="navsp"></span><h1>设置</h1><span class="navsp"></span></div>
+        <div class="list">
+          <div class="cell" id="cellAbout">
+            <div class="cico" style="background:#2e8b571a">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#2e8b57" stroke-width="1.8"/><path d="M12 10.5v6" stroke="#2e8b57" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" fill="#2e8b57"/></svg>
+            </div>
+            <div class="ct">关于手机</div>
+            <span class="sub2">SkyOS 1.0.0</span>
+            <div class="chev"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pg" id="pgAbout">
+        <div class="nav">
+          <span class="back" id="btnBack">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h1>关于手机</h1><span class="navsp"></span>
+        </div>
+        <div class="aboutHero">
+          <div class="oslogo"><span>S</span></div>
+          <h2>SkyOS</h2>
+          <p>运行在 HTML 中的虚拟系统</p>
+        </div>
+        <div class="grp">
+          <div class="row"><span class="k">设备名称</span><span class="v">SkyOS Phone</span></div>
+          <div class="row"><span class="k">版本</span><span class="v">SkyOS 1.0.0</span></div>
+          <div class="row"><span class="k">内核</span><span class="v">HTML / CSS / JS</span></div>
+          <div class="row"><span class="k">屏幕</span><span id="scr">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 全面屏手势 -->
+    <div id="edgeL"></div>
+    <div id="homebar"><b></b></div>
+
+  </div>
+</div>
+<script>
+/* SkyOS 1.0.0 — 纯 ES5，兼容老内核 webview */
+(function(){
+  var app=document.getElementById('app');
+  var launcher=document.getElementById('launcher');
+  var pgSettings=document.getElementById('pgSettings');
+  var pgAbout=document.getElementById('pgAbout');
+  var icon=document.getElementById('btnSettings');
+  var homebar=document.getElementById('homebar');
+  var edgeL=document.getElementById('edgeL');
+  var inApp=false, inAbout=false, animating=false;
+
+  /* 状态栏时钟 */
+  function tick(){
+    var d=new Date(),h=d.getHours(),m=d.getMinutes();
+    document.getElementById('clock').innerHTML=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+  }
+  tick(); setInterval(tick,15000);
+  document.getElementById('scr').innerHTML=window.innerWidth+' × '+window.innerHeight;
+
+  /* 打开设置：从图标位置放大过渡 */
+  function openSettings(){
+    if(inApp||animating)return;
+    animating=true; inApp=true;
+    var r=icon.getBoundingClientRect(),
+        pr=document.getElementById('phone').getBoundingClientRect();
+    var ox=(r.left+r.width/2-pr.left), oy=(r.top+r.height/2-pr.top);
+    app.style.webkitTransformOrigin=ox+'px '+oy+'px';
+    app.style.transformOrigin=ox+'px '+oy+'px';
+    app.style.webkitTransition='none'; app.style.transition='none';
+    app.style.opacity='0';
+    app.style.webkitTransform='scale(.35)'; app.style.transform='scale(.35)';
+    setTimeout(function(){
+      app.style.webkitTransition=''; app.style.transition='';
+      app.style.opacity=''; app.style.webkitTransform=''; app.style.transform='';
+      app.className='open';
+      launcher.className='dim';
+      setTimeout(function(){animating=false;},320);
+    },30);
+  }
+  /* 回桌面：缩小过渡 + 手势跟手 */
+  function goHome(follow){
+    if(!inApp||animating)return;
+    if(!follow){animating=true;}
+    inApp=false; inAbout=false;
+    pgAbout.className='pg';
+    app.className='';
+    launcher.className='';
+    if(follow){app.style.webkitTransition='';app.style.transition='';}
+    setTimeout(function(){
+      if(!inApp){
+        pgSettings.style.webkitTransform='';pgSettings.style.transform='';
+      }
+      animating=false;
+    },320);
+  }
+
+  /* 页面切换：关于手机 */
+  function showAbout(){ if(!inAbout){inAbout=true;pgAbout.className='pg show';} }
+  function hideAbout(){ if(inAbout){inAbout=false;pgAbout.className='pg';} }
+
+  icon.addEventListener('click',function(e){e.preventDefault();openSettings();});
+  document.getElementById('cellAbout').addEventListener('click',showAbout);
+  document.getElementById('btnBack').addEventListener('click',hideAbout);
+  edgeL.addEventListener('click',function(){ if(inAbout)hideAbout(); else if(inApp)goHome(false); });
+
+  /* ===== 全面屏手势 ===== */
+  var sy=0,dy=0,dragging=false;
+  function ts(e){
+    if(!inApp)return;
+    sy=e.touches[0].clientY; dy=0; dragging=true;
+    app.style.webkitTransition='none'; app.style.transition='none';
+  }
+  function tm(e){
+    if(!dragging)return;
+    dy=e.touches[0].clientY-sy;
+    if(dy<0){
+      var s=1+dy/700; if(s<.55)s=.55;
+      app.style.webkitTransform='translateY('+dy+'px) scale('+s+')';
+      app.style.transform='translateY('+dy+'px) scale('+s+')';
+      app.style.opacity=Math.max(1+dy/500,0);
+      e.preventDefault&&e.preventDefault();
+    }
+  }
+  function te(){
+    if(!dragging)return;
+    dragging=false;
+    app.style.webkitTransition=''; app.style.transition='';
+    if(dy<-70){ goHome(true); }
+    else{
+      app.style.webkitTransform=''; app.style.transform=''; app.style.opacity='';
+    }
+  }
+  homebar.addEventListener('touchstart',ts,false);
+  homebar.addEventListener('touchmove',tm,false);
+  homebar.addEventListener('touchend',te,false);
+  homebar.addEventListener('click',function(){ if(!dragging&&inApp)goHome(false); });
+
+  /* 左边缘右滑返回（关于手机页内） */
+  var ex=0,edx=0,edrag=false;
+  edgeL.addEventListener('touchstart',function(e){ex=e.touches[0].clientX;edx=0;edrag=true;},false);
+  edgeL.addEventListener('touchmove',function(e){
+    if(!edrag)return; edx=e.touches[0].clientX-ex;
+    if(edx>0&&inAbout){
+      pgAbout.style.webkitTransition='none';pgAbout.style.transition='none';
+      pgAbout.style.webkitTransform='translateX('+Math.max(100-edx/3,0)+'%)';
+      pgAbout.style.transform='translateX('+Math.max(100-edx/3,0)+'%)';
+    }
+  },false);
+  edgeL.addEventListener('touchend',function(){
+    if(!edrag)return; edrag=false;
+    pgAbout.style.webkitTransition='';pgAbout.style.transition='';
+    pgAbout.style.webkitTransform='';pgAbout.style.transform='';
+    if(edx>50&&inAbout)hideAbout();
+  },false);
+
+  /* Esc 兜底（PC） */
+  document.addEventListener('keydown',function(e){
+    if(e.keyCode===27){ if(inAbout)hideAbout(); else if(inApp)goHome(false); }
+  });
+})();
+</script>
+</body>
+</html>
