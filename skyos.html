@@ -156,10 +156,11 @@
   #app.dk .aboutHero h2{color:#eef2f6}
   #app.dk .sw{background:#3a414b}
   #app.dk .sec{color:#8a93a3}
-  .pg{position:absolute;inset:0;background:#f2f4f7;padding-top:44px;overflow-x:hidden;overflow-y:auto;
-    -webkit-overflow-scrolling:touch;
+  .pg{position:absolute;inset:0;background:#f2f4f7;overflow:hidden;
     -webkit-transition:-webkit-transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1);
     transition:transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1)}
+  .pbody{position:absolute;top:100px;left:0;right:0;bottom:0;
+    overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
   #pgSettings,#pgTheme,#pgMore,#pgBattery{-webkit-transform:translateX(0);transform:translateX(0)}
   #pgSettings{z-index:1}
   #pgTheme,#pgMore,#pgAbout,#pgBattery{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
@@ -167,12 +168,13 @@
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
-  #pgSettings::after{content:"";position:fixed;inset:0;background:#000;opacity:0;
+  #pgSettings::after{content:"";position:absolute;inset:0;background:#000;opacity:0;
     pointer-events:none;z-index:9;
     -webkit-transition:opacity .32s cubic-bezier(.32,.72,.36,1);transition:opacity .32s cubic-bezier(.32,.72,.36,1)}
   #pgSettings.under::after{opacity:.16}
-  .nav{height:56px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
-    padding:0 18px;background:#f2f4f7cc;position:relative;z-index:3;
+  .nav{height:56px;position:absolute;top:44px;left:0;right:0;z-index:5;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:0 18px;background:#f2f4f7cc;
     -webkit-transition:background-color .25s ease;transition:background-color .25s ease}
   .nav h1{font-size:19px;font-weight:700;flex:1;-webkit-flex:1;text-align:left;
     margin-left:8px;color:#1c2330}
@@ -320,6 +322,7 @@
 
       <div class="pg" id="pgSettings">
         <div class="nav"><h1>设置</h1></div>
+        <div class="pbody">
         <div class="list">
           <div class="cell" id="cellTheme">
             <div class="cico acc-tint" id="cicoTheme">
@@ -358,6 +361,7 @@
             <div class="chev"></div>
           </div>
         </div>
+        </div>
       </div>
 
       <div class="pg" id="pgTheme">
@@ -365,12 +369,14 @@
           <span class="back" data-back="pgTheme"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <h1>壁纸与颜色</h1>
         </div>
+        <div class="pbody">
         <div class="sec">主题色</div>
         <div class="swr" id="swAccents"></div>
         <div class="hint">主题色影响应用内的按钮、图标与开关。</div>
         <div class="sec">桌面背景</div>
         <div class="swr" id="swWalls"></div>
         <div class="hint">桌面背景改变时，状态栏与底部小横条会自动切换深浅色。</div>
+        </div>
       </div>
 
       <div class="pg" id="pgMore">
@@ -378,6 +384,7 @@
           <span class="back" data-back="pgMore"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <h1>更多设置</h1>
         </div>
+        <div class="pbody">
         <div class="list">
           <div class="cell" id="cellReset">
             <div class="cico" style="background:#e0483e1a">
@@ -394,6 +401,7 @@
           <div class="row navopt" id="navButtons"><span class="nopt">虚拟按键</span><span class="chk" id="chkButtons">✓</span></div>
         </div>
         <div class="hint">选择后立即生效。</div>
+        </div>
       </div>
 
       <div class="pg" id="pgBattery">
@@ -401,6 +409,7 @@
           <span class="back" data-back="pgBattery"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <h1>电池</h1>
         </div>
+        <div class="pbody">
         <div class="list">
           <div class="cell" id="cellPct">
             <div class="cico acc-tint" id="cicoPct">
@@ -411,6 +420,7 @@
           </div>
         </div>
         <div class="hint">开启后状态栏仅显示电量数字，隐藏电池图标。</div>
+        </div>
       </div>
 
       <div class="pg" id="pgAbout">
@@ -418,6 +428,7 @@
           <span class="back" data-back="pgAbout"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <h1>关于手机</h1>
         </div>
+        <div class="pbody">
         <div class="aboutHero">
           <div class="brandRow"><img src="skyos_logo.png" alt="SkyOS"><span>SkyOS</span></div>
           <div class="osSub">轻快 · 纯粹 · 安全</div>
@@ -437,6 +448,7 @@
           </div>
         </div>
         <div class="hint">检查系统是否有新版本可用。</div>
+        </div>
       </div>
     </div>
 
@@ -1182,22 +1194,6 @@
     if(g[0]!==snapGrid(x,y)[0]||g[1]!==snapGrid(x,y)[1]){
       placeIcon(g[0],g[1]);
       setCookie(CK,g[0]+'_'+g[1]);
-    }
-  })();
-
-  /* 页面滚动时标题栏吸顶（滚动补偿，比 sticky 兼容老内核） */
-  (function(){
-    var ids=['pgSettings','pgTheme','pgMore','pgBattery','pgAbout'];
-    for(var i=0;i<ids.length;i++){
-      (function(pgEl){
-        var nv=pgEl.querySelector?pgEl.querySelector('.nav'):null;
-        if(!nv)return;
-        pgEl.addEventListener('scroll',function(){
-          var s=pgEl.scrollTop||0;
-          nv.style.webkitTransform=s?('translateY('+s+'px)'):'';
-          nv.style.transform=s?('translateY('+s+'px)'):'';
-        },false);
-      })(document.getElementById(ids[i]));
     }
   })();
 })();
