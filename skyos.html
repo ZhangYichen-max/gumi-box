@@ -55,7 +55,7 @@
     -webkit-align-items:center;align-items:center;
     -webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
   .appslot.drag{z-index:30}
-  .appslot.snap{-webkit-transition:left .16s ease-out, top .16s ease-out;transition:left .16s ease-out, top .16s ease-out}
+  .appslot.snap{-webkit-transition:left .12s ease-out, top .12s ease-out;transition:left .12s ease-out, top .12s ease-out}
   .appicon{width:74px;height:74px;border-radius:22px;position:relative;cursor:pointer;
     background:linear-gradient(145deg,#f4f7fa,#dfe6ee);
     -webkit-box-shadow:0 10px 24px #00000059, inset 0 1px 0 #ffffffcc;
@@ -77,9 +77,8 @@
   .wall-light .wclock .wt{color:#2b3440;text-shadow:none}
   .wall-light .wclock .wd{color:#5b6675;text-shadow:none}
   .wboost{width:92px;padding:13px 0 10px;border-radius:22px;text-align:center;
-    background:#ffffff24;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-    border:1px solid #ffffff26}
-  .wall-light .wboost{background:#ffffffa6;border-color:#00000012}
+    background:#ffffff2e;border:1px solid #ffffff26}
+  .wall-light .wboost{background:#ffffffc4;border-color:#00000012}
   .wboost svg{width:30px;height:30px}
   .wboost .wl{font-size:12px;color:#eef4f9;margin-top:7px;font-weight:600}
   .wall-light .wboost .wl{color:#2b3440}
@@ -111,9 +110,12 @@
   #app{position:absolute;inset:0;background:#f2f4f7;color:#1c2330;z-index:40;
     opacity:0;-webkit-transform:scale(.35);transform:scale(.35);pointer-events:none;
     -webkit-transform-origin:50% 62%;transform-origin:50% 62%;
-    -webkit-transition:opacity .3s ease, -webkit-transform .3s cubic-bezier(.2,.8,.3,1);
-    transition:opacity .3s ease, transform .3s cubic-bezier(.2,.8,.3,1);
-    overflow:hidden}
+    -webkit-transition:opacity .26s ease, -webkit-transform .26s cubic-bezier(.2,.7,.3,1);
+    transition:opacity .26s ease, transform .26s cubic-bezier(.2,.7,.3,1);
+    overflow:hidden;
+    will-change:transform,opacity}
+  #launcher{will-change:transform,opacity}
+  #mtask{will-change:opacity}
   #app.open{opacity:1;-webkit-transform:scale(1);transform:scale(1);pointer-events:auto}
   /* 应用内深色模式 */
   #app.dk{background:#12161c;color:#eef2f6}
@@ -132,7 +134,7 @@
   #app.dk .sw{background:#3a414b}
   #app.dk .sec{color:#8a93a3}
   .pg{position:absolute;inset:0;background:#f2f4f7;padding-top:44px;
-    -webkit-transition:-webkit-transform .3s cubic-bezier(.3,.8,.3,1);transition:transform .3s cubic-bezier(.3,.8,.3,1)}
+    -webkit-transition:-webkit-transform .26s cubic-bezier(.3,.8,.3,1);transition:transform .26s cubic-bezier(.3,.8,.3,1)}
   #pgSettings,#pgTheme,#pgMore{-webkit-transform:translateX(0);transform:translateX(0)}
   #pgTheme,#pgMore,#pgAbout{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
   #pgTheme.show,#pgMore.show,#pgAbout.show{-webkit-transform:translateX(0);transform:translateX(0)}
@@ -203,18 +205,17 @@
   #app.mt{opacity:1;pointer-events:auto;
     -webkit-transform:scale(.72) translateY(4%);transform:scale(.72) translateY(4%);
     border-radius:20px;
-    -webkit-box-shadow:0 24px 60px #000000cc;box-shadow:0 24px 60px #000000cc;
-    -webkit-transition:-webkit-transform .3s cubic-bezier(.2,.8,.3,1), opacity .25s;
-    transition:transform .3s cubic-bezier(.2,.8,.3,1), opacity .25s}
+    -webkit-box-shadow:0 16px 36px #000000aa;box-shadow:0 16px 36px #000000aa;
+    -webkit-transition:-webkit-transform .26s cubic-bezier(.2,.8,.3,1), opacity .2s;
+    transition:transform .26s cubic-bezier(.2,.8,.3,1), opacity .2s}
   #app.mt.fly{-webkit-transform:scale(.6) translateY(-135%);transform:scale(.6) translateY(-135%);opacity:0}
   /* ===== 模态弹窗（自制 UI） ===== */
   #modal{position:absolute;inset:0;z-index:70;display:none;
     -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
     background:#00000066}
   #modal.show{display:-webkit-flex;display:flex}
-  .mbox{width:272px;background:#f8f9fbe6;border-radius:18px;overflow:hidden;text-align:center;
-    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-    -webkit-box-shadow:0 20px 60px #00000059;box-shadow:0 20px 60px #00000059}
+  .mbox{width:272px;background:#f8f9fbf5;border-radius:18px;overflow:hidden;text-align:center;
+    -webkit-box-shadow:0 12px 32px #00000045;box-shadow:0 12px 32px #00000045}
   .mtitle{font-size:16.5px;font-weight:700;color:#1c2330;padding:20px 22px 4px}
   .mtext{font-size:13.5px;color:#5b6675;padding:8px 22px 18px;line-height:1.6}
   .mrow{display:-webkit-flex;display:flex;border-top:1px solid #0000001f}
@@ -691,8 +692,15 @@
     },300);
   }
   mtask.addEventListener('click',function(){ exitMtask(); },false);
-  /* 卡片手势：上滑清除 / 点按返回 */
-  var cY=0,cDy=0,cDrag=false;
+  /* 卡片手势：上滑清除 / 点按返回（rAF 节流） */
+  var cY=0,cDy=0,cDrag=false,cPend=false;
+  function applyCard(){
+    cPend=false;
+    if(!mtMode||!cDrag||cDy>=0)return;
+    app.style.webkitTransform='scale(.72) translateY('+cDy+'px)';
+    app.style.transform='scale(.72) translateY('+cDy+'px)';
+    app.style.opacity=Math.max(1+cDy/400,0);
+  }
   app.addEventListener('touchstart',function(e){
     if(!mtMode)return;
     cY=e.touches[0].clientY; cDy=0; cDrag=true;
@@ -702,10 +710,8 @@
     if(!mtMode||!cDrag)return;
     cDy=e.touches[0].clientY-cY;
     if(cDy<0){
-      app.style.webkitTransform='scale(.72) translateY('+cDy+'px)';
-      app.style.transform='scale(.72) translateY('+cDy+'px)';
-      app.style.opacity=Math.max(1+cDy/400,0);
       e.preventDefault&&e.preventDefault();
+      if(!cPend){ cPend=true; raf(applyCard); }
     }
   },false);
   app.addEventListener('touchend',function(){
@@ -872,22 +878,28 @@
   document.addEventListener('mouseup',function(){ lp=false; clearTimeout(pressT); if(dragging)endDrag(); },false);
 
   /* ===== 全面屏手势 ===== */
-  var sy=0,dy=0,draggingApp=false,crossT=0;
+  var sy=0,dy=0,draggingApp=false,crossT=0,tmPend=false;
+  var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(f){setTimeout(f,16);};
   function ts(e){
     if(!inApp||mtMode)return;
     sy=e.touches[0].clientY; dy=0; crossT=0; draggingApp=true;
     app.style.webkitTransition='none'; app.style.transition='none';
+  }
+  function applyDrag(){
+    tmPend=false;
+    if(!draggingApp)return;
+    var s=1+dy/700; if(s<.55)s=.55;
+    app.style.webkitTransform='translateY('+dy+'px) scale('+s+')';
+    app.style.transform='translateY('+dy+'px) scale('+s+')';
+    app.style.opacity=Math.max(1+dy/500,0);
   }
   function tm(e){
     if(!draggingApp)return;
     dy=e.touches[0].clientY-sy;
     if(dy<-120&&!crossT)crossT=Date.now();  /* 深滑过阈值开始计时，停顿即多任务 */
     if(dy<0){
-      var s=1+dy/700; if(s<.55)s=.55;
-      app.style.webkitTransform='translateY('+dy+'px) scale('+s+')';
-      app.style.transform='translateY('+dy+'px) scale('+s+')';
-      app.style.opacity=Math.max(1+dy/500,0);
       e.preventDefault&&e.preventDefault();
+      if(!tmPend){ tmPend=true; raf(applyDrag); }
     }
   }
   function te(){
