@@ -1012,14 +1012,17 @@
 
   /* ===== 全面屏手势（应用内回桌面/多任务；桌面停顿上滑直达多任务） ===== */
   var sy=0,dy=0,draggingApp=false,lastMv=0,tmPend=false,wasInApp=false;
+  var sigY=0,py=0,pt=0,velV=0;   /* 抖动容差 + 释放速度 */
+  var lastTouchT=0;    /* 触摸后抑制合成 click */
   var bgApp=false;      /* 应用是否在后台 */
   var emptyMt=false;   /* 多任务空态（无后台应用） */
   var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(f){setTimeout(f,16);};
   function setHint(t){ document.getElementById('mthint').innerHTML=t; }
   function ts(e){
     if(mtMode||animating)return;
+    lastTouchT=Date.now();
     sy=e.touches[0].clientY; dy=0; lastMv=Date.now(); draggingApp=true;
-    wasInApp=inApp;
+    wasInApp=inApp; sigY=sy; py=sy; pt=Date.now(); velV=0;
     if(inApp){ app.style.webkitTransition='none'; app.style.transition='none'; }
   }
   function applyDrag(){
@@ -1032,8 +1035,13 @@
   }
   function tm(e){
     if(!draggingApp)return;
-    dy=e.touches[0].clientY-sy;
-    lastMv=Date.now();
+    var y=e.touches[0].clientY, now=Date.now();
+    /* 释放速度（px/ms） */
+    if(pt){ var dt=now-pt; if(dt>0)velV=(y-py)/dt; }
+    py=y; pt=now;
+    dy=y-sy;
+    /* 抖动容差：位移不足 3px 不算移动，不刷新停顿计时 */
+    if(Math.abs(y-sigY)>3){ sigY=y; lastMv=now; }
     if(dy<0&&wasInApp){
       e.preventDefault&&e.preventDefault();
       if(!tmPend){ tmPend=true; raf(applyDrag); }
@@ -1042,9 +1050,13 @@
   function te(){
     if(!draggingApp)return;
     draggingApp=false;
+    lastTouchT=Date.now();
     if(wasInApp){ app.style.webkitTransition=''; app.style.transition=''; }
     if(dy<-70){
-      var held=dy<-80&&(Date.now()-lastMv)>=150;
+      /* 停顿判定双保险：抖动容差后的静止 ≥120ms，或释放速度接近零（<0.3px/ms） */
+      var stall=(Date.now()-lastMv)>=120;
+      var slow=Math.abs(velV)<0.3;
+      var held=dy<-70&&(stall||slow);
       if(wasInApp){
         if(held){ openMtask(); } else { goHome(); }
       }else if(held){
@@ -1067,6 +1079,7 @@
   homebar.addEventListener('touchmove',tm,false);
   homebar.addEventListener('touchend',te,false);
   homebar.addEventListener('click',function(){
+    if(Date.now()-lastTouchT<600)return;   /* 触摸手势后的合成 click 一律忽略 */
     if(emptyMt){ emptyMt=false; mtask.className=''; return; }
     if(mtMode){ exitMtask(); return; }
     if(!draggingApp&&inApp)goHome();
