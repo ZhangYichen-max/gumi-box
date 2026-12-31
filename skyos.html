@@ -124,14 +124,6 @@
     stroke-linecap:round;stroke-linejoin:round}
   /* ===== 电量百分比 ===== */
   .pct{display:none;font-size:11px;font-weight:700;letter-spacing:.2px}
-  /* ===== 图标放大过渡层（打开：图标铺满渐隐露出内容；退出：内容缩小、图标渐显收束） ===== */
-  #zoomer{position:absolute;left:-10px;top:-10px;width:1px;height:1px;z-index:46;
-    pointer-events:none;overflow:hidden;opacity:0;
-    -webkit-transform-origin:50% 50%;transform-origin:50% 50%;
-    -webkit-transition:-webkit-transform .45s cubic-bezier(.3,.75,.25,1),
-      opacity .24s ease, border-radius .45s cubic-bezier(.3,.75,.25,1);
-    transition:transform .45s cubic-bezier(.3,.75,.25,1),
-      opacity .24s ease, border-radius .45s cubic-bezier(.3,.75,.25,1)}
   /* ===== App 层 ===== */
   #app{position:absolute;inset:0;background:#f2f4f7;color:#1c2330;z-index:40;
     opacity:0;-webkit-transform:scale(.35);transform:scale(.35);pointer-events:none;
@@ -465,7 +457,6 @@
     </div>
 
     <!-- 全面屏手势 / 虚拟按键 -->
-    <div id="zoomer"></div>
     <div id="homebar"><b></b></div>
     <div id="navbar">
       <div class="navbtn" id="nbBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
@@ -494,7 +485,6 @@
   var pgBattery=document.getElementById('pgBattery');
   var pgAbout=document.getElementById('pgAbout');
   var navbar=document.getElementById('navbar');
-  var zoomer=document.getElementById('zoomer');
   var inApp=false, animating=false, mtMode=false;
   var mtask=document.getElementById('mtask');
   var curPage='pgSettings';   /* app 内当前页 */
@@ -748,88 +738,48 @@
   desk.addEventListener('mouseup',function(){clearTimeout(dpT);},false);
 
   /* ===== App 打开/关闭 ===== */
-  /* ===== App 打开：图标放大铺满 → 渐变为应用内容 ===== */
+  /* ===== App 打开：从图标位置放大淡入 ===== */
   function openSettings(){
     if(inApp||animating)return;
     animating=true; inApp=true; bgApp=true;
     /* 不重置 curPage —— 后台保留的界面原样恢复 */
     var r=icon.getBoundingClientRect(),
         pr=document.getElementById('phone').getBoundingClientRect();
-    /* 克隆图标做放大层 */
-    var c=icon.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('style');
-    zoomer.innerHTML=''; zoomer.appendChild(c);
-    zoomer.style.left=(r.left-pr.left)+'px'; zoomer.style.top=(r.top-pr.top)+'px';
-    zoomer.style.width=r.width+'px'; zoomer.style.height=r.height+'px';
-    zoomer.style.borderRadius='22px';
-    zoomer.style.webkitTransition='none'; zoomer.style.transition='none';
-    zoomer.style.opacity='1';
-    zoomer.style.webkitTransform='scale(1)'; zoomer.style.transform='scale(1)';
-    /* 计算铺满全屏所需缩放（以图标中心为原点覆盖四角） */
-    var cx=r.left-pr.left+r.width/2, cy=r.top-pr.top+r.height/2;
-    var n=Math.max(cx*2/r.width,(pr.width-cx)*2/r.width,
-                   cy*2/r.height,(pr.height-cy)*2/r.height);
-    /* app 立即全屏就位，先被放大层遮住 */
+    app.style.webkitTransformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
+    app.style.transformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
     app.style.webkitTransition='none'; app.style.transition='none';
-    app.style.opacity='1';
-    app.style.webkitTransform='none'; app.style.transform='none';
-    app.className='open'+(P.dark?' dk':'');
-    launcher.className='dim';
-    icon.style.visibility='hidden';
-    void zoomer.offsetWidth;  /* 强制 reflow，以下开始过渡 */
-    zoomer.style.webkitTransition=''; zoomer.style.transition='';
-    /* 缩放先行，中段渐隐露出 app 内容（图标→内容的渐变） */
-    zoomer.style.webkitTransitionDelay='0s,.24s,0s';
-    zoomer.style.transitionDelay='0s,.24s,0s';
-    zoomer.style.webkitTransform='scale('+n+')'; zoomer.style.transform='scale('+n+')';
-    zoomer.style.opacity='0'; zoomer.style.borderRadius='0px';
-    app.style.webkitTransition=''; app.style.transition='';
+    app.style.opacity='0'; app.style.webkitTransform='scale(.35)'; app.style.transform='scale(.35)';
     setTimeout(function(){
-      zoomer.innerHTML=''; zoomer.style.opacity='0'; zoomer.style.left='-10px';
-      zoomer.style.webkitTransitionDelay=''; zoomer.style.transitionDelay='';
+      app.style.webkitTransition=''; app.style.transition='';
       app.style.opacity=''; app.style.webkitTransform=''; app.style.transform='';
-      icon.style.visibility='';
-      animating=false; updateHomebar();
-    },490);
+      setAppClass();
+      launcher.className='dim';
+      updateHomebar();
+      setTimeout(function(){animating=false;},410);
+    },30);
   }
   /* 回桌面：只隐藏，不重置页内状态（保留所在界面） */
-  /* 回桌面：内容缩回图标 + 图标渐显收束（与打开动画对称） */
+  /* 回桌面：缩回图标（与打开动画对称） */
   function goHome(){
     if(!inApp||animating)return;
     animating=true; inApp=false; mtMode=false;
     mtask.className='';
     var r=icon.getBoundingClientRect(),
         pr=document.getElementById('phone').getBoundingClientRect();
-    var cx=r.left-pr.left+r.width/2, cy=r.top-pr.top+r.height/2;
-    /* 图标渐显层：app 缩小同时图标在同位置渐显成型 */
-    var c=icon.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('style');
-    zoomer.innerHTML=''; zoomer.appendChild(c);
-    zoomer.style.left=(r.left-pr.left)+'px'; zoomer.style.top=(r.top-pr.top)+'px';
-    zoomer.style.width=r.width+'px'; zoomer.style.height=r.height+'px';
-    zoomer.style.borderRadius='22px';
-    zoomer.style.webkitTransition='none'; zoomer.style.transition='none';
-    zoomer.style.opacity='0';
-    zoomer.style.webkitTransform='scale(1)'; zoomer.style.transform='scale(1)';
-    icon.style.visibility='hidden';
-    /* app 以图标为原点缩小渐隐 */
-    app.style.webkitTransformOrigin=cx+'px '+cy+'px'; app.style.transformOrigin=cx+'px '+cy+'px';
+    app.style.webkitTransformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
+    app.style.transformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
     app.style.opacity='0';
     app.style.webkitTransform='scale(.15)'; app.style.transform='scale(.15)';
     app.style.boxShadow=''; app.style.webkitBoxShadow='';
     app.className=(P.dark?' dk':'');
     launcher.className='';
     updateHomebar();
-    void zoomer.offsetWidth;
-    zoomer.style.webkitTransition=''; zoomer.style.transition='';
-    zoomer.style.webkitTransitionDelay='0s,0s,0s'; zoomer.style.transitionDelay='0s,0s,0s';
-    zoomer.style.opacity='1';   /* 图标渐显接棒 */
     setTimeout(function(){
-      zoomer.innerHTML=''; zoomer.style.opacity='0'; zoomer.style.left='-10px';
-      zoomer.style.webkitTransitionDelay=''; zoomer.style.transitionDelay='';
-      app.style.opacity=''; app.style.webkitTransform=''; app.style.transform='';
+      app.style.opacity='';
+      app.style.webkitTransform=''; app.style.transform='';
       app.style.webkitTransformOrigin='50% 62%'; app.style.transformOrigin='50% 62%';
-      icon.style.visibility='';
       animating=false;
-    },450);
+    },400);
   }
   /* 清后台：重置应用内页面状态 */
   function resetAppState(){
