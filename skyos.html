@@ -403,7 +403,7 @@
             <div class="sw" id="swPct"><b></b></div>
           </div>
         </div>
-        <div class="hint">开启后在状态栏电池图标左侧显示电量百分比。</div>
+        <div class="hint">开启后状态栏仅显示电量数字，隐藏电池图标。</div>
       </div>
 
       <div class="pg" id="pgAbout">
@@ -738,16 +738,27 @@
     },30);
   }
   /* 回桌面：只隐藏，不重置页内状态（保留所在界面） */
+  /* 回桌面：缩回图标（与打开动画对称） */
   function goHome(){
     if(!inApp||animating)return;
     animating=true; inApp=false; mtMode=false;
     mtask.className='';
+    var r=icon.getBoundingClientRect(),
+        pr=document.getElementById('phone').getBoundingClientRect();
+    app.style.webkitTransformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
+    app.style.transformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
+    app.style.opacity='0';
+    app.style.webkitTransform='scale(.15)'; app.style.transform='scale(.15)';
+    app.style.boxShadow=''; app.style.webkitBoxShadow='';
     app.className=(P.dark?' dk':'');
     launcher.className='';
     updateHomebar();
-    app.style.webkitTransition=''; app.style.transition='';
-    app.style.webkitTransform=''; app.style.transform=''; app.style.opacity='';
-    setTimeout(function(){animating=false;},390);
+    setTimeout(function(){
+      app.style.opacity='';
+      app.style.webkitTransform=''; app.style.transform='';
+      app.style.webkitTransformOrigin='50% 62%'; app.style.transformOrigin='50% 62%';
+      animating=false;
+    },400);
   }
   /* 清后台：重置应用内页面状态 */
   function resetAppState(){
@@ -877,8 +888,7 @@
     else if(inApp)goHome();
   },false);
   document.getElementById('nbHome').addEventListener('click',function(){
-    if(mtMode){ exitMtask(); return; }
-    if(inApp)goHome();
+    if(inApp&&!animating)goHome();
   },false);
   document.getElementById('nbMt').addEventListener('click',function(){
     if(mtMode){ exitMtask(); return; }
