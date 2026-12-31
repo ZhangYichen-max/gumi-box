@@ -123,7 +123,7 @@
   .navbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;
     stroke-linecap:round;stroke-linejoin:round}
   /* ===== 电量百分比 ===== */
-  .pct{display:none;font-size:12px;font-weight:700;margin-right:4px;letter-spacing:.2px}
+  .pct{display:none;font-size:11px;font-weight:700;letter-spacing:.2px}
   /* ===== App 层 ===== */
   #app{position:absolute;inset:0;background:#f2f4f7;color:#1c2330;z-index:40;
     opacity:0;-webkit-transform:scale(.35);transform:scale(.35);pointer-events:none;
@@ -386,7 +386,7 @@
           <div class="row navopt" id="navGesture"><span class="nopt">全面屏手势</span><span class="chk" id="chkGesture">✓</span></div>
           <div class="row navopt" id="navButtons"><span class="nopt">虚拟按键</span><span class="chk" id="chkButtons">✓</span></div>
         </div>
-        <div class="hint">选择后立即生效，并通过 Cookie 记忆。</div>
+        <div class="hint">选择后立即生效。</div>
       </div>
 
       <div class="pg" id="pgBattery">
@@ -424,7 +424,7 @@
     </div>
 
     <!-- 多任务后台层 + 模态弹窗 -->
-    <div id="mtask"><div class="mthint">上滑卡片清除后台 · 点击卡片返回应用</div></div>
+    <div id="mtask"><div class="mthint" id="mthint">上滑卡片清除后台 · 点击卡片返回应用</div></div>
     <div id="modal">
       <div class="mbox">
         <div class="mtitle" id="mTitle"></div>
@@ -557,7 +557,8 @@
   }
   function updateHomebar(){
     var c='';
-    if(inApp) c=P.dark?'':'inapp';
+    if(mtMode||emptyMt) c='';
+    else if(inApp) c=P.dark?'':'inapp';
     else if(wallIsLight()) c='indeskl';
     homebar.className=c;
     /* 虚拟按键栏：颜色随背景，仅按键模式显示 */
@@ -576,6 +577,9 @@
     var d=P.pct?'inline':'none';
     var ps=qsAll('pct');
     for(var i=0;i<ps.length;i++)ps[i].style.display=d;
+    /* 开启百分比后直接隐藏电池图标，只显示数字 */
+    var bts=qsAll('batt');
+    for(var j=0;j<bts.length;j++)bts[j].style.display=P.pct?'none':'';
     document.getElementById('swPct').className='sw'+(P.pct?' on':'');
     applyAccent();
     savePrefs();
@@ -716,7 +720,7 @@
   /* ===== App 打开/关闭 ===== */
   function openSettings(){
     if(inApp||animating)return;
-    animating=true; inApp=true;
+    animating=true; inApp=true; bgApp=true;
     /* 不重置 curPage —— 后台保留的界面原样恢复 */
     var r=icon.getBoundingClientRect(),
         pr=document.getElementById('phone').getBoundingClientRect();
@@ -755,6 +759,7 @@
   function openMtask(){
     if(!inApp||animating)return;
     mtMode=true;
+    setHint('上滑卡片清除后台 · 点击卡片返回应用');
     app.style.webkitTransformOrigin='50% 50%'; app.style.transformOrigin='50% 50%';
     app.style.webkitTransform=''; app.style.transform=''; app.style.opacity='';
     app.className=(P.dark?'dk ':'')+'open mt';
@@ -789,7 +794,7 @@
     mtMode=false;
     app.className=(P.dark?'dk ':'')+'open mt fly';
     setTimeout(function(){
-      inApp=false;
+      inApp=false; bgApp=false;
       mtask.className='';
       resetAppState();
       app.style.webkitTransformOrigin='50% 62%'; app.style.transformOrigin='50% 62%';
@@ -798,7 +803,10 @@
       updateHomebar();
     },330);
   }
-  mtask.addEventListener('click',function(){ exitMtask(); },false);
+  mtask.addEventListener('click',function(){
+    if(emptyMt){ emptyMt=false; mtask.className=''; return; }
+    exitMtask();
+  },false);
   /* 卡片手势：上滑清除 / 点按返回（rAF 节流） */
   var cY=0,cDy=0,cDrag=false,cPend=false;
   function applyCard(){
@@ -1002,17 +1010,21 @@
   document.addEventListener('mousemove',function(e){ if(dragging)moveDrag(e); },false);
   document.addEventListener('mouseup',function(){ lp=false; clearTimeout(pressT); if(dragging)endDrag(); },false);
 
-  /* ===== 全面屏手势 ===== */
-  var sy=0,dy=0,draggingApp=false,lastMv=0,tmPend=false;
+  /* ===== 全面屏手势（应用内回桌面/多任务；桌面停顿上滑直达多任务） ===== */
+  var sy=0,dy=0,draggingApp=false,lastMv=0,tmPend=false,wasInApp=false;
+  var bgApp=false;      /* 应用是否在后台 */
+  var emptyMt=false;   /* 多任务空态（无后台应用） */
   var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(f){setTimeout(f,16);};
+  function setHint(t){ document.getElementById('mthint').innerHTML=t; }
   function ts(e){
-    if(!inApp||mtMode)return;
+    if(mtMode||animating)return;
     sy=e.touches[0].clientY; dy=0; lastMv=Date.now(); draggingApp=true;
-    app.style.webkitTransition='none'; app.style.transition='none';
+    wasInApp=inApp;
+    if(inApp){ app.style.webkitTransition='none'; app.style.transition='none'; }
   }
   function applyDrag(){
     tmPend=false;
-    if(!draggingApp)return;
+    if(!draggingApp||!wasInApp)return;
     var s=1+dy/700; if(s<.55)s=.55;
     app.style.webkitTransform='translateY('+dy+'px) scale('+s+')';
     app.style.transform='translateY('+dy+'px) scale('+s+')';
@@ -1022,7 +1034,7 @@
     if(!draggingApp)return;
     dy=e.touches[0].clientY-sy;
     lastMv=Date.now();
-    if(dy<0){
+    if(dy<0&&wasInApp){
       e.preventDefault&&e.preventDefault();
       if(!tmPend){ tmPend=true; raf(applyDrag); }
     }
@@ -1030,19 +1042,32 @@
   function te(){
     if(!draggingApp)return;
     draggingApp=false;
-    app.style.webkitTransition=''; app.style.transition='';
+    if(wasInApp){ app.style.webkitTransition=''; app.style.transition=''; }
     if(dy<-70){
-      /* 停顿通道：过 80px 后手指停住 ≥150ms → 多任务；否则快滑回桌面 */
       var held=dy<-80&&(Date.now()-lastMv)>=150;
-      if(held){ openMtask(); }
-      else{ goHome(); }
+      if(wasInApp){
+        if(held){ openMtask(); } else { goHome(); }
+      }else if(held){
+        /* 桌面停顿上滑 → 多任务 */
+        if(bgApp){
+          inApp=true;
+          launcher.className='dim';
+          openMtask();
+        }else{
+          emptyMt=true;
+          setHint('无后台应用 · 点击空白返回桌面');
+          mtask.className='show';
+          updateHomebar();
+        }
+      }
     }
-    else{ app.style.webkitTransform=''; app.style.transform=''; app.style.opacity=''; }
+    else if(wasInApp){ app.style.webkitTransform=''; app.style.transform=''; app.style.opacity=''; }
   }
   homebar.addEventListener('touchstart',ts,false);
   homebar.addEventListener('touchmove',tm,false);
   homebar.addEventListener('touchend',te,false);
   homebar.addEventListener('click',function(){
+    if(emptyMt){ emptyMt=false; mtask.className=''; return; }
     if(mtMode){ exitMtask(); return; }
     if(!draggingApp&&inApp)goHome();
   });
@@ -1050,6 +1075,7 @@
   /* Esc 兜底（PC） */
   document.addEventListener('keydown',function(e){
     if(e.keyCode===27){
+      if(emptyMt){ emptyMt=false; mtask.className=''; return; }
       if(mtMode){ exitMtask(); return; }
       if(curPage!=='pgSettings')hidePage(curPage);
       else if(inApp)goHome();
