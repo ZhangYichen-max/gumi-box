@@ -51,7 +51,17 @@
     -webkit-transition:-webkit-transform .18s ease;transition:transform .18s ease}
   .appicon:active{-webkit-transform:scale(.9);transform:scale(.9)}
   .appicon svg{position:absolute;inset:12px;width:50px;height:50px}
-  .applabel{margin-top:9px;font-size:12.5px;color:#e6f1f8;text-shadow:0 1px 3px #0008}
+  /* 图标槽位：绝对定位 + 可拖动；列内居中修复文字错位 */
+  .appslot{position:absolute;width:92px;z-index:2;cursor:pointer;touch-action:none;
+    display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
+    -webkit-align-items:center;align-items:center;
+    -webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
+  .appslot.drag{z-index:30}
+  .appslot.drag .appicon{-webkit-transform:scale(1.12);transform:scale(1.12);
+    -webkit-box-shadow:0 22px 44px #00000080, inset 0 1px 0 #ffffffcc;
+    box-shadow:0 22px 44px #00000080, inset 0 1px 0 #ffffffcc}
+  .applabel{margin-top:9px;font-size:12.5px;color:#e6f1f8;text-align:center;
+    text-shadow:0 1px 3px #0008;pointer-events:none}
   /* ===== 全面屏手势条 ===== */
   #homebar{position:absolute;left:50%;bottom:0;margin-left:-60px;width:120px;height:26px;z-index:60;
     display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
@@ -126,14 +136,16 @@
       <div class="desk">
         <div id="dt"><div class="d1">SkyOS</div><div class="d2">OS on HTML</div></div>
         <div>
-          <div class="appicon" id="btnSettings">
-            <svg viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="3.2" fill="#5b6675"/>
-              <path d="M12 2.6l1.1 2.6a7.4 7.4 0 0 1 1.9.8l2.7-.8 1.9 1.9-.8 2.7c.4.6.6 1.2.8 1.9l2.6 1.1v2.4l-2.6 1.1a7.4 7.4 0 0 1-.8 1.9l.8 2.7-1.9 1.9-2.7-.8a7.4 7.4 0 0 1-1.9.8L12 21.4l-1.1-2.6a7.4 7.4 0 0 1-1.9-.8l-2.7.8-1.9-1.9.8-2.7a7.4 7.4 0 0 1-.8-1.9L1.8 12v-2.4l2.6-1.1c.2-.7.4-1.3.8-1.9L4.4 3.9l1.9-1.9 2.7.8a7.4 7.4 0 0 1 1.9-.8L12 2.6z"
-                stroke="#5b6675" stroke-width="1.7" fill="none" stroke-linejoin="round"/>
-            </svg>
+          <div class="appslot" id="slotSettings">
+            <div class="appicon" id="btnSettings">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="3.2" fill="#5b6675"/>
+                <path d="M12 2.6l1.1 2.6a7.4 7.4 0 0 1 1.9.8l2.7-.8 1.9 1.9-.8 2.7c.4.6.6 1.2.8 1.9l2.6 1.1v2.4l-2.6 1.1a7.4 7.4 0 0 1-.8 1.9l.8 2.7-1.9 1.9-2.7-.8a7.4 7.4 0 0 1-1.9.8L12 21.4l-1.1-2.6a7.4 7.4 0 0 1-1.9-.8l-2.7.8-1.9-1.9.8-2.7a7.4 7.4 0 0 1-.8-1.9L1.8 12v-2.4l2.6-1.1c.2-.7.4-1.3.8-1.9L4.4 3.9l1.9-1.9 2.7.8a7.4 7.4 0 0 1 1.9-.8L12 2.6z"
+                  stroke="#5b6675" stroke-width="1.7" fill="none" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="applabel">设置</div>
           </div>
-          <div class="applabel">设置</div>
         </div>
       </div>
     </div>
@@ -243,7 +255,7 @@
   function showAbout(){ if(!inAbout){inAbout=true;pgAbout.className='pg show';} }
   function hideAbout(){ if(inAbout){inAbout=false;pgAbout.className='pg';} }
 
-  icon.addEventListener('click',function(e){e.preventDefault();openSettings();});
+  icon.addEventListener('click',function(e){e.preventDefault();if(!justDragged)openSettings();});
   document.getElementById('cellAbout').addEventListener('click',showAbout);
   document.getElementById('btnBack').addEventListener('click',hideAbout);
   edgeL.addEventListener('click',function(){ if(inAbout)hideAbout(); else if(inApp)goHome(false); });
@@ -302,6 +314,91 @@
   document.addEventListener('keydown',function(e){
     if(e.keyCode===27){ if(inAbout)hideAbout(); else if(inApp)goHome(false); }
   });
+
+  /* ===== 图标长按拖动 + Cookie 存位 ===== */
+  var desk=document.querySelector('.desk');
+  var slot=document.getElementById('slotSettings');
+  var CK='skyos_icon_settings';
+  var justDragged=false;
+
+  function getCookie(k){
+    var m=new RegExp('(?:^|;\\s*)'+k+'=([^;]*)').exec(document.cookie);
+    return m?m[1]:null;
+  }
+  function setCookie(k,v){
+    var d=new Date(); d.setTime(d.getTime()+365*864e5);
+    document.cookie=k+'='+v+';expires='+d.toGMTString()+';path=/';
+  }
+  function placeIcon(xp,yp){
+    slot.style.left=xp+'%';
+    slot.style.top=yp+'%';
+  }
+  /* 读 Cookie 恢复位置，默认桌面中上 */
+  (function(){
+    var v=getCookie(CK),ok=false;
+    if(v){var p=v.split(',');var x=parseFloat(p[0]),y=parseFloat(p[1]);
+      if(x>0&&x<100&&y>0&&y<100){placeIcon(x,y);ok=true;}}
+    if(!ok)placeIcon(50,34);
+  })();
+
+  function pct(e){
+    var r=desk.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100;
+    if(x<7)x=7; if(x>93)x=93; if(y<6)y=6; if(y>94)y=94;
+    return [x,y];
+  }
+  function startDrag(){
+    dragging=true; lp=false;
+    slot.className='appslot drag';
+    if(slot.style.left===''){placeIcon(50,34);}
+  }
+  function moveDrag(e){
+    var p=pct(e); placeIcon(p[0],p[1]);
+  }
+  function endDrag(){
+    if(!dragging)return;
+    dragging=false;
+    slot.className='appslot';
+    justDragged=true;
+    setTimeout(function(){justDragged=false;},350);
+    var x=parseFloat(slot.style.left),y=parseFloat(slot.style.top);
+    setCookie(CK,x.toFixed(1)+','+y.toFixed(1));
+  }
+
+  /* 触摸：长按 450ms 进入拖动 */
+  var px=0,py=0,dragging=false,lp=false,pressT=null;
+  slot.addEventListener('touchstart',function(e){
+    px=e.touches[0].clientX; py=e.touches[0].clientY;
+    lp=true;
+    pressT=setTimeout(function(){ if(lp){ var t={clientX:px,clientY:py}; startDrag(); moveDrag(t);} },450);
+  },false);
+  slot.addEventListener('touchmove',function(e){
+    var dx=e.touches[0].clientX-px, dy=e.touches[0].clientY-py;
+    if(dragging){
+      moveDrag(e.touches[0]);
+      e.preventDefault&&e.preventDefault();
+    }else if(lp&&(dx*dx+dy*dy>144)){
+      lp=false; clearTimeout(pressT);  /* 移动则取消长按 */
+    }
+  },false);
+  slot.addEventListener('touchend',function(){
+    lp=false; clearTimeout(pressT);
+    if(dragging){ endDrag(); }
+  },false);
+
+  /* 鼠标（PC）：按住 350ms 拖动 */
+  slot.addEventListener('mousedown',function(e){
+    lp=true; px=e.clientX; py=e.clientY;
+    pressT=setTimeout(function(){ if(lp){ startDrag(); moveDrag({clientX:px,clientY:py}); } },350);
+  },false);
+  document.addEventListener('mousemove',function(e){
+    if(!dragging)return;
+    moveDrag(e);
+  },false);
+  document.addEventListener('mouseup',function(){
+    lp=false; clearTimeout(pressT);
+    if(dragging)endDrag();
+  },false);
 })();
 </script>
 </body>
