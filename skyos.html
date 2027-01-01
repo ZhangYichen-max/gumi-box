@@ -514,18 +514,25 @@
   #lockscreen.awake .lsface{opacity:1}
   .lsface{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;
     -webkit-transition:opacity .4s ease;transition:opacity .4s ease}
-  /* 网络代数 */
-  .ntag{font-size:10.5px;font-weight:700;letter-spacing:.3px;margin-right:3px}
+  /* 网络代数：信号图标上方小字 */
+  .sigw{position:relative;display:inline-block;padding-top:9px}
+  .sigw .ntag{position:absolute;top:-1px;left:1px;font-size:8px;font-weight:700;
+    letter-spacing:.4px;opacity:.92;line-height:1}
   /* 通知中心底部退出横条 */
-  #ncbar{width:120px;height:5px;border-radius:99px;background:#00000033;margin:14px auto 10px;
+  #ncbar{position:relative;z-index:3;width:150px;height:6px;padding:8px 0;background-clip:content-box;
+    background-color:#00000033;
+    -webkit-box-sizing:content-box;box-sizing:content-box;
+    margin:6px auto 4px;border-radius:99px;background:#00000033;margin:14px auto 10px;
     -webkit-transition:background .2s;transition:background .2s;cursor:pointer}
-  #ncenter.dk #ncbar{background:#ffffff3d}
+  #ncenter.dk #ncbar{background-color:#ffffff3d;background-clip:content-box}
   .nact{position:absolute;right:18px;top:50%;width:30px;height:30px;
     -webkit-transform:translateY(-50%);transform:translateY(-50%);cursor:pointer}
   .nact svg{width:22px;height:22px;display:block;margin:4px auto}
   /* 电池低电量红 */
   .batt.low i{background:#e0483e}
   .sbar.dark .batt.low i{background:#e0483e}
+  .ckmark{display:inline-block;width:18px;height:18px;margin-left:6px}
+  .ckmark svg{width:18px;height:18px;display:block}
   /* WiFi/蓝牙 列表 */
   .wrow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
     padding:11px 22px;border-bottom:1px solid #0000000f;font-size:15px}
@@ -625,7 +632,7 @@
     <div class="sbar dark" id="asbar" style="z-index:45;pointer-events:none">
       <span class="clock">21:00</span>
       <span class="sbico">
-        <span class="ntag">5G</span><span class="sig"><i></i><i></i><i></i><i></i></span>
+        <span class="sigw"><span class="ntag">5G</span><span class="sig"><i></i><i></i><i></i><i></i></span></span>
         <span class="pct">72%</span>
         <span class="batt"><i></i></span>
       </span>
@@ -636,7 +643,7 @@
       <div class="sbar" id="lsbar">
         <span id="clock">21:00</span>
         <span class="sbico">
-          <span class="ntag">5G</span><span class="sig"><i></i><i></i><i></i><i></i></span>
+          <span class="sigw"><span class="ntag">5G</span><span class="sig"><i></i><i></i><i></i><i></i></span></span>
           <span class="pct">72%</span>
           <span class="batt"><i></i></span>
         </span>
@@ -1704,9 +1711,14 @@
 
   var WIFIS=[{n:'DemoWlan',conn:true},{n:'Home_5G'},{n:'TP-LINK_A3C2'},{n:'CMCC-Web'},{n:'HUAWEI-5G'}];
   var wpassTarget=null;
+  function paintSw(el){
+    var on=el.className.indexOf('on')>=0;
+    el.style.background=on?(P.accent||'#2e8b57'):'';
+  }
   function renderWifi(){
     var W=getJson('skyos_wifi',{on:1});
-    document.getElementById('swWifi').className='sw'+(W.on?' on':'');
+    var sw=document.getElementById('swWifi');
+    sw.className='sw'+(W.on?' on':'');paintSw(sw);
     var h='';
     if(W.on){
       for(var i=0;i<WIFIS.length;i++){
@@ -1757,7 +1769,8 @@
   var btConn='';
   function renderBt(){
     var B=getJson('skyos_bt',{on:0});
-    document.getElementById('swBt').className='sw'+(B.on?' on':'');
+    var sw=document.getElementById('swBt');
+    sw.className='sw'+(B.on?' on':'');paintSw(sw);
     var h='';
     if(B.on){
       h+='<div class="wst" style="display:block;padding:10px 22px 4px">正在搜索附近的设备…</div>';
@@ -1803,12 +1816,21 @@
   }
   function renderCellular(){
     var N=getJson('skyos_net',{on:1,mode:'auto'});
-    document.getElementById('swCell').className='sw'+(N.on?' on':'');
+    var sw=document.getElementById('swCell');
+    sw.className='sw'+(N.on?' on':'');paintSw(sw);
     var rows=document.querySelectorAll('#pgCellular .row.navopt');
     for(var r=0;r<rows.length;r++){
       var sel=rows[r].getAttribute('data-mode')===N.mode;
-      rows[r].style.background=sel?(P.accent||'#2e8b57')+'1a':'';
       rows[r].querySelector('.chev').style.display=sel?'none':'';
+      var ck=rows[r].querySelector('.ckmark');
+      if(!ck){
+        ck=document.createElement('span');
+        ck.className='ckmark';
+        ck.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        rows[r].appendChild(ck);
+      }
+      ck.style.display=sel?'':'none';
+      if(sel)ck.querySelector('path').setAttribute('stroke',P.accent||'#2e8b57');
     }
   }
   document.getElementById('swCell').addEventListener('click',function(){
@@ -2187,6 +2209,7 @@
       /* 老内核常在 preventDefault/长按后不派发合成 click → 直接手动打开 */
       var t=e.changedTouches?e.changedTouches[0]:null;
       if(t&&Math.abs(t.clientX-drag.px)<12&&Math.abs(t.clientY-drag.py)<12){
+        e.preventDefault&&e.preventDefault();   /* 掐掉合成 click，防透传误点 App 内部 */
         tapGuard=Date.now();
         openApp(a.id);
       }
@@ -2598,8 +2621,9 @@
     },false);
     nb2.addEventListener('touchend',function(){
       if(!son)return;son=false;
-      if(sdy<-30&&ncOpen)closeNcenter();
+      if(ncOpen)closeNcenter();
     },false);
+    nb2.addEventListener('touchcancel',function(){son=false;if(ncOpen)closeNcenter();},false);
     nb2.addEventListener('click',function(){if(ncOpen)closeNcenter();},false);
   })();
 
