@@ -177,13 +177,13 @@
     transition:transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1)}
   .pbody{position:absolute;top:100px;left:0;right:0;bottom:0;
     overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  #pgSettings,#pgMore,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgSettings,#pgMore,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage{-webkit-transform:translateX(0);transform:translateX(0)}
   .pg.show{pointer-events:auto}
   #pgSettings{z-index:1;pointer-events:auto}
   /* 被推页压住时（under 视差）不拦截点击：推页滑入动画期间也可交互 */
   #pgSettings.under{pointer-events:none}
-  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -520,9 +520,9 @@
   .lsface{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;
     -webkit-transition:opacity .4s ease;transition:opacity .4s ease}
   /* 网络代数：信号图标上方小字 */
-  .sigw{position:relative;display:inline-block;padding-top:9px}
-  .sigw .ntag{position:absolute;top:-1px;left:1px;font-size:8px;font-weight:700;
-    letter-spacing:.4px;opacity:.92;line-height:1}
+  .sigw{position:relative;display:inline-block;padding-top:8px}
+  .sigw .ntag{position:absolute;top:-3px;left:-3px;font-size:7.5px;font-weight:600;
+    letter-spacing:.2px;opacity:.85;line-height:1}
   /* 通知中心底部退出横条 */
   #ncbar{position:relative;z-index:3;width:150px;height:6px;padding:8px 0;background-clip:content-box;
     background-color:#00000033;
@@ -536,6 +536,8 @@
   /* 电池低电量红 */
   .batt.low i{background:#e0483e}
   .sbar.dark .batt.low i{background:#e0483e}
+  .stleg{display:-webkit-flex;display:flex;margin:10px 22px 0}
+  #pgStorage .grp .row .v{font-size:14px}
   .uplogo{width:84px;height:84px;border-radius:24px;margin:26px auto 0;
     background:linear-gradient(145deg,#34a853,#2e8b57);
     display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
@@ -545,6 +547,12 @@
   .upver{font-size:20px;font-weight:700;color:#1c2330;margin-top:14px}
   .upstate{font-size:13px;color:#8a93a3;margin-top:6px}
   .uplog{font-size:13.5px;line-height:2;color:#5b6675;padding:2px 22px 10px}
+  /* 密码验证弹层 */
+  #vlayer{position:absolute;top:0;left:0;right:0;bottom:0;z-index:82;display:none;
+    background:#f2f4f7;color:#1c2330;padding-top:80px}
+  #vlayer.show{display:block}
+  #vlayer .vtitle{text-align:center;font-size:16px;font-weight:600;margin-bottom:22px}
+  #vlayer .vcancel{text-align:center;font-size:14px;color:#8a93a3;padding:16px 0;cursor:pointer}
   .ckmark{display:inline-block;width:18px;height:18px;margin-left:6px}
   .ckmark svg{width:18px;height:18px;display:block}
   /* WiFi/蓝牙 列表 */
@@ -860,6 +868,34 @@
         </div>
       </div>
 
+      <div class="pg" id="pgStorage">
+        <div class="nav">
+          <span class="back" data-back="pgStorage"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" width="2.2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>存储空间管理</h1>
+        </div>
+        <div class="pbody">
+        <div style="padding:18px 22px 6px">
+          <div style="height:14px;border-radius:99px;background:#00000012;overflow:hidden;position:relative">
+            <i id="stBar" style="display:block;height:100%;width:17%;border-radius:99px;background:#2e8b57"></i>
+          </div>
+          <div style="display:-webkit-flex;display:flex;justify-content:space-between;font-size:12.5px;color:#8a93a3;margin-top:8px">
+            <span id="stUsed">已用 86GB</span><span>共 512GB</span>
+          </div>
+        </div>
+        <div class="grp">
+          <div class="row"><span class="k">应用与数据</span><span class="v">42GB</span></div>
+          <div class="row"><span class="k">图片</span><span class="v">18GB</span></div>
+          <div class="row"><span class="k">视频</span><span class="v">16GB</span></div>
+          <div class="row"><span class="k">音频</span><span class="v">6GB</span></div>
+          <div class="row"><span class="k">系统</span><span class="v">4GB</span></div>
+        </div>
+        <div class="grp">
+          <div class="row" id="stClean" style="cursor:pointer"><span class="k">清理缓存</span><span class="v" id="stCleanV">可释放 1.8GB</span></div>
+        </div>
+        <div class="hint">缓存清理会移除临时文件，不影响应用数据。</div>
+        </div>
+      </div>
+
       <div class="pg" id="pgUpdate">
         <div class="nav">
           <span class="back" data-back="pgUpdate"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -926,6 +962,11 @@
           <div class="row"><span class="k">存储组合</span><span class="v">16GB+512GB</span></div>
           <div class="row"><span class="k">电池容量</span><span class="v">6000mAh</span></div>
           <div class="row"><span class="k">版本</span><span class="v">SkyOS 1.1.0</span></div>
+        </div>
+        <div class="grp">
+          <div class="row navopt" id="cellStorage">
+            <span class="k">存储空间管理</span><span class="v">86GB/512GB</span><span class="chev"></span>
+          </div>
         </div>
         <div class="hint">设备信息仅供查看。</div>
         </div>
@@ -1057,10 +1098,10 @@
 
     <!-- 通知中心 + 悬浮通知条 -->
     <div id="ncenter">
+      <span class="ncx" id="ncx"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#8a93a3" stroke-width="2.2" stroke-linecap="round"/></svg></span>
       <div class="nchead"><span class="nct" id="ncClock">--:--</span><span class="ncd" id="ncDate"></span><h2>通知中心</h2></div>
       <div id="nclist"></div>
       <div class="ncfoot"><span id="ncClear">一键清除</span></div>
-      <div id="ncbar"></div>
     </div>
     <div id="nbar"></div>
     <div id="banner">
@@ -1132,6 +1173,7 @@
   var pgBt=document.getElementById('pgBt');
   var pgCellular=document.getElementById('pgCellular');
   var pgUpdate=document.getElementById('pgUpdate');
+  var pgStorage=document.getElementById('pgStorage');
   var navbar=document.getElementById('navbar');
   var inApp=false, animating=false, mtMode=false;
   var mtask=document.getElementById('mtask');
@@ -1456,7 +1498,7 @@
     /* 不重置页面：后台保留界面，点图标恢复原本停留的页 */
     /* curPage 与 DOM 实际 show 的页对齐（多级推页后变量可能失同步） */
     (function(){
-      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate'];
+      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage'];
       pageStack=[];
       for(var i=0;i<ids.length;i++){
         var el=document.getElementById(ids[i]);
@@ -1537,7 +1579,7 @@
     pgSettings.className='pg';
     pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
     pgApps.className='pg'; pgLock.className='pg'; pgHealth.className='pg';
-    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg';
+    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg';
     curPage='pgSettings'; pageStack=[];
   }
   /* ===== 多任务：多卡后台模式 ===== */
@@ -1680,7 +1722,7 @@
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   var pageStack=[];
   function showPage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage};
     if(!map[id])return;
     if(pageStack[pageStack.length-1]===id)return;
     pageStack.push(id);
@@ -1688,7 +1730,7 @@
     map[id].className='pg show';pgSettings.className='pg under';
   }
   function hidePage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage};
     if(pageStack[pageStack.length-1]!==id)return;
     map[id].className='pg';
     pageStack.pop();
@@ -1962,17 +2004,21 @@
     var f=mOkFn; hideModal(); if(f)f();
   },false);
   document.getElementById('cellReset').addEventListener('click',function(){
-    showModal('恢复出厂设置？',
-      '将清空全部 SkyOS 设置并还原到初始状态，此操作不可撤销。',
-      '恢复',
-      function(){
-        var parts=document.cookie.split(';');
-        for(var i=0;i<parts.length;i++){
-          var k=parts[i].split('=')[0].replace(/^\s+/,'');
-          if(k.indexOf('skyos_')===0)delCookie(k);
-        }
-        location.reload();
-      });
+    var doReset=function(){
+      showModal('恢复出厂设置？',
+        '将清空全部 SkyOS 设置并还原到初始状态，此操作不可撤销。',
+        '恢复',
+        function(){
+          var parts=document.cookie.split(';');
+          for(var i=0;i<parts.length;i++){
+            var k=parts[i].split('=')[0].replace(/^\s+/,'');
+            if(k.indexOf('skyos_')===0)delCookie(k);
+          }
+          location.reload();
+        });
+    };
+    if(getPwd())verifyPwd('输入锁屏密码以恢复出厂',doReset);
+    else doReset();
   },false);
 
   /* ===== 桌面图标系统：多 App 注册 + 双页 + Cookie 存位 ===== */
@@ -1997,10 +2043,9 @@
   var STORE=[
     {id:'themeshop',type:'app',name:'主题工坊',desc:'一键换装主题与配色',ico:'#7c5cff'},
     {id:'widgetpack',type:'ext',name:'桌面小组件包',desc:'解锁桌面长按添加小组件',ico:'#2f7cf6'},
-    {id:'starnote',type:'app',name:'星象笔记',desc:'记录每天的心情与天气',ico:'#f2a33c'}
+    {id:'starnote',type:'app',name:'星象笔记',desc:'记录每天的心情与天气',ico:'#f2a33c'},
+    {id:'boost',type:'app',name:'一键清理',desc:'清理后台内存，让系统更快',ico:'linear-gradient(145deg,#ffb340,#ff8a00)'}
   ];
-  BASEAPPS.push({id:'boost',name:'一键加速',bg:'linear-gradient(145deg,#ffb340,#ff8a00)',
-    svg:'<path d="M13 3l6 6-9.5 9.5a2.2 2.2 0 0 1-3.1 0l-2.9-2.9a2.2 2.2 0 0 1 0-3.1L13 3z" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round"/>'});
   var APPS=BASEAPPS.slice(0);
   var INSTK='skyos_inst';
   function getInst(){
@@ -2389,6 +2434,16 @@
       showBanner('检查更新','当前已是最新版本（SkyOS 1.1.0）','#3478f6',false);
     },1300);
   }
+  document.getElementById('cellStorage').addEventListener('click',function(){showPage('pgStorage');},false);
+  document.getElementById('stClean').addEventListener('click',function(){
+    this.style.pointerEvents='none';
+    document.getElementById('stCleanV').innerHTML='清理中…';
+    setTimeout(function(){
+      document.getElementById('stCleanV').innerHTML='已释放 1.8GB';
+      document.getElementById('stBar').style.width='16.6%';
+      showBanner('存储空间','已清理缓存，释放 1.8GB 空间','#2e8b57',false);
+    },1400);
+  },false);
   document.getElementById('upGo').addEventListener('click',runUpdateCheck,false);
   /* 进入更新页自动检查一次 */
   document.getElementById('cellUpdate').addEventListener('click',function(){
@@ -2679,21 +2734,8 @@
         setTimeout(renderNcenter,150);
       }else{it.style.webkitTransform='';it.style.transform='';}
     },false);
-    /* 退出手势只认底部小横条（防误触） */
-    var nb2=document.getElementById('ncbar'),sy0=0,sdy=0,son=false;
-    nb2.addEventListener('touchstart',function(e){
-      sy0=e.touches[0].clientY;sdy=0;son=true;
-    },false);
-    nb2.addEventListener('touchmove',function(e){
-      if(!son)return;
-      sdy=e.touches[0].clientY-sy0;
-    },false);
-    nb2.addEventListener('touchend',function(){
-      if(!son)return;son=false;
-      if(ncOpen)closeNcenter();
-    },false);
-    nb2.addEventListener('touchcancel',function(){son=false;if(ncOpen)closeNcenter();},false);
-    nb2.addEventListener('click',function(){if(ncOpen)closeNcenter();},false);
+    /* 右上叉号退出 */
+    document.getElementById('ncx').addEventListener('click',function(){if(ncOpen)closeNcenter();},false);
   })();
 
   /* ===== 应用商店渲染 + 安装流程 ===== */
@@ -3000,6 +3042,53 @@
     lockNow();
   },false);
 
+  /* ===== 密码验证弹层（修改/关闭密码、恢复出厂） ===== */
+  var vLayer=null,vCb=null,vBuf='';
+  function verifyPwd(title,cb){
+    vCb=cb;vBuf='';
+    if(!vLayer){
+      vLayer=document.createElement('div');
+      vLayer.id='vlayer';
+      vLayer.innerHTML='<div class="vtitle"></div><div class="lsdots" id="vDots"><i></i><i></i><i></i><i></i></div>'+
+        '<div class="lskeys" id="vKeys" style="width:222px;margin:0 auto"></div>'+
+        '<div class="vcancel">取消</div>';
+      document.getElementById('phone').appendChild(vLayer);
+      var ks=['1','2','3','4','5','6','7','8','9','','0','del'];
+      var host=vLayer.querySelector('#vKeys');
+      for(var i=0;i<ks.length;i++){
+        var k=document.createElement('div');
+        k.className='lskey'+(ks[i]===''?' ghost':'')+(ks[i]==='del'?' del':'');
+        k.setAttribute('data-k',ks[i]);
+        k.innerHTML=(ks[i]==='del')?'<svg viewBox="0 0 24 24" fill="none"><path d="M8.5 5.5h11A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5h-11L3 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>':ks[i];
+        if(ks[i]!=='')k.addEventListener('click',function(e){
+          var t=e.currentTarget.getAttribute('data-k');
+          if(t==='del'){vBuf=vBuf.slice(0,-1);paintV();return;}
+          if(vBuf.length>=4)return;
+          vBuf+=t;paintV();
+          if(vBuf.length===4){
+            if(vBuf===getPwd()){
+              var c=vCb;closeV();if(c)setTimeout(c,80);
+            }else{
+              var d=document.getElementById('vDots');
+              d.className='lsdots err';
+              setTimeout(function(){d.className='lsdots';vBuf='';paintV();},480);
+            }
+          }
+        },false);
+        host.appendChild(k);
+      }
+      vLayer.querySelector('.vcancel').addEventListener('click',closeV,false);
+    }
+    vLayer.querySelector('.vtitle').innerHTML=title||'输入锁屏密码';
+    paintV();
+    vLayer.className='show';
+  }
+  function paintV(){
+    if(!vLayer)return;
+    var ds=document.getElementById('vDots').children;
+    for(var i=0;i<ds.length;i++)ds[i].className=(i<vBuf.length?'f':'');
+  }
+  function closeV(){vBuf='';vCb=null;if(vLayer)vLayer.className='';}
   /* ===== 设置：锁屏密码管理 ===== */
   var lsMode='view',lsNew='',lsCfgBuf='';
   function renderLockSet(){
@@ -3013,10 +3102,14 @@
         '<div class="row" id="lkOff" style="cursor:pointer"><span class="k red">关闭密码</span></div>':
         '<div class="row" id="lkNew" style="cursor:pointer"><span class="k">设置密码</span><span class="chev"></span></div>');
       if(has){
-        document.getElementById('lkChange').addEventListener('click',function(){startLsCfg('new');},false);
+        document.getElementById('lkChange').addEventListener('click',function(){
+          verifyPwd('输入当前密码以修改',function(){startLsCfg('new');});
+        },false);
         document.getElementById('lkOff').addEventListener('click',function(){
-          clearPwd();renderLockSet();
-          showBanner('设置','锁屏密码已关闭','#2e8b57',false);
+          verifyPwd('输入当前密码以关闭',function(){
+            clearPwd();renderLockSet();
+            showBanner('设置','锁屏密码已关闭','#2e8b57',false);
+          });
         },false);
       }else{
         document.getElementById('lkNew').addEventListener('click',function(){startLsCfg('new');},false);
