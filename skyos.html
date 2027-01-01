@@ -175,10 +175,10 @@
     transition:transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1)}
   .pbody{position:absolute;top:100px;left:0;right:0;bottom:0;
     overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  #pgSettings,#pgMore,#pgBattery,#pgApps,#pgLock,#pgHealth{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgSettings,#pgMore,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular{-webkit-transform:translateX(0);transform:translateX(0)}
   #pgSettings{z-index:1}
-  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -514,6 +514,27 @@
   #lockscreen.awake .lsface{opacity:1}
   .lsface{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;
     -webkit-transition:opacity .4s ease;transition:opacity .4s ease}
+  /* 网络代数 */
+  .ntag{font-size:10.5px;font-weight:700;letter-spacing:.3px;margin-right:3px}
+  /* 通知中心底部退出横条 */
+  #ncbar{width:120px;height:5px;border-radius:99px;background:#00000033;margin:14px auto 10px;
+    -webkit-transition:background .2s;transition:background .2s;cursor:pointer}
+  #ncenter.dk #ncbar{background:#ffffff3d}
+  .nact{position:absolute;right:18px;top:50%;width:30px;height:30px;
+    -webkit-transform:translateY(-50%);transform:translateY(-50%);cursor:pointer}
+  .nact svg{width:22px;height:22px;display:block;margin:4px auto}
+  /* 电池低电量红 */
+  .batt.low i{background:#e0483e}
+  .sbar.dark .batt.low i{background:#e0483e}
+  /* WiFi/蓝牙 列表 */
+  .wrow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:11px 22px;border-bottom:1px solid #0000000f;font-size:15px}
+  .appwin.dk .wrow{border-bottom-color:#ffffff14}
+  .wrow:last-child{border-bottom:none}
+  .wrow .wnm{-webkit-flex:1;flex:1}
+  .wrow .wst{font-size:13px;color:#8a93a3;margin-left:10px}
+  .wpass input{width:110px;border:none;outline:none;border-bottom:1px solid #2e8b57;background:transparent;
+    font-size:13px;color:inherit;padding:2px 0;text-align:right}
   .lsclock{margin-top:110px;text-align:center;font-size:64px;font-weight:200;color:#f2f5f9;
     letter-spacing:2px}
   .lsdate{text-align:center;font-size:14px;color:#aab3bf;margin-top:6px}
@@ -602,7 +623,7 @@
     <div class="sbar dark" id="asbar" style="z-index:45;pointer-events:none">
       <span class="clock">21:00</span>
       <span class="sbico">
-        <span class="sig"><i></i><i></i><i></i><i></i></span>
+        <span class="ntag">5G</span><span class="sig"><i></i><i></i><i></i><i></i></span>
         <span class="pct">72%</span>
         <span class="batt"><i></i></span>
       </span>
@@ -613,7 +634,7 @@
       <div class="sbar" id="lsbar">
         <span id="clock">21:00</span>
         <span class="sbico">
-          <span class="sig"><i></i><i></i><i></i><i></i></span>
+          <span class="ntag">5G</span><span class="sig"><i></i><i></i><i></i><i></i></span>
           <span class="pct">72%</span>
           <span class="batt"><i></i></span>
         </span>
@@ -632,6 +653,27 @@
         <div class="nav"><h1>设置</h1></div>
         <div class="pbody">
         <div class="list">
+          <div class="cell" id="cellWifi">
+            <div class="cico" style="background:#3478f61a">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 9.5C8 5.5 16 5.5 20.5 9.5" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/><path d="M6.5 13c3.2-2.8 7.8-2.8 11 0" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.6" fill="#3478f6"/></svg>
+            </div>
+            <div class="ct">无线局域网</div>
+            <div class="chev"></div>
+          </div>
+          <div class="cell" id="cellBt">
+            <div class="cico" style="background:#2e8b571a">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M8 7l8 5.5L12 16V3.5l4 4.5-8 5.5" stroke="#2e8b57" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="ct">蓝牙</div>
+            <div class="chev"></div>
+          </div>
+          <div class="cell" id="cellCellular">
+            <div class="cico" style="background:#7c5cff1a">
+              <svg viewBox="0 0 24 24"><rect x="4" y="14" width="3" height="6" rx="1" fill="#7c5cff"/><rect x="10.5" y="9" width="3" height="11" rx="1" fill="#7c5cff"/><rect x="17" y="4" width="3" height="16" rx="1" fill="#7c5cff"/></svg>
+            </div>
+            <div class="ct">移动网络</div>
+            <div class="chev"></div>
+          </div>
           <div class="cell" id="cellBattery">
             <div class="cico acc-tint" id="cicoBattery">
               <svg viewBox="0 0 24 24"><rect x="2.6" y="8" width="15" height="8" rx="2.6" fill="none" class="acc-s" stroke-width="1.8"/><path d="M20.6 10.6v2.8" class="acc-s" stroke-width="2.4"/><rect x="5" y="10.2" width="7" height="3.6" rx="1" class="acc-f"/></svg>
@@ -743,6 +785,57 @@
         </div>
       </div>
 
+      <div class="pg" id="pgWifi">
+        <div class="nav">
+          <span class="back" data-back="pgWifi"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>无线局域网</h1>
+        </div>
+        <div class="pbody">
+        <div class="grp">
+          <div class="row"><span class="k">无线局域网</span><span class="sw" id="swWifi"><b></b></span></div>
+        </div>
+        <div id="wifiList"></div>
+        <div class="hint">选择要加入的网络。部分网络需要输入密码。</div>
+        </div>
+      </div>
+
+      <div class="pg" id="pgBt">
+        <div class="nav">
+          <span class="back" data-back="pgBt"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>蓝牙</h1>
+        </div>
+        <div class="pbody">
+        <div class="grp">
+          <div class="row"><span class="k">蓝牙</span><span class="sw" id="swBt"><b></b></span></div>
+        </div>
+        <div id="btList"></div>
+        <div class="hint">开启后自动搜索附近的设备。</div>
+        </div>
+      </div>
+
+      <div class="pg" id="pgCellular">
+        <div class="nav">
+          <span class="back" data-back="pgCellular"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>移动网络</h1>
+        </div>
+        <div class="pbody">
+        <div class="grp">
+          <div class="row"><span class="k">移动数据</span><span class="sw" id="swCell"><b></b></span></div>
+        </div>
+        <div class="grp">
+          <div class="row"><span class="k">运营商</span><span class="v">中国联通</span></div>
+          <div class="row"><span class="k">本机号码</span><span class="v">17666666666</span></div>
+        </div>
+        <div class="sec">网络模式</div>
+        <div class="grp">
+          <div class="row navopt" data-mode="5g"><span class="k">始终 5G</span><span class="chev"></span></div>
+          <div class="row navopt" data-mode="auto"><span class="k">自动 5G</span><span class="chev"></span></div>
+          <div class="row navopt" data-mode="4g"><span class="k">始终 4G</span><span class="chev"></span></div>
+        </div>
+        <div class="hint">自动 5G 会根据负载智能切换，兼顾续航。</div>
+        </div>
+      </div>
+
       <div class="pg" id="pgHealth">
         <div class="nav">
           <span class="back" data-back="pgHealth"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -794,8 +887,8 @@
 
     <!-- 信息 App -->
     <div class="appwin" id="app_msg">
-      <div class="nav"><h1>信息</h1></div>
-      <div class="pbody">
+      <div class="nav"><h1>信息</h1><span class="nact" id="msgEdit"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z" stroke="#2e8b57" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.5 6.5l3 3" stroke="#2e8b57" stroke-width="1.8"/></svg></span></div>
+      <div class="pbody" id="msgList">
         <div class="conv" data-conv="gumi">
           <div class="avo" style="background:#7c5cff">G</div>
           <div class="cmain">
@@ -827,6 +920,22 @@
             <div class="cprev">您的云空间本月剩余 4.2 GB</div>
           </div>
           <span class="ctime">周一</span>
+        </div>
+      </div>
+      <div class="pgx" id="newMsgPage">
+        <div class="nav">
+          <span class="back" id="newMsgBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>新信息</h1>
+        </div>
+        <div class="pbody">
+        <div class="grp">
+          <div class="row"><span class="k">收件人</span><input id="nmTo" placeholder="输入手机号码" style="border:none;outline:none;text-align:right;font-size:15px;width:200px;background:transparent;color:inherit"/></div>
+        </div>
+        <div class="grp" style="padding:10px 0">
+          <textarea id="nmBody" placeholder="短信内容…" rows="4" style="display:block;width:88%;margin:0 auto;border:none;outline:none;resize:none;font-size:15.5px;background:transparent;color:inherit;font-family:inherit"></textarea>
+        </div>
+        <div style="padding:6px 22px"><span class="getb" id="nmSend">发送</span></div>
+        <div class="hint" id="nmErr"></div>
         </div>
       </div>
       <div class="pgx" id="convPage">
@@ -890,6 +999,7 @@
       <div class="nchead"><span class="nct" id="ncClock">--:--</span><span class="ncd" id="ncDate"></span><h2>通知中心</h2></div>
       <div id="nclist"></div>
       <div class="ncfoot"><span id="ncClear">一键清除</span></div>
+      <div id="ncbar"></div>
     </div>
     <div id="nbar"></div>
     <div id="banner">
@@ -957,6 +1067,9 @@
   var pgApps=document.getElementById('pgApps');
   var pgLock=document.getElementById('pgLock');
   var pgHealth=document.getElementById('pgHealth');
+  var pgWifi=document.getElementById('pgWifi');
+  var pgBt=document.getElementById('pgBt');
+  var pgCellular=document.getElementById('pgCellular');
   var navbar=document.getElementById('navbar');
   var inApp=false, animating=false, mtMode=false;
   var mtask=document.getElementById('mtask');
@@ -1103,6 +1216,28 @@
   }
   tick(); setInterval(tick,10000);
 
+  /* ===== 动态电量：cookie 持久，2 分钟掉 1%，1% 循环，<20% 红 ===== */
+  var BATT=parseInt(getCookie('skyos_batt')||'72',10);
+  if(isNaN(BATT)||BATT<1||BATT>100)BATT=72;
+  function renderBatt(){
+    var bis=document.querySelectorAll('.batt i');
+    for(var i=0;i<bis.length;i++)bis[i].style.width=BATT+'%';
+    var bs=document.querySelectorAll('.batt');
+    for(var j=0;j<bs.length;j++){
+      if(BATT<20)bs[j].className+=' low';   /* 简化：可重复加，显示一致 */
+      else bs[j].className=bs[j].className.replace(/ ?low/g,'');
+    }
+    var ps=qsAll('pct');
+    for(var k=0;k<ps.length;k++)ps[k].innerHTML=BATT+'%';
+  }
+  renderBatt();
+  setInterval(function(){
+    BATT=(BATT<=1)?100:(BATT-1);
+    setCookie('skyos_batt',''+BATT);
+    renderBatt();
+    if(BATT===20)pushNote('电池','电量已低于 20%，请及时充电。');
+  },120000);
+
   /* ===== 小组件 ===== */
   function hasWidget(id){for(var i=0;i<P.widgets.length;i++)if(P.widgets[i]===id)return true;return false;}
   function renderWidgets(){
@@ -1238,7 +1373,7 @@
     /* 不重置页面：后台保留界面，点图标恢复原本停留的页 */
     /* curPage 与 DOM 实际 show 的页对齐（多级推页后变量可能失同步） */
     (function(){
-      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth'];
+      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular'];
       curPage='pgSettings';
       for(var i=0;i<ids.length;i++){
         var el=document.getElementById(ids[i]);
@@ -1316,6 +1451,7 @@
     pgSettings.className='pg';
     pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
     pgApps.className='pg'; pgLock.className='pg'; pgHealth.className='pg';
+    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg';
     curPage='pgSettings';
   }
   /* ===== 多任务：多卡后台模式 ===== */
@@ -1458,11 +1594,11 @@
 
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   function showPage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular};
     if(curPage!==id&&map[id]){curPage=id;map[id].className='pg show';pgSettings.className='pg under';}
   }
   function hidePage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular};
     if(curPage===id){curPage='pgSettings';map[id].className='pg';pgSettings.className='pg';}
   }
   document.getElementById('cellAbout').addEventListener('click',function(){showPage('pgAbout');});
@@ -1470,6 +1606,9 @@
   document.getElementById('cellMore').addEventListener('click',function(){showPage('pgMore');});
   document.getElementById('cellApps').addEventListener('click',function(){renderAppMgr();showPage('pgApps');});
   document.getElementById('cellHealth').addEventListener('click',function(){showPage('pgHealth');});
+  document.getElementById('cellWifi').addEventListener('click',function(){renderWifi();showPage('pgWifi');});
+  document.getElementById('cellBt').addEventListener('click',function(){renderBt();showPage('pgBt');});
+  document.getElementById('cellCellular').addEventListener('click',function(){renderCellular();showPage('pgCellular');});
   var backs=document.getElementsByClassName('back');
   for(var bi=0;bi<backs.length;bi++){
     (function(btn){ btn.addEventListener('click',function(){hidePage(btn.getAttribute('data-back'));},false); })(backs[bi]);
@@ -1504,6 +1643,136 @@
     if(animating)return;
     openMtask();   /* 应用内/主屏直达多任务（无后台时展示全部应用） */
   },false);
+
+  /* ===== 无线：WiFi / 蓝牙 / 移动网络 ===== */
+  function getJson(k,d){var v=getCookie(k);if(!v)return d;try{return JSON.parse(decodeURIComponent(v));}catch(e){return d;}}
+  function setJson(k,o){setCookie(k,encodeURIComponent(JSON.stringify(o)));}
+  function esc(x){return (''+x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+  var WIFIS=[{n:'DemoWlan',conn:true},{n:'Home_5G'},{n:'TP-LINK_A3C2'},{n:'CMCC-Web'},{n:'HUAWEI-5G'}];
+  var wpassTarget=null;
+  function renderWifi(){
+    var W=getJson('skyos_wifi',{on:1});
+    document.getElementById('swWifi').className='sw'+(W.on?' on':'');
+    var h='';
+    if(W.on){
+      for(var i=0;i<WIFIS.length;i++){
+        var w=WIFIS[i];
+        h+='<div class="wrow" data-w="'+w.n+'"><span class="wnm">'+w.n+'</span>';
+        for(var d=0;d<3;d++)h+='<span class="wsig'+(i<=1?' on':'')+'"></span>';
+        if(w.conn)h+='<span class="wst">已连接</span>';
+        else h+='<span class="wpass" id="wp_'+i+'" style="display:none"><input placeholder="密码" id="wpi_'+i+'"/></span><span class="wst" id="wl_'+i+'" style="cursor:pointer">加入</span>';
+        h+='</div>';
+        if(!w.conn)h+='<div class="werr" id="we_'+i+'" style="display:none;padding:0 22px 10px;font-size:12.5px;color:#e0483e">密码错误，请重新输入</div>';
+      }
+    }
+    document.getElementById('wifiList').innerHTML=h;
+    for(var i=0;i<WIFIS.length;i++){
+      if(WIFIS[i].conn)continue;
+      (function(i){
+        var l=document.getElementById('wl_'+i);
+        l.addEventListener('click',function(){
+          var p=document.getElementById('wp_'+i);
+          if(p.style.display==='none'){
+            p.style.display='';
+            l.innerHTML='连接';
+            document.getElementById('wpi_'+i).focus();
+          }else{
+            tryWifi(i);
+          }
+        },false);
+        /* 回车也触发连接 */
+        document.getElementById('wpi_'+i).addEventListener('keyup',function(e){
+          if(e.keyCode===13)tryWifi(i);
+        },false);
+      })(i);
+    }
+  }
+  function tryWifi(i){
+    var v=document.getElementById('wpi_'+i).value;
+    document.getElementById('we_'+i).style.display='';
+    document.getElementById('wl_'+i).innerHTML='加入';
+    document.getElementById('wp_'+i).style.display='none';
+    document.getElementById('wpi_'+i).value='';
+  }
+  document.getElementById('swWifi').addEventListener('click',function(){
+    var W=getJson('skyos_wifi',{on:1});W.on=W.on?0:1;setJson('skyos_wifi',W);
+    renderWifi();
+  },false);
+
+  var BTS=[{n:'AirPods Pro',ok:true},{n:'WH-1000XM4',ok:true},{n:'FreeBuds 5',ok:true},{n:'未知设备 7F:2A',ok:false},{n:'Device-9C31',ok:false}];
+  var btConn='';
+  function renderBt(){
+    var B=getJson('skyos_bt',{on:0});
+    document.getElementById('swBt').className='sw'+(B.on?' on':'');
+    var h='';
+    if(B.on){
+      h+='<div class="wst" style="display:block;padding:10px 22px 4px">正在搜索附近的设备…</div>';
+      for(var i=0;i<BTS.length;i++){
+        var st=(btConn===BTS[i].n)?'已连接':(BTS[i].ok?'可用':'不可配对');
+        h+='<div class="wrow" data-bt="'+BTS[i].n+'" style="cursor:pointer"><span class="wnm">'+BTS[i].n+'</span>'+
+          '<span class="wst">'+st+'</span></div>';
+      }
+    }
+    document.getElementById('btList').innerHTML=h;
+    var rows=document.querySelectorAll('#btList .wrow');
+    for(var r=0;r<rows.length;r++){
+      (function(row){
+        row.addEventListener('click',function(){
+          var n=row.getAttribute('data-bt');
+          for(var k=0;k<BTS.length;k++)if(BTS[k].n===n){
+            if(BTS[k].ok){
+              btConn=(btConn===n)?'':n; renderBt();
+              showBanner('蓝牙',btConn?('已连接「'+n+'」'):'已断开连接','#2e8b57',false);
+            }else{
+              showBanner('蓝牙','「'+n+'」配对失败，请确认设备处于配对模式','#e0483e',false);
+            }
+          }
+        },false);
+      })(rows[r]);
+    }
+  }
+  document.getElementById('swBt').addEventListener('click',function(){
+    var B=getJson('skyos_bt',{on:0});B.on=B.on?0:1;setJson('skyos_bt',B);
+    if(!B.on)btConn='';
+    renderBt();
+  },false);
+
+  function applyNet(){
+    var N=getJson('skyos_net',{on:1,mode:'auto'});
+    var t='';
+    if(N.on)t=(N.mode==='4g')?'4G':'5G';
+    var tags=document.querySelectorAll('.ntag');
+    for(var i=0;i<tags.length;i++){
+      tags[i].innerHTML=t;
+      tags[i].style.display=t?'':'none';
+    }
+  }
+  function renderCellular(){
+    var N=getJson('skyos_net',{on:1,mode:'auto'});
+    document.getElementById('swCell').className='sw'+(N.on?' on':'');
+    var rows=document.querySelectorAll('#pgCellular .row.navopt');
+    for(var r=0;r<rows.length;r++){
+      var sel=rows[r].getAttribute('data-mode')===N.mode;
+      rows[r].style.background=sel?(P.accent||'#2e8b57')+'1a':'';
+      rows[r].querySelector('.chev').style.display=sel?'none':'';
+    }
+  }
+  document.getElementById('swCell').addEventListener('click',function(){
+    var N=getJson('skyos_net',{on:1,mode:'auto'});N.on=N.on?0:1;setJson('skyos_net',N);
+    renderCellular();applyNet();
+  },false);
+  var crows=document.querySelectorAll('#pgCellular .row.navopt');
+  for(var cr=0;cr<crows.length;cr++){
+    (function(row){
+      row.addEventListener('click',function(){
+        var N=getJson('skyos_net',{on:1,mode:'auto'});N.mode=row.getAttribute('data-mode');
+        setJson('skyos_net',N);renderCellular();applyNet();
+        showBanner('移动网络','已切换为「'+row.querySelector('.k').innerHTML+'」','#7c5cff',false);
+      },false);
+    })(crows[cr]);
+  }
+  applyNet();
 
   /* ===== 主题色 / 壁纸选择器 ===== */
   var accBtns=[],wallBtns=[];
@@ -2057,6 +2326,70 @@
     document.getElementById('convPage').className='pgx';
   },false);
 
+  /* ===== 编辑短信：cookie 持久的自定义会话 ===== */
+  var USRMSGK='skyos_msgs';
+  function usrConvs(){
+    var v=getCookie(USRMSGK);
+    if(!v)return {};
+    try{return JSON.parse(decodeURIComponent(v));}catch(e){return {};}
+  }
+  function saveUsrConvs(u){setCookie(USRMSGK,encodeURIComponent(JSON.stringify(u)));}
+  function renderMsgDyn(){
+    var u=usrConvs(),host=document.getElementById('msgList');
+    var olds=document.querySelectorAll('.conv.usr');
+    for(var i=0;i<olds.length;i++)olds[i].parentNode.removeChild(olds[i]);
+    for(var key in u){
+      var c=u[key];
+      var row=document.createElement('div');
+      row.className='conv usr'; row.setAttribute('data-ukey',key);
+      var av=key.slice(-2);
+      row.innerHTML='<div class="avo" style="background:#5c6bc0">'+esc(av)+'</div>'+
+        '<div class="cmain"><div class="cname">'+esc(key)+'</div>'+
+        '<div class="cprev">'+esc(c.msgs.length?c.msgs[c.msgs.length-1][1]:'')+'</div></div>';
+      row.addEventListener('click',function(){
+        openUsrConv(this.getAttribute('data-ukey'));
+      },false);
+      host.appendChild(row);
+    }
+  }
+  function openUsrConv(key){
+    var u=usrConvs(),c=u[key];if(!c)return;
+    document.getElementById('convName').innerHTML=key;
+    var h='';
+    for(var i=0;i<c.msgs.length;i++)h+='<div class="bub '+c.msgs[i][0]+'">'+esc(c.msgs[i][1])+'</div>';
+    document.getElementById('convBubbles').innerHTML=h;
+    document.getElementById('convPage').className='pgx show';
+  }
+  renderMsgDyn();
+  document.getElementById('msgEdit').addEventListener('click',function(){
+    document.getElementById('nmTo').value='';
+    document.getElementById('nmBody').value='';
+    document.getElementById('nmErr').innerHTML='';
+    document.getElementById('newMsgPage').className='pgx show';
+  },false);
+  document.getElementById('newMsgBack').addEventListener('click',function(){
+    document.getElementById('newMsgPage').className='pgx';
+  },false);
+  document.getElementById('nmSend').addEventListener('click',function(){
+    var to=document.getElementById('nmTo').value.replace(/\s/g,'');
+    var body=document.getElementById('nmBody').value;
+    var err=document.getElementById('nmErr');
+    if(!to){err.innerHTML='请输入收件人号码';return;}
+    if(!body){err.innerHTML='请输入短信内容';return;}
+    var u=usrConvs();
+    if(!u[to])u[to]={msgs:[]};
+    u[to].msgs.push(['out',body]);
+    saveUsrConvs(u);
+    document.getElementById('newMsgPage').className='pgx';
+    renderMsgDyn();
+    document.getElementById('convName').innerHTML=to;
+    var h='';
+    for(var i=0;i<u[to].msgs.length;i++)h+='<div class="bub '+u[to].msgs[i][0]+'">'+esc(u[to].msgs[i][1])+'</div>';
+    document.getElementById('convBubbles').innerHTML=h;
+    document.getElementById('convPage').className='pgx show';
+    showBanner('信息','短信已发送至 '+to,'#3478f6',false);
+  },false);
+
   /* ===== 通知数据 ===== */
   var NOTEK='skyos_notes';
   function getNotes(){
@@ -2199,19 +2532,20 @@
         setTimeout(renderNcenter,150);
       }else{it.style.webkitTransform='';it.style.transform='';}
     },false);
-    /* 底部上滑退出 */
-    var nc=document.getElementById('ncenter'),sy0=0,sdy=0,son=false;
-    nc.addEventListener('touchstart',function(e){
+    /* 退出手势只认底部小横条（防误触） */
+    var nb2=document.getElementById('ncbar'),sy0=0,sdy=0,son=false;
+    nb2.addEventListener('touchstart',function(e){
       sy0=e.touches[0].clientY;sdy=0;son=true;
     },false);
-    nc.addEventListener('touchmove',function(e){
+    nb2.addEventListener('touchmove',function(e){
       if(!son)return;
       sdy=e.touches[0].clientY-sy0;
     },false);
-    nc.addEventListener('touchend',function(){
+    nb2.addEventListener('touchend',function(){
       if(!son)return;son=false;
-      if(sdy<-80&&ncOpen)closeNcenter();
+      if(sdy<-30&&ncOpen)closeNcenter();
     },false);
+    nb2.addEventListener('click',function(){if(ncOpen)closeNcenter();},false);
   })();
 
   /* ===== 应用商店渲染 + 安装流程 ===== */
@@ -2282,7 +2616,8 @@
     var t0=Date.now(),DUR=4200;
     ipct=0; patchRing(id,0);
     (function tick(){
-      var p=Math.min((Date.now()-t0)/DUR*100,100);
+      var t=(Date.now()-t0)/DUR;
+      var p=Math.min((1-Math.pow(1-t,1.9))*100,100);   /* 非线性：先快后慢 */
       bannerProgress(p);
       ipct=p; patchRing(id,p);
       if(p<100){bnProg=setTimeout(tick,90);return;}
@@ -2757,6 +3092,17 @@
   rebuildApps();
   applyNav(); applyWall(); applyDark(); applyPct(); renderWidgets();
   renderIcons();   /* 图标渲染内置小组件避让校验 */
+  /* 每日流量提醒：cookie 记录打开日期，每天首次打开推送 */
+  (function(){
+    var d=new Date();
+    var ds=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+    if(getCookie('skyos_lastday')!==ds){
+      setCookie('skyos_lastday',ds);
+      var N=getJson?getJson('skyos_net',{on:1}):{on:1};
+      if(N.on)pushNote('中国联通','尊敬的用户，您本月套餐流量剩余 3.2 GB，剩余通话 120 分钟。');
+    }
+  })();
+
   /* 首次使用：欢迎通知 */
   if(getNotes()===null){
     pushNote('SkyOS 团队','欢迎使用 SkyOS 1.1.0！桌面翻页、通知中心与多任务已就绪。');
