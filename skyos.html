@@ -173,10 +173,10 @@
     transition:transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1)}
   .pbody{position:absolute;top:100px;left:0;right:0;bottom:0;
     overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  #pgSettings,#pgTheme,#pgMore,#pgBattery,#pgApps{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgSettings,#pgTheme,#pgMore,#pgBattery,#pgApps,#pgLock{-webkit-transform:translateX(0);transform:translateX(0)}
   #pgSettings{z-index:1}
-  #pgTheme,#pgMore,#pgAbout,#pgBattery,#pgApps{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgTheme.show,#pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgTheme,#pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgTheme.show,#pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -504,7 +504,58 @@
   #banner .bprog i{display:block;height:100%;width:0%;border-radius:99px;background:#2e8b57;
     -webkit-transition:width .12s linear;transition:width .12s linear}
   #banner.dk .bprog{background:#2a313b}
-  #modal{position:absolute;inset:0;z-index:70;display:none;opacity:0;
+  /* ===== 锁屏 ===== */
+  #lockscreen{position:absolute;inset:0;z-index:80;display:none;background:#000;overflow:hidden}
+  #lockscreen.show{display:block}
+  #lockscreen.awake{background:linear-gradient(180deg,#1a2030,#0c0f16)}
+  #lockscreen.awake .lsface{opacity:1}
+  .lsface{position:absolute;inset:0;opacity:0;
+    -webkit-transition:opacity .4s ease;transition:opacity .4s ease}
+  .lsclock{margin-top:110px;text-align:center;font-size:64px;font-weight:200;color:#f2f5f9;
+    letter-spacing:2px}
+  .lsdate{text-align:center;font-size:14px;color:#aab3bf;margin-top:6px}
+  .lshint{position:absolute;left:0;right:0;bottom:56px;text-align:center;font-size:12.5px;
+    color:#8a93a3;-webkit-animation:lspulse 2.4s ease-in-out infinite;animation:lspulse 2.4s ease-in-out infinite}
+  @-webkit-keyframes lspulse{0%,100%{opacity:.5}50%{opacity:1}}
+  @keyframes lspulse{0%,100%{opacity:.5}50%{opacity:1}}
+  .lspad{position:absolute;left:0;right:0;bottom:60px;display:none;padding:0 34px}
+  #lockscreen.pad .lsface{opacity:0;pointer-events:none}
+  #lockscreen.pad .lspad{display:block}
+  .lsdots{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;
+    margin-bottom:26px}
+  .lsdots i{width:14px;height:14px;border-radius:50%;border:1.5px solid #ffffff70;
+    margin:0 9px;-webkit-transition:background .12s;transition:background .12s}
+  .lsdots i.f{background:#fff;border-color:#fff}
+  .lsdots.err{-webkit-animation:lsshake .4s;animation:lsshake .4s}
+  .lsdots.err i{border-color:#e0483e}
+  @-webkit-keyframes lsshake{0%,100%{-webkit-transform:translateX(0)}25%{-webkit-transform:translateX(-8px)}75%{-webkit-transform:translateX(8px)}}
+  @keyframes lsshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .lskeys{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .lskey{width:calc((100% - 24px)/3);height:56px;margin:4px;border-radius:50%;
+    background:#ffffff14;color:#f2f5f9;font-size:22px;font-weight:300;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;cursor:pointer;-webkit-user-select:none}
+  .lskey:active{background:#ffffff30}
+  .lskey.ghost{background:none;pointer-events:none}
+  .lskey.del{font-size:16px;background:none}
+  /* 设置内密码面板复用键盘样式（浅色变体） */
+  .spkeys .lskey{background:#0000000a;color:#1c2330}
+  .spkeys .lskey:active{background:#00000022}
+  .appwin.dk .spkeys .lskey,#app.dk .spkeys .lskey{background:#ffffff12;color:#eef2f6}
+  .spdots{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin:6px 0 4px}
+  .spdots i{width:13px;height:13px;border-radius:50%;border:1.5px solid #00000038;margin:0 8px;
+    -webkit-transition:background .12s;transition:background .12s}
+  .spdots i.f{background:#1c2330;border-color:#1c2330}
+  #app.dk .spdots i{border-color:#ffffff55}
+  #app.dk .spdots i.f{background:#eef2f6;border-color:#eef2f6}
+  /* 桌面悬浮锁屏钮 */
+  .lockfab{position:absolute;right:14px;bottom:82px;width:46px;height:46px;border-radius:50%;
+    background:#0000003d;z-index:6;cursor:pointer;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center}
+  .lockfab svg{width:21px;height:21px}
+  .wall-light .lockfab{background:#ffffffb0}
+  /* ===== 模态弹窗（自制 UI） ===== */
     -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
     background:#00000066;
     -webkit-transition:opacity .22s ease;transition:opacity .22s ease}
@@ -555,6 +606,7 @@
         <div class="dpage" id="dp0" style="left:0"></div>
       </div>
       <div id="dots"></div>
+      <div class="lockfab" id="lockFab"><svg viewBox="0 0 24 24" fill="none"><rect x="5.5" y="10.5" width="13" height="9" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
       <div id="sheet"><div id="sheetBox"></div></div>
     </div>
 
@@ -590,6 +642,13 @@
               <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.8" fill="none" stroke="#7c5cff" stroke-width="1.7"/><rect x="13" y="4" width="7" height="7" rx="1.8" fill="none" stroke="#7c5cff" stroke-width="1.7"/><rect x="4" y="13" width="7" height="7" rx="1.8" fill="none" stroke="#7c5cff" stroke-width="1.7"/><path d="M16.5 13.5v6M13.5 16.5h6" stroke="#7c5cff" stroke-width="1.7" stroke-linecap="round"/></svg>
             </div>
             <div class="ct">应用管理</div>
+            <div class="chev"></div>
+          </div>
+          <div class="cell" id="cellLock">
+            <div class="cico" style="background:#2e8b571a">
+              <svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="2.5" fill="none" stroke="#2e8b57" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="#2e8b57" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="ct">锁屏密码</div>
             <div class="chev"></div>
           </div>
           <div class="cell" id="cellMore">
@@ -667,6 +726,18 @@
           </div>
         </div>
         <div class="hint">开启后状态栏仅显示电量数字，隐藏电池图标。</div>
+        </div>
+      </div>
+
+      <div class="pg" id="pgLock">
+        <div class="nav">
+          <span class="back" data-back="pgLock"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>锁屏密码</h1>
+        </div>
+        <div class="pbody">
+        <div class="sec">数字密码</div>
+        <div class="grp" id="lockBody"></div>
+        <div class="hint">设置后，每次亮屏需输入 4 位密码解锁。请牢记密码，忘记需恢复出厂设置。</div>
         </div>
       </div>
 
@@ -820,6 +891,19 @@
       </div>
     </div>
 
+    <!-- 锁屏 -->
+    <div id="lockscreen">
+      <div class="lsface">
+        <div class="lsclock" id="lsClock">--:--</div>
+        <div class="lsdate" id="lsDate"></div>
+        <div class="lshint" id="lsHint">上滑解锁</div>
+      </div>
+      <div class="lspad">
+        <div class="lsdots" id="lsDots"><i></i><i></i><i></i><i></i></div>
+        <div class="lskeys" id="lsKeys"></div>
+      </div>
+    </div>
+
     <!-- 多任务后台层 + 模态弹窗 -->
     <div id="mtask"></div>
     <div id="modal">
@@ -861,6 +945,7 @@
   var pgBattery=document.getElementById('pgBattery');
   var pgAbout=document.getElementById('pgAbout');
   var pgApps=document.getElementById('pgApps');
+  var pgLock=document.getElementById('pgLock');
   var navbar=document.getElementById('navbar');
   var inApp=false, animating=false, mtMode=false;
   var mtask=document.getElementById('mtask');
@@ -1001,6 +1086,8 @@
     }
     document.getElementById('ncClock').innerHTML=s;
     document.getElementById('ncDate').innerHTML=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WEEK[d.getDay()];
+    document.getElementById('lsClock').innerHTML=s;
+    document.getElementById('lsDate').innerHTML=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WEEK[d.getDay()];
   }
   tick(); setInterval(tick,10000);
 
@@ -1347,11 +1434,11 @@
 
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   function showPage(id){
-    var map={pgTheme:pgTheme,pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps};
+    var map={pgTheme:pgTheme,pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock};
     if(curPage!==id&&map[id]){curPage=id;map[id].className='pg show';pgSettings.className='pg under';}
   }
   function hidePage(id){
-    var map={pgTheme:pgTheme,pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps};
+    var map={pgTheme:pgTheme,pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock};
     if(curPage===id){curPage='pgSettings';map[id].className='pg';pgSettings.className='pg';}
   }
   document.getElementById('cellAbout').addEventListener('click',function(){showPage('pgAbout');});
@@ -1847,9 +1934,10 @@
     if(!draggingApp&&inApp)goHome();
   });
 
-  /* Esc 兜底（PC） */
+  /* Esc 兜底（PC）；锁屏时禁用（密码不可绕过） */
   document.addEventListener('keydown',function(e){
     if(e.keyCode===27){
+      if(locked)return;
       if(ncOpen){ closeNcenter(); return; }
       if(emptyMt){ emptyMt=false; mtask.className=''; return; }
       if(mtMode){ exitMtask(); return; }
@@ -2234,7 +2322,187 @@
   },false);
   renderMlist();
 
-  /* ===== 主题工坊 App ===== */
+  /* ===== 锁屏 ===== */
+  var PWDK='skyos_pwd';
+  function getPwd(){
+    var v=getCookie(PWDK);
+    if(!v)return '';
+    try{return atob(v);}catch(e){return '';}
+  }
+  function setPwd(p){setCookie(PWDK,btoa(p));}
+  function clearPwd(){delCookie(PWDK);}
+  var locked=false,lsAwake=false,lsBuf='';
+  var LSEL=document.getElementById('lockscreen');
+  function lockNow(){
+    locked=true;lsAwake=false;lsBuf='';
+    LSEL.className='show';            /* 息屏：纯黑 */
+  }
+  function paintLsDots(){
+    var ds=document.getElementById('lsDots').children;
+    for(var i=0;i<ds.length;i++)ds[i].className=(i<lsBuf.length?'f':'');
+  }
+  function showLsPad(){
+    lsBuf='';paintLsDots();
+    LSEL.className='show awake pad';
+  }
+  function unlock(){
+    locked=false;lsAwake=false;
+    LSEL.className='';
+  }
+  /* 息屏点击 → 亮起 */
+  LSEL.addEventListener('touchstart',function(e){
+    if(!locked)return;
+    if(!lsAwake&&LSEL.className.indexOf('pad')<0){
+      lsAwake=true;
+      LSEL.className='show awake';
+      document.getElementById('lsHint').innerHTML=getPwd()?'上滑输入密码':'上滑解锁';
+      e.preventDefault&&e.preventDefault();
+      return;
+    }
+    lsY0=e.touches[0].clientY;lsDy=0;lsTch=true;
+  },false);
+  var lsY0=0,lsDy=0,lsTch=false;
+  LSEL.addEventListener('touchmove',function(e){
+    if(!lsTch||!lsAwake)return;
+    lsDy=e.touches[0].clientY-lsY0;
+    if(lsDy<0)e.preventDefault&&e.preventDefault();
+  },false);
+  LSEL.addEventListener('touchend',function(){
+    if(!lsTch)return;lsTch=false;
+    if(lsAwake&&LSEL.className.indexOf('pad')<0&&lsDy<-60){
+      if(getPwd())showLsPad();
+      else unlock();
+    }
+  },false);
+  LSEL.addEventListener('click',function(){
+    /* PC/鼠标：点亮 → 上滑位置用点击推进 */
+    if(!locked)return;
+    if(!lsAwake){
+      lsAwake=true;
+      LSEL.className='show awake';
+      document.getElementById('lsHint').innerHTML=getPwd()?'点按输入密码':'点按解锁';
+      return;
+    }
+    if(LSEL.className.indexOf('pad')<0){
+      if(getPwd())showLsPad();
+      else unlock();
+    }
+  },false);
+  /* 锁屏密码盘 */
+  (function(){
+    var host=document.getElementById('lsKeys');
+    var keys=['1','2','3','4','5','6','7','8','9','','0','del'];
+    host.innerHTML='';
+    for(var i=0;i<keys.length;i++){
+      var k=document.createElement('div');
+      k.className='lskey'+(keys[i]===''?' ghost':'')+(keys[i]==='del'?' del':'');
+      k.innerHTML=keys[i]==='del'?'⌫':keys[i];
+      if(keys[i]!==''){
+        k.addEventListener('click',onKey,false);
+      }
+      host.appendChild(k);
+    }
+    function onKey(e){
+      var t=e.target.innerHTML;
+      if(t==='⌫'){lsBuf=lsBuf.slice(0,-1);paintLsDots();return;}
+      if(lsBuf.length>=4)return;
+      lsBuf+=t;paintLsDots();
+      if(lsBuf.length===4){
+        if(lsBuf===getPwd()){
+          setTimeout(unlock,140);
+        }else{
+          var d=document.getElementById('lsDots');
+          d.className='lsdots err';
+          setTimeout(function(){d.className='lsdots';lsBuf='';paintLsDots();},480);
+        }
+      }
+    }
+  })();
+  document.getElementById('lockFab').addEventListener('click',function(){
+    /* 未设密码也可锁屏（上滑即解）；给个引导提示 */
+    if(!getPwd())showBanner('锁屏','尚未设置密码，可在「设置 › 锁屏密码」中设置','#2e8b57',false);
+    lockNow();
+  },false);
+
+  /* ===== 设置：锁屏密码管理 ===== */
+  var lsMode='view',lsNew='',lsCfgBuf='';
+  function renderLockSet(){
+    var box=document.getElementById('lockBody');
+    if(lsMode==='view'){
+      var has=getPwd();
+      box.innerHTML='<div class="row"><span class="k">数字密码</span><span class="v">'+
+        (has?'已启用':'未设置')+'</span></div>'+
+        (has?
+        '<div class="row" id="lkChange" style="cursor:pointer"><span class="k">修改密码</span><span class="chev"></span></div>'+
+        '<div class="row" id="lkOff" style="cursor:pointer"><span class="k red">关闭密码</span></div>':
+        '<div class="row" id="lkNew" style="cursor:pointer"><span class="k">设置密码</span><span class="chev"></span></div>');
+      if(has){
+        document.getElementById('lkChange').addEventListener('click',function(){startLsCfg('new');},false);
+        document.getElementById('lkOff').addEventListener('click',function(){
+          clearPwd();renderLockSet();
+          showBanner('设置','锁屏密码已关闭','#2e8b57',false);
+        },false);
+      }else{
+        document.getElementById('lkNew').addEventListener('click',function(){startLsCfg('new');},false);
+      }
+      return;
+    }
+    /* 输入态：提示 + 圆点 + 键盘 */
+    box.innerHTML='<div style="text-align:center;padding:14px 0 2px;font-size:13px;color:#8a93a3" id="lkTip">'+
+      (lsMode==='new'?'输入新密码':(lsMode==='confirm'?'再次输入新密码':'输入当前密码'))+'</div>'+
+      '<div class="spdots" id="lkDots"><i></i><i></i><i></i><i></i></div>'+
+      '<div class="lskeys spkeys" id="lkKeys"></div>'+
+      '<div style="text-align:center;padding:10px 0 4px;font-size:12.5px;color:#8a93a3;cursor:pointer" id="lkCancel">取消</div>';
+    var host=document.getElementById('lkKeys');
+    var keys=['1','2','3','4','5','6','7','8','9','','0','del'];
+    for(var i=0;i<keys.length;i++){
+      var k=document.createElement('div');
+      k.className='lskey'+(keys[i]===''?' ghost':'')+(keys[i]==='del'?' del':'');
+      k.innerHTML=keys[i]==='del'?'⌫':keys[i];
+      if(keys[i]!=='')k.addEventListener('click',cfgKey,false);
+      host.appendChild(k);
+    }
+    document.getElementById('lkCancel').addEventListener('click',function(){
+      lsMode='view';lsNew='';lsCfgBuf='';renderLockSet();
+    },false);
+    paintCfgDots();
+  }
+  function startLsCfg(mode){lsMode=mode;lsNew='';lsCfgBuf='';renderLockSet();}
+  function paintCfgDots(){
+    var d=document.getElementById('lkDots');
+    if(!d)return;
+    var ds=d.children;
+    for(var i=0;i<ds.length;i++)ds[i].className=(i<lsCfgBuf.length?'f':'');
+  }
+  function cfgKey(e){
+    var t=e.target.innerHTML;
+    if(t==='⌫'){lsCfgBuf=lsCfgBuf.slice(0,-1);paintCfgDots();return;}
+    if(lsCfgBuf.length>=4)return;
+    lsCfgBuf+=t;paintCfgDots();
+    if(lsCfgBuf.length<4)return;
+    if(lsMode==='new'){
+      lsNew=lsCfgBuf;lsCfgBuf='';
+      lsMode='confirm';renderLockSet();
+    }else if(lsMode==='confirm'){
+      if(lsCfgBuf===lsNew){
+        setPwd(lsNew);lsMode='view';lsNew='';lsCfgBuf='';
+        renderLockSet();
+        showBanner('设置','锁屏密码已启用','#2e8b57',false);
+      }else{
+        var d=document.getElementById('lkDots');
+        if(d){d.style.color='#e0483e';}
+        setTimeout(function(){
+          lsMode='new';lsCfgBuf='';lsNew='';renderLockSet();
+        },520);
+      }
+    }
+  }
+  renderLockSet();
+  document.getElementById('cellLock').addEventListener('click',function(){
+    lsMode='view';lsNew='';lsCfgBuf='';
+    renderLockSet();showPage('pgLock');
+  },false);
+
   var THEMES=[
     {n:'GUMI 绿',h:'#2e8b57'},{n:'天际蓝',h:'#3478f6'},{n:'星云紫',h:'#7c5cff'},
     {n:'活力橙',h:'#ff9500'},{n:'樱粉',h:'#ff5c8a'}
