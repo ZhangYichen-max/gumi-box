@@ -556,6 +556,14 @@
     background:#f2f4f7;color:#1c2330;padding-top:80px}
   #vlayer.show{display:block}
   #vlayer .vtitle{text-align:center;font-size:16px;font-weight:600;margin-bottom:22px}
+  /* 验证层在浅色页面里：键盘用浅色变体（否则白字隐形） */
+  #vlayer .lskeys{margin:0 auto}
+  #vlayer .lskey{background:#0000000a;color:#1c2330}
+  #vlayer .lskey:active{background:#00000022}
+  #vlayer .lskey.del{background:none}
+  #vlayer .lsdots i{background:#00000030}
+  #vlayer .lsdots i.f{background:#2e8b57}
+  #vlayer .lsdots.err i{background:#e0483e}
   #vlayer .vcancel{text-align:center;font-size:14px;color:#8a93a3;padding:16px 0;cursor:pointer}
   .ckmark{display:inline-block;width:18px;height:18px;margin-left:6px}
   .ckmark svg{width:18px;height:18px;display:block}
