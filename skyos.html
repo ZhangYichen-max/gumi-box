@@ -2188,8 +2188,31 @@
     if(moved)savePos();
   }
   /* 渲染全部图标槽位 */
+  function newPagePos(){
+    var mx=0;
+    for(var i=0;i<APPS.length;i++){var p=POS[APPS[i].id];if(p&&p[2]>mx)mx=p[2];}
+    return [GRID_X[0],GRID_Y[0],mx+1];
+  }
   function renderIcons(){
-    for(var pi=0;pi<APPS.length;pi++)if(!POS[APPS[pi].id])POS[APPS[pi].id]=defaultPos(pi);
+    /* 先算占用表：新图标 / 与内置图标同格冲突的已装应用 → 自动放到新的一页 */
+    var occ={},conflict=false,savedDesk=deskPage;
+    for(var pi=0;pi<APPS.length;pi++){
+      var id0=APPS[pi].id;
+      if(!POS[id0])continue;
+      var k0=POS[id0][0]+'_'+POS[id0][1]+'_'+POS[id0][2];
+      if(occ[k0]){conflict=true;POS[id0]=null;}
+      occ[k0]=1;
+    }
+    for(var pi=0;pi<APPS.length;pi++){
+      var id0=APPS[pi].id;
+      if(!POS[id0]){
+        var np=(EXTAPPS[id0])?newPagePos():defaultPos(pi);
+        POS[id0]=np;
+        if(EXTAPPS[id0]&&np[2]>savedDesk)deskPage=np[2];   /* 自动翻到新页展示 */
+      }
+    }
+    if(conflict)savePos();
+    if(deskPage!==savedDesk)switchPage(deskPage);
     var olds=qsAll('appslot');
     for(var i=olds.length-1;i>=0;i--)olds[i].parentNode.removeChild(olds[i]);
     for(var j=0;j<APPS.length;j++){
@@ -2811,7 +2834,7 @@
       installing=null;
       addInst(id);
       if(it.type==='app'){
-        if(!POS[it.id]){POS[it.id]=defaultPos(APPS.length-1);}
+        POS[it.id]=null;   /* 让 renderIcons 自动分配到新的一页 */
         savePos();renderIcons();
       }
       renderStore();renderAppMgr();
