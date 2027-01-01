@@ -171,14 +171,19 @@
   #app.dk .sw{background:#3a414b}
   #app.dk .sec{color:#8a93a3}
   .pg{position:absolute;top:0;left:0;right:0;bottom:0;background:#f2f4f7;overflow:hidden;
+    pointer-events:none;
+  
     -webkit-transition:-webkit-transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1);
     transition:transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1)}
   .pbody{position:absolute;top:100px;left:0;right:0;bottom:0;
     overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  #pgSettings,#pgMore,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular{-webkit-transform:translateX(0);transform:translateX(0)}
-  #pgSettings{z-index:1}
-  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgSettings,#pgMore,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate{-webkit-transform:translateX(0);transform:translateX(0)}
+  .pg.show{pointer-events:auto}
+  #pgSettings{z-index:1;pointer-events:auto}
+  /* 被推页压住时（under 视差）不拦截点击：推页滑入动画期间也可交互 */
+  #pgSettings.under{pointer-events:none}
+  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -531,6 +536,15 @@
   /* 电池低电量红 */
   .batt.low i{background:#e0483e}
   .sbar.dark .batt.low i{background:#e0483e}
+  .uplogo{width:84px;height:84px;border-radius:24px;margin:26px auto 0;
+    background:linear-gradient(145deg,#34a853,#2e8b57);
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;
+    -webkit-box-shadow:0 10px 26px #2e8b5740;box-shadow:0 10px 26px #2e8b5740}
+  .uplogo svg{width:48px;height:48px}
+  .upver{font-size:20px;font-weight:700;color:#1c2330;margin-top:14px}
+  .upstate{font-size:13px;color:#8a93a3;margin-top:6px}
+  .uplog{font-size:13.5px;line-height:2;color:#5b6675;padding:2px 22px 10px}
   .ckmark{display:inline-block;width:18px;height:18px;margin-left:6px}
   .ckmark svg{width:18px;height:18px;display:block}
   /* WiFi/蓝牙 列表 */
@@ -702,7 +716,7 @@
               <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/><path d="M20.5 3.5v4h-4" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="ct">检查更新</div>
-            <span class="v" id="updateState" style="margin-right:4px">1.1.0</span>
+            <span class="v" style="margin-right:4px">1.1.0</span>
             <div class="chev"></div>
           </div>
           <div class="cell" id="cellLock">
@@ -846,6 +860,27 @@
         </div>
       </div>
 
+      <div class="pg" id="pgUpdate">
+        <div class="nav">
+          <span class="back" data-back="pgUpdate"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>检查更新</h1>
+        </div>
+        <div class="pbody" style="text-align:center">
+          <div class="uplogo">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12 6.5l1 2.2 2.4.3-1.8 1.7.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#fff"/></svg>
+          </div>
+          <div class="upver">SkyOS 1.1.0</div>
+          <div class="upstate" id="upState">已是最新版本</div>
+          <div style="padding:22px 40px 8px">
+            <span class="getb" id="upGo" style="display:inline-block;padding:12px 46px;font-size:15.5px">检查更新</span>
+          </div>
+          <div class="grp" style="text-align:left;margin-top:22px">
+            <div class="row" style="border-bottom:none;padding-bottom:4px"><span class="k">更新日志</span></div>
+            <div class="uplog">· 全新锁屏：密码、主题色跟随、状态栏统一<br/>· 应用商店：安装圆环进度、一键加速应用<br/>· 信息：编辑短信，会话 cookie 持久<br/>· 连接：无线局域网 / 蓝牙 / 移动网络<br/>· 动态电量与每日流量提醒</div>
+          </div>
+        </div>
+      </div>
+
       <div class="pg" id="pgHealth">
         <div class="nav">
           <span class="back" data-back="pgHealth"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -886,9 +921,11 @@
         </div>
         <div class="sec">设备信息</div>
         <div class="grp">
-          <div class="row"><span class="k">设备名称</span><span class="v">SkyOS Phone</span></div>
-          <div class="row"><span class="k">内核</span><span class="v">MegpoidKernel</span></div>
-          <div class="row"><span class="k">图形引擎</span><span class="v">MegpoidUI</span></div>
+          <div class="row" id="rowDevName" style="cursor:pointer"><span class="k">设备名称</span><span class="v" id="devName">SkyOS Phone</span></div>
+          <div class="row"><span class="k">处理器</span><span class="v">Megpoid 2000S</span></div>
+          <div class="row"><span class="k">存储组合</span><span class="v">16GB+512GB</span></div>
+          <div class="row"><span class="k">电池容量</span><span class="v">6000mAh</span></div>
+          <div class="row"><span class="k">版本</span><span class="v">SkyOS 1.1.0</span></div>
         </div>
         <div class="hint">设备信息仅供查看。</div>
         </div>
@@ -1094,6 +1131,7 @@
   var pgWifi=document.getElementById('pgWifi');
   var pgBt=document.getElementById('pgBt');
   var pgCellular=document.getElementById('pgCellular');
+  var pgUpdate=document.getElementById('pgUpdate');
   var navbar=document.getElementById('navbar');
   var inApp=false, animating=false, mtMode=false;
   var mtask=document.getElementById('mtask');
@@ -1418,7 +1456,7 @@
     /* 不重置页面：后台保留界面，点图标恢复原本停留的页 */
     /* curPage 与 DOM 实际 show 的页对齐（多级推页后变量可能失同步） */
     (function(){
-      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular'];
+      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate'];
       pageStack=[];
       for(var i=0;i<ids.length;i++){
         var el=document.getElementById(ids[i]);
@@ -1499,7 +1537,7 @@
     pgSettings.className='pg';
     pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
     pgApps.className='pg'; pgLock.className='pg'; pgHealth.className='pg';
-    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg';
+    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg';
     curPage='pgSettings'; pageStack=[];
   }
   /* ===== 多任务：多卡后台模式 ===== */
@@ -1642,7 +1680,7 @@
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   var pageStack=[];
   function showPage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate};
     if(!map[id])return;
     if(pageStack[pageStack.length-1]===id)return;
     pageStack.push(id);
@@ -1650,7 +1688,7 @@
     map[id].className='pg show';pgSettings.className='pg under';
   }
   function hidePage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate};
     if(pageStack[pageStack.length-1]!==id)return;
     map[id].className='pg';
     pageStack.pop();
@@ -2337,16 +2375,47 @@
   /* 检查更新（模拟检查流程） */
   var updBusy=false;
   document.getElementById('cellUpdate').addEventListener('click',function(){
-    if(updBusy)return;
-    updBusy=true;
-    var st=document.getElementById('updateState');
-    st.innerHTML='正在检查…';
+    showPage('pgUpdate');
+  },false);
+  var updBusy=false;
+  function runUpdateCheck(){
+    if(updBusy)return;updBusy=true;
+    var go=document.getElementById('upGo'),st=document.getElementById('upState');
+    go.innerHTML='正在检查…';st.innerHTML='正在连接服务器…';
     setTimeout(function(){
       updBusy=false;
-      st.innerHTML='SkyOS 1.1.0';
-      showModal('已是最新版本','当前使用的是 SkyOS 1.1.0，暂无新版本推送。','知道了');
-    },1100);
+      go.innerHTML='检查更新';
+      st.innerHTML='已是最新版本';
+      showBanner('检查更新','当前已是最新版本（SkyOS 1.1.0）','#3478f6',false);
+    },1300);
+  }
+  document.getElementById('upGo').addEventListener('click',runUpdateCheck,false);
+  /* 进入更新页自动检查一次 */
+  document.getElementById('cellUpdate').addEventListener('click',function(){
+    setTimeout(runUpdateCheck,700);
   },false);
+
+  /* 设备名称可改（cookie） */
+  (function(){
+    var dn=document.getElementById('devName');
+    var saved=getCookie('skyos_devname');
+    if(saved)dn.innerHTML=saved;
+    document.getElementById('rowDevName').addEventListener('click',function(){
+      if(document.getElementById('dnInput'))return;
+      var old=dn.innerHTML;
+      dn.innerHTML='<input id="dnInput" style="border:none;outline:none;border-bottom:1px solid #2e8b57;background:transparent;color:inherit;text-align:right;font-size:15px;width:150px" value="'+old.replace(/"/g,'&quot;')+'"/>';
+      var inp=document.getElementById('dnInput');
+      inp.focus();inp.select();
+      function done(save){
+        var v=inp.value.replace(/^\s+|\s+$/g,'').slice(0,20);
+        if(save&&v){setCookie('skyos_devname',v);dn.innerHTML=v;
+          showBanner('设置','设备名称已更改为「'+v+'」','#2e8b57',false);}
+        else dn.innerHTML=old;
+      }
+      inp.addEventListener('blur',function(){done(true);},false);
+      inp.addEventListener('keyup',function(e){if(e.keyCode===13)inp.blur();},false);
+    },false);
+  })();
 
   /* ===== 信息 App：会话与对话 ===== */
   var CONVS={
