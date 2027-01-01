@@ -2634,7 +2634,7 @@
     saveNotes(a);
   }
   /* ===== 悬浮通知条 ===== */
-  var bnT1=null,bnProg=null,installing=null;
+  var bnT1=null,bnProg=null,installing={};
   function showBanner(t,x,ico,prog,noPush){
     var b=document.getElementById('banner');
     /* 除进度型/显式排除外，全部写入通知中心（cookie 保留） */
@@ -2774,7 +2774,7 @@
     for(var i=0;i<STORE.length;i++){
       var it=STORE[i],inst=isInst(it.id);
       var icoSvg=EXTAPPS[it.id]?EXTAPPS[it.id].svg:WPSVG;
-      var btnHtml=(installing===it.id)?ringSvg(ipct):
+      var btnHtml=(installing[it.id]!==undefined)?ringSvg(installing[it.id]):
         ('<span class="getb'+(inst?' done':'')+'">'+
         (inst?(it.type==='app'?'打开':'已安装'):'获取')+'</span>');
       h+='<div class="scard"><div class="sico" style="background:'+it.ico+'"><svg viewBox="0 0 24 24" fill="none">'+icoSvg+'</svg></div>'+
@@ -2812,7 +2812,7 @@
       })(rows[r]);
     }
   }
-  var ipct=0;
+  var bannerPid=null;   /* 横幅只跟随最新一次安装 */
   function ringSvg(p,gid){
     var C=94.2, off=(C*(1-p/100)).toFixed(1);
     return '<span class="ringw"'+(gid?' data-gid="'+gid+'"':'')+'><svg class="ring" viewBox="0 0 36 36">'+
@@ -2825,21 +2825,22 @@
     if(b)b.innerHTML=ringSvg(p);
   }
   function installItem(id){
-    if(installing)return;
+    if(installing[id])return;
     var it=null;
     for(var i=0;i<STORE.length;i++)if(STORE[i].id===id)it=STORE[i];
     if(!it||isInst(id))return;
-    installing=id;
+    installing[id]=0;
+    bannerPid=id;
     showBanner('正在安装「'+it.name+'」',it.desc,it.ico,true);
     var t0=Date.now(),DUR=4200;
-    ipct=0; patchRing(id,0);
+    patchRing(id,0);
     (function tick(){
       var t=(Date.now()-t0)/DUR;
       var p=Math.min((1-Math.pow(1-t,1.9))*100,100);   /* 非线性：先快后慢 */
-      bannerProgress(p);
-      ipct=p; patchRing(id,p);
-      if(p<100){bnProg=setTimeout(tick,90);return;}
-      installing=null;
+      if(bannerPid===id)bannerProgress(p);
+      installing[id]=p; patchRing(id,p);
+      if(p<100){setTimeout(tick,90);return;}   /* 局部递归：并行安装互不干扰 */
+      delete installing[id];
       addInst(id);
       if(it.type==='app'){
         POS[it.id]=null;   /* 让 renderIcons 自动分配到新的一页 */
