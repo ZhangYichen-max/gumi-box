@@ -8,8 +8,9 @@
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;overflow:hidden;background:#05060a;
     font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    -webkit-user-select:none;user-select:none}
-  #stage{position:fixed;inset:0;display:-webkit-flex;display:flex;
+    -webkit-user-select:none;user-select:none;
+    -webkit-touch-callout:none}
+  #stage{position:fixed;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;
     -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
     background:radial-gradient(900px 500px at 70% -10%,#1a2f4a66,transparent),#05060a}
   #phone{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
@@ -19,7 +20,7 @@
       -webkit-box-shadow:0 30px 80px #000c,0 0 0 2px #2a2d35;box-shadow:0 30px 80px #000c,0 0 0 2px #2a2d35}
   }
   /* ===== 桌面 ===== */
-  #launcher{position:absolute;inset:0;
+  #launcher{position:absolute;top:0;left:0;right:0;bottom:0;
     background:linear-gradient(160deg,#0e2036 0%,#14324a 45%,#0b2a35 100%);
     -webkit-transition:opacity .34s cubic-bezier(.32,.72,.36,1), -webkit-transform .34s cubic-bezier(.32,.72,.36,1);
     transition:opacity .34s cubic-bezier(.32,.72,.36,1), transform .34s cubic-bezier(.32,.72,.36,1);
@@ -67,6 +68,7 @@
     -webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
   .appslot.drag{z-index:30}
   .appslot.snap{-webkit-transition:left .12s ease-out, top .12s ease-out;transition:left .12s ease-out, top .12s ease-out}
+  .appslot,.appicon{-webkit-touch-callout:none}
   .appicon{width:74px;height:74px;border-radius:22px;position:relative;cursor:pointer;
     background:linear-gradient(145deg,#f4f7fa,#dfe6ee);
     -webkit-box-shadow:0 10px 24px #00000059, inset 0 1px 0 #ffffffcc;
@@ -75,7 +77,7 @@
   .appslot.drag .appicon{-webkit-transform:scale(1.12);transform:scale(1.12);
     -webkit-box-shadow:0 22px 44px #00000080, inset 0 1px 0 #ffffffcc;
     box-shadow:0 22px 44px #00000080, inset 0 1px 0 #ffffffcc}
-  .appicon svg{position:absolute;inset:12px;width:50px;height:50px}
+  .appicon svg{position:absolute;top:12px;left:12px;right:12px;bottom:12px;width:50px;height:50px}
   .applabel{margin-top:9px;font-size:12.5px;color:#e6f1f8;text-align:center;
     text-shadow:0 1px 3px #0008;pointer-events:none}
   .wall-light .applabel{color:#3c4048;text-shadow:none}
@@ -96,7 +98,7 @@
   .wboost.busy .wl{color:#ffd34d}
   .wall-light .wboost.busy .wl{color:#c47f00}
   /* 底部弹层（添加/移除小组件） */
-  #sheet{position:absolute;inset:0;background:#00000059;z-index:55;display:none;
+  #sheet{position:absolute;top:0;left:0;right:0;bottom:0;background:#00000059;z-index:55;display:none;
     -webkit-align-items:flex-end;align-items:flex-end;opacity:0;
     -webkit-transition:opacity .22s ease;transition:opacity .22s ease}
   #sheet.vis{display:-webkit-flex;display:flex}
@@ -137,7 +139,7 @@
   /* ===== 电量百分比 ===== */
   .pct{display:none;font-size:11px;font-weight:700;letter-spacing:.2px}
   /* ===== App 层 ===== */
-  #app{position:absolute;inset:0;background:#f2f4f7;color:#1c2330;z-index:40;
+  #app{position:absolute;top:0;left:0;right:0;bottom:0;background:#f2f4f7;color:#1c2330;z-index:40;
     opacity:0;-webkit-transform:scale(.35);transform:scale(.35);pointer-events:none;
     -webkit-transform-origin:50% 62%;transform-origin:50% 62%;
     border-radius:22px;overflow:hidden;will-change:transform,opacity;
@@ -168,7 +170,7 @@
   #app.dk .aboutHero h2{color:#eef2f6}
   #app.dk .sw{background:#3a414b}
   #app.dk .sec{color:#8a93a3}
-  .pg{position:absolute;inset:0;background:#f2f4f7;overflow:hidden;
+  .pg{position:absolute;top:0;left:0;right:0;bottom:0;background:#f2f4f7;overflow:hidden;
     -webkit-transition:-webkit-transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1);
     transition:transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1)}
   .pbody{position:absolute;top:100px;left:0;right:0;bottom:0;
@@ -180,7 +182,7 @@
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
-  #pgSettings::after{content:"";position:absolute;inset:0;background:#000;opacity:0;
+  #pgSettings::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:#000;opacity:0;
     pointer-events:none;z-index:9;
     -webkit-transition:opacity .32s cubic-bezier(.32,.72,.36,1);transition:opacity .32s cubic-bezier(.32,.72,.36,1)}
   #pgSettings.under::after{opacity:.16}
@@ -262,7 +264,7 @@
   #app.dk .nopt{color:#eef2f6}
   .red{color:#e0483e}
   /* ===== 多任务（后台卡片） ===== */
-  #mtask{position:absolute;inset:0;background:#000000b0;z-index:41;display:none}
+  #mtask{position:absolute;top:0;left:0;right:0;bottom:0;background:#000000b0;z-index:41;display:none}
   #mtask.show{display:block}
   #mtask .mrow{position:absolute;left:0;right:0;top:50%;margin-top:-125px;
     display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;
@@ -299,7 +301,7 @@
     -webkit-transition:-webkit-transform .3s cubic-bezier(.5,0,.8,.4), opacity .28s;
     transition:transform .3s cubic-bezier(.5,0,.8,.4), opacity .28s}
   /* ===== 通用 App 窗口（信息/商店/音乐） ===== */
-  .appwin{position:absolute;inset:0;background:#f2f4f7;color:#1c2330;z-index:40;
+  .appwin{position:absolute;top:0;left:0;right:0;bottom:0;background:#f2f4f7;color:#1c2330;z-index:40;
     opacity:0;-webkit-transform:scale(.35);transform:scale(.35);pointer-events:none;
     -webkit-transform-origin:50% 62%;transform-origin:50% 62%;
     border-radius:22px;overflow:hidden;will-change:transform,opacity;
@@ -330,7 +332,7 @@
   .appwin.dk .cname{color:#eef2f6}
   .appwin.dk .ctime{color:#5b6675}
   /* 对话 */
-  .pgx{position:absolute;inset:0;background:#f2f4f7;z-index:6;
+  .pgx{position:absolute;top:0;left:0;right:0;bottom:0;background:#f2f4f7;z-index:6;
     -webkit-transform:translateX(100%);transform:translateX(100%);
     -webkit-transition:-webkit-transform .32s cubic-bezier(.32,.72,.36,1);
     transition:transform .32s cubic-bezier(.32,.72,.36,1)}
@@ -454,7 +456,7 @@
   .snempty{text-align:center;color:#a6adb8;font-size:12.5px;padding:22px 0}
   /* ===== 通知中心 ===== */
   #nbar{position:absolute;top:0;left:0;right:0;height:26px;z-index:62}
-  #ncenter{position:absolute;inset:0;z-index:48;background:#f2f4f7f7;
+  #ncenter{position:absolute;top:0;left:0;right:0;bottom:0;z-index:48;background:#f2f4f7f7;
     -webkit-transform:translateY(-102%);transform:translateY(-102%);
     -webkit-transition:-webkit-transform .34s cubic-bezier(.32,.72,.36,1);
     transition:transform .34s cubic-bezier(.32,.72,.36,1)}
@@ -506,20 +508,11 @@
     -webkit-transition:width .12s linear;transition:width .12s linear}
   #banner.dk .bprog{background:#2a313b}
   /* ===== 锁屏 ===== */
-  #lockscreen{position:absolute;inset:0;z-index:80;display:none;background:#000;overflow:hidden}
+  #lockscreen{position:absolute;top:0;left:0;right:0;bottom:0;z-index:80;display:none;background:#000;overflow:hidden}
   #lockscreen.show{display:block}
   #lockscreen.awake{background:linear-gradient(180deg,#1a2030,#0c0f16)}
   #lockscreen.awake .lsface{opacity:1}
-  .lsbar{position:absolute;top:10px;left:24px;right:20px;opacity:0;
-    display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
-    -webkit-align-items:center;align-items:center;
-    -webkit-transition:opacity .4s ease;transition:opacity .4s ease}
-  #lockscreen.awake .lsbar{opacity:1}
-  .lsbar .lsbt{font-size:12.5px;font-weight:600;color:#f2f5f9}
-  .lsbar .lsbb{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
-  .lsbar .lsbb svg{width:20px;height:20px}
-  .lsbar .lsbb i{font-style:normal;font-size:11.5px;font-weight:600;color:#f2f5f9;margin-left:4px}
-  .lsface{position:absolute;inset:0;opacity:0;
+  .lsface{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;
     -webkit-transition:opacity .4s ease;transition:opacity .4s ease}
   .lsclock{margin-top:110px;text-align:center;font-size:64px;font-weight:200;color:#f2f5f9;
     letter-spacing:2px}
@@ -540,14 +533,21 @@
   .lsdots.err i{border-color:#e0483e}
   @-webkit-keyframes lsshake{0%,100%{-webkit-transform:translateX(0)}25%{-webkit-transform:translateX(-8px)}75%{-webkit-transform:translateX(8px)}}
   @keyframes lsshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-  .lskeys{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
-  .lskey{width:calc((100% - 24px)/3);height:56px;margin:4px;border-radius:50%;
+  .lskeys{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;
+    -webkit-justify-content:space-between;justify-content:space-between;
+    width:222px;margin:0 auto}
+  .lskey{width:64px;height:64px;border-radius:50%;margin:5px 0;
     background:#ffffff14;color:#f2f5f9;font-size:22px;font-weight:300;
     display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
     -webkit-justify-content:center;justify-content:center;cursor:pointer;-webkit-user-select:none}
   .lskey:active{background:#ffffff30}
   .lskey.ghost{background:none;pointer-events:none}
-  .lskey.del{font-size:16px;background:none}
+  .lskey.del{font-size:15px;background:none}
+  .lskey.del svg{width:24px;height:24px}
+  /* 锁屏密码页返回按钮 */
+  .lsback{position:absolute;top:-52px;left:4px;z-index:3;color:#8a93a3;font-size:14px;
+    padding:8px 10px;display:none;cursor:pointer}
+  #lockscreen.pad .lsback{display:block}
   /* 设置内密码面板复用键盘样式（浅色变体） */
   .spkeys .lskey{background:#0000000a;color:#1c2330}
   .spkeys .lskey:active{background:#00000022}
@@ -875,13 +875,13 @@
 
     <!-- 锁屏 -->
     <div id="lockscreen">
-      <div class="lsbar"><span class="lsbt" id="lsBarTime">--:--</span><span class="lsbb"><svg viewBox="0 0 24 24" fill="none"><rect x="2.6" y="8" width="15" height="8" rx="2.6" stroke="#fff" stroke-width="1.8"/><path d="M20.6 10.6v2.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="10.2" width="7" height="3.6" rx="1" fill="#fff"/></svg><i>72%</i></span></div>
       <div class="lsface">
         <div class="lsclock" id="lsClock">--:--</div>
         <div class="lsdate" id="lsDate"></div>
         <div class="lshint" id="lsHint">上滑解锁</div>
       </div>
       <div class="lspad">
+        <div class="lsback" id="lsBack">‹ 返回</div>
         <div class="lsdots" id="lsDots"><i></i><i></i><i></i><i></i></div>
         <div class="lskeys" id="lsKeys"></div>
       </div>
@@ -1069,7 +1069,6 @@
     document.getElementById('ncClock').innerHTML=s;
     document.getElementById('ncDate').innerHTML=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WEEK[d.getDay()];
     document.getElementById('lsClock').innerHTML=s;
-    document.getElementById('lsBarTime').innerHTML=s;
     document.getElementById('lsDate').innerHTML=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WEEK[d.getDay()];
   }
   tick(); setInterval(tick,10000);
@@ -1796,10 +1795,12 @@
     setTimeout(function(){justDragged=false;},350);
     setTimeout(function(){s.className='appslot';},180);
   }
+  var tapGuard=0;
   function bindSlot(s,a){
     var ic=s.firstChild;
     ic.addEventListener('click',function(e){
       e.preventDefault();
+      if(Date.now()-tapGuard<500)return;   /* touchend 已打开，防双触发 */
       if(!justDragged)openApp(a.id);
     },false);
     s.addEventListener('touchstart',function(e){
@@ -1812,9 +1813,16 @@
       if(drag.on){ dragMove(e.touches[0]); e.preventDefault&&e.preventDefault(); }
       else if(drag.lp&&(dx*dx+dy*dy>144)){ drag.lp=false; clearTimeout(drag.t); }
     },false);
-    s.addEventListener('touchend',function(){
+    var tMoved=false;
+    s.addEventListener('touchend',function(e){
       drag.lp=false; clearTimeout(drag.t);
-      if(drag.on)dragEnd();
+      if(drag.on){dragEnd();return;}
+      /* 老内核常在 preventDefault/长按后不派发合成 click → 直接手动打开 */
+      var t=e.changedTouches?e.changedTouches[0]:null;
+      if(t&&Math.abs(t.clientX-drag.px)<12&&Math.abs(t.clientY-drag.py)<12){
+        tapGuard=Date.now();
+        openApp(a.id);
+      }
     },false);
     s.addEventListener('mousedown',function(e){
       e.preventDefault();
@@ -1919,6 +1927,8 @@
     if(!draggingApp&&inApp)goHome();
   });
 
+  /* 长按系统菜单屏蔽（vivo/步步高 长按菜单与桌面拖拽冲突） */
+  document.addEventListener('contextmenu',function(e){e.preventDefault();},false);
   /* Esc 兜底（PC）；锁屏时禁用（密码不可绕过） */
   document.addEventListener('keydown',function(e){
     if(e.keyCode===27){
@@ -2318,9 +2328,16 @@
   function clearPwd(){delCookie(PWDK);}
   var locked=false,lsAwake=false,lsBuf='';
   var LSEL=document.getElementById('lockscreen');
+  var asbarEl=document.getElementById('asbar');
   function lockNow(){
     locked=true;lsAwake=false;lsBuf='';
-    LSEL.className='show';            /* 息屏：纯黑 */
+    LSEL.className='show';            /* 息屏：纯黑，无状态栏 */
+    asbarEl.style.zIndex=45;
+  }
+  /* 锁屏亮起/密码态：状态栏提层复用（与主屏应用内同款组件） */
+  function lsBarUp(){
+    asbarEl.style.zIndex=85;
+    asbarEl.style.display='';
   }
   function paintLsDots(){
     var ds=document.getElementById('lsDots').children;
@@ -2329,10 +2346,19 @@
   function showLsPad(){
     lsBuf='';paintLsDots();
     LSEL.className='show awake pad';
+    lsBarUp();
   }
+  /* 返回亮起的时钟态 */
+  document.getElementById('lsBack').addEventListener('click',function(e){
+    e.stopPropagation&&e.stopPropagation();
+    lsBuf='';paintLsDots();
+    LSEL.className='show awake';
+  },false);
   function unlock(){
     locked=false;lsAwake=false;
     LSEL.className='';
+    asbarEl.style.zIndex=45;
+    updateHomebar();           /* 状态栏归还主屏逻辑管 */
   }
   /* 息屏点击 → 亮起 */
   LSEL.addEventListener('touchstart',function(e){
@@ -2340,6 +2366,7 @@
     if(!lsAwake&&LSEL.className.indexOf('pad')<0){
       lsAwake=true;
       LSEL.className='show awake';
+      lsBarUp();
       document.getElementById('lsHint').innerHTML=getPwd()?'上滑输入密码':'上滑解锁';
       e.preventDefault&&e.preventDefault();
       return;
@@ -2365,6 +2392,7 @@
     if(!lsAwake){
       lsAwake=true;
       LSEL.className='show awake';
+      lsBarUp();
       document.getElementById('lsHint').innerHTML=getPwd()?'点按输入密码':'点按解锁';
       return;
     }
@@ -2381,15 +2409,16 @@
     for(var i=0;i<keys.length;i++){
       var k=document.createElement('div');
       k.className='lskey'+(keys[i]===''?' ghost':'')+(keys[i]==='del'?' del':'');
-      k.innerHTML=keys[i]==='del'?'⌫':keys[i];
+      k.setAttribute('data-k',keys[i]);
+      k.innerHTML=(keys[i]==='del')?'<svg viewBox="0 0 24 24" fill="none"><path d="M8.5 5.5h11A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5h-11L3 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>':keys[i];
       if(keys[i]!==''){
         k.addEventListener('click',onKey,false);
       }
       host.appendChild(k);
     }
     function onKey(e){
-      var t=e.target.innerHTML;
-      if(t==='⌫'){lsBuf=lsBuf.slice(0,-1);paintLsDots();return;}
+      var t=e.currentTarget.getAttribute('data-k');
+      if(t==='del'){lsBuf=lsBuf.slice(0,-1);paintLsDots();return;}
       if(lsBuf.length>=4)return;
       lsBuf+=t;paintLsDots();
       if(lsBuf.length===4){
@@ -2443,7 +2472,8 @@
     for(var i=0;i<keys.length;i++){
       var k=document.createElement('div');
       k.className='lskey'+(keys[i]===''?' ghost':'')+(keys[i]==='del'?' del':'');
-      k.innerHTML=keys[i]==='del'?'⌫':keys[i];
+      k.setAttribute('data-k',keys[i]);
+      k.innerHTML=(keys[i]==='del')?'<svg viewBox="0 0 24 24" fill="none"><path d="M8.5 5.5h11A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5h-11L3 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>':keys[i];
       if(keys[i]!=='')k.addEventListener('click',cfgKey,false);
       host.appendChild(k);
     }
@@ -2460,8 +2490,8 @@
     for(var i=0;i<ds.length;i++)ds[i].className=(i<lsCfgBuf.length?'f':'');
   }
   function cfgKey(e){
-    var t=e.target.innerHTML;
-    if(t==='⌫'){lsCfgBuf=lsCfgBuf.slice(0,-1);paintCfgDots();return;}
+    var t=e.currentTarget.getAttribute('data-k');
+    if(t==='del'){lsCfgBuf=lsCfgBuf.slice(0,-1);paintCfgDots();return;}
     if(lsCfgBuf.length>=4)return;
     lsCfgBuf+=t;paintCfgDots();
     if(lsCfgBuf.length<4)return;
@@ -2656,6 +2686,7 @@
   /* 打开即锁屏（亮起态：直接可上滑，不是黑屏也不是桌面） */
   locked=true; lsAwake=true; lsBuf='';
   LSEL.className='show awake';
+  lsBarUp();
   document.getElementById('lsHint').innerHTML=getPwd()?'上滑输入密码':'上滑解锁';
 })();
 </script>
