@@ -567,12 +567,12 @@
   .wall-light .lockfab{background:#ffffffb0}
   /* ===== 模态弹窗（自制 UI） ===== */
   #modal{position:absolute;top:0;left:0;right:0;bottom:0;z-index:70;display:none;opacity:0;
-    -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
     background:#00000066;
     -webkit-transition:opacity .22s ease;transition:opacity .22s ease}
-  #modal.vis{display:-webkit-flex;display:flex}
+  #modal.vis{display:block}
   #modal.show{opacity:1}
-  .mbox{width:272px;background:#f8f9fbf5;border-radius:18px;overflow:hidden;text-align:center;
+  .mbox{position:absolute;left:50%;margin-left:-136px;width:272px;
+    background:#f8f9fbf5;border-radius:18px;overflow:hidden;text-align:center;
     -webkit-transform:scale(1.14);transform:scale(1.14);opacity:0;
     -webkit-transition:-webkit-transform .3s cubic-bezier(.34,1.18,.44,1), opacity .2s ease;
     transition:transform .3s cubic-bezier(.34,1.18,.44,1), opacity .2s ease;
@@ -988,6 +988,7 @@
   function qsAll(cls){return document.getElementsByClassName(cls);}
   function applyAccent(){
     var h=P.accent;
+    if(typeof paintLockBg==='function'&&LSEL&&(LSEL.className.indexOf('awake')>=0))paintLockBg();
     var s=qsAll('acc-s'),f=qsAll('acc-f'),b=qsAll('acc-bg'),t=qsAll('acc-tint');
     for(var i=0;i<s.length;i++)s[i].setAttribute('stroke',h);
     for(var j=0;j<f.length;j++)f[j].setAttribute('fill',h);
@@ -1522,6 +1523,10 @@
     /* 两段式弹出：先渲染初始态（scale1.14/透明），再过渡到位 */
     var md=document.getElementById('modal');
     md.className='vis'+(P.dark?' dk':'');
+    /* 老内核 flex 居中不可靠 → JS 垂直居中 */
+    var mb=md.querySelector?md.querySelector('.mbox'):document.getElementById('modal').firstChild;
+    var mh=mb.offsetHeight||180;
+    mb.style.top=Math.max(60,Math.round((md.offsetHeight-mh)/2))+'px';
     void md.offsetWidth;
     md.className='vis show'+(P.dark?' dk':'');
   }
@@ -2031,8 +2036,10 @@
   }
   /* ===== 悬浮通知条 ===== */
   var bnT1=null,bnProg=null,installing=null;
-  function showBanner(t,x,ico,prog){
+  function showBanner(t,x,ico,prog,noPush){
     var b=document.getElementById('banner');
+    /* 除进度型/显式排除外，全部写入通知中心（cookie 保留） */
+    if(!prog&&!noPush)pushNote(t,x||'');
     clearTimeout(bnT1); clearInterval(bnProg); bnProg=null;
     document.getElementById('bnTitle').innerHTML=t;
     document.getElementById('bnText').innerHTML=x||'';
@@ -2235,7 +2242,7 @@
       }
       renderStore();renderAppMgr();
       pushNote('应用商店','「'+it.name+'」安装完成');
-      showBanner('「'+it.name+'」已安装',it.type==='app'?'已添加到桌面':'相关功能已解锁',it.ico,false);
+      showBanner('「'+it.name+'」已安装',it.type==='app'?'已添加到桌面':'相关功能已解锁',it.ico,false,true);
     })();
   }
   /* 应用内切换（商店"打开"、多任务恢复共用） */
@@ -2334,12 +2341,29 @@
   function lockNow(){
     locked=true;lsAwake=false;lsBuf='';
     LSEL.className='show';            /* 息屏：纯黑，无状态栏 */
+    LSEL.style.background='';
     asbarEl.style.zIndex=45;
   }
-  /* 锁屏亮起/密码态：状态栏提层复用（与主屏应用内同款组件） */
+  /* 锁屏背景 = 主题色暗化渐变（跟随主题工坊配色） */
+  function shade(hex,f){
+    var n=parseInt(hex.slice(1),16)||0x2e8b57;
+    function ch(v){
+      var x=Math.round(v*(1+f));
+      x=(x<0?0:(x>255?255:x)).toString(16);
+      return x.length<2?'0'+x:x;
+    }
+    return '#'+ch((n>>16)&255)+ch((n>>8)&255)+ch(n&255);
+  }
+  function paintLockBg(){
+    var h=P.accent||'#2e8b57';
+    LSEL.style.background='linear-gradient(180deg,'+shade(h,-0.35)+','+shade(h,-0.68)+')';
+  }
+  /* 锁屏亮起/密码态：状态栏提层复用（白字版，深底清晰） */
   function lsBarUp(){
     asbarEl.style.zIndex=85;
     asbarEl.style.display='';
+    asbarEl.className='sbar';
+    paintLockBg();
   }
   function paintLsDots(){
     var ds=document.getElementById('lsDots').children;
@@ -2360,6 +2384,7 @@
     locked=false;lsAwake=false;
     LSEL.className='';
     asbarEl.style.zIndex=45;
+    asbarEl.className='sbar'+(P.dark?'':' dark');
     updateHomebar();           /* 状态栏归还主屏逻辑管 */
   }
   /* 息屏点击 → 亮起 */
@@ -2664,7 +2689,7 @@
     renderIcons();renderStore();renderAppMgr();
     var nm2='';
     for(var m=0;m<STORE.length;m++)if(STORE[m].id===id)nm2=STORE[m].name;
-    pushNote('应用商店','「'+nm2+'」已卸载');
+    pushNote('应用商店','「'+nm2+'」已卸载');   /* 卸载只记录来源，不再横幅重复 */
   }
   renderAppMgr();
 
@@ -2689,6 +2714,7 @@
   locked=true; lsAwake=true; lsBuf='';
   LSEL.className='show awake';
   lsBarUp();
+  paintLockBg();
   document.getElementById('lsHint').innerHTML=getPwd()?'上滑输入密码':'上滑解锁';
 })();
 </script>
