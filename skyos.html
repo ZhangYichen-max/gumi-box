@@ -261,21 +261,28 @@
   #app.dk .nopt{color:#eef2f6}
   .red{color:#e0483e}
   /* ===== 多任务（后台卡片） ===== */
-  #mtask{position:absolute;inset:0;background:#000000b0;z-index:39;display:none}
+  #mtask{position:absolute;inset:0;background:#000000b0;z-index:41;display:none}
   #mtask.show{display:block}
-  #mtask .mrow{position:absolute;left:0;right:0;top:50%;margin-top:-105px;
+  #mtask .mrow{position:absolute;left:0;right:0;top:50%;margin-top:-125px;
     display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;
     -webkit-align-items:flex-start;align-items:flex-start}
-  .mcard{width:128px;margin:0 9px;background:#fff;border-radius:18px;padding:16px 0 13px;
+  .mcard{width:140px;margin:0 9px;background:#fff;border-radius:16px;padding:8px 8px 10px;
     text-align:center;cursor:pointer;position:relative;
     -webkit-box-shadow:0 12px 30px #00000066;box-shadow:0 12px 30px #00000066}
-  .mcard .mcico{width:54px;height:54px;border-radius:15px;margin:0 auto;
-    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
-    -webkit-justify-content:center;justify-content:center}
-  .mcard .mcico svg{width:32px;height:32px}
-  .mcard .mcnm{margin-top:11px;font-size:12.5px;font-weight:600;color:#1c2330}
+  .mcard .mcnm{margin-top:9px;font-size:12px;font-weight:600;color:#1c2330}
   .mcard.mcdk{background:#1e242d}
   .mcard.mcdk .mcnm{color:#eef2f6}
+  .mcard.mcdk .msnap{background:#12161c}
+  /* 卡片内容缩略（DOM 快照等比缩放） */
+  .msnap{width:124px;height:186px;margin:0 auto;border-radius:10px;overflow:hidden;position:relative;
+    background:#f2f4f7;-webkit-box-shadow:0 2px 8px #00000026;box-shadow:0 2px 8px #00000026}
+  .msnap .snapprobe{position:absolute;left:0;top:0;display:block!important;
+    -webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none}
+  .msnap .snapprobe *{pointer-events:none!important}
+  .snapprobe.dk, .snapprobe.dk .pg, .snapprobe.dk .pbody, .snapprobe.dk .pgx{background:#12161c}
+  .snapprobe.dk .nav{background:#12161ccc}
+  .snapprobe.dk .nav h1,.snapprobe.dk .ct,.snapprobe.dk .cname,.snapprobe.dk .pn,
+  .snapprobe.dk .mtitle,.snapprobe.dk .row .k{color:#eef2f6}
   #app.mt{opacity:1;pointer-events:auto;
     -webkit-transform:scale(.72) translateY(4%);transform:scale(.72) translateY(4%);
     border-radius:20px;
@@ -1086,16 +1093,38 @@
     if(!list.length){
       for(var m=0;m<APPS.length;m++)list.push(APPS[m].id);
     }
-    var h='';
+    var mt=document.getElementById('mtask');
+    mt.innerHTML='';
+    if(!list.length)return;
+    var row=document.createElement('div'); row.className='mrow';
     for(var j=0;j<list.length;j++){
       var a=null;
       for(var k=0;k<APPS.length;k++)if(APPS[k].id===list[j])a=APPS[k];
       if(!a)continue;
-      h+='<div class="mcard'+(P.dark?' mcdk':'')+'" data-app="'+a.id+'">'+
-        '<div class="mcico" style="background:'+a.bg+'"><svg viewBox="0 0 24 24" fill="none">'+a.svg+'</svg></div>'+
-        '<div class="mcnm">'+a.name+'</div></div>';
+      var card=document.createElement('div');
+      card.className='mcard'+(P.dark?' mcdk':'');
+      card.setAttribute('data-app',a.id);
+      /* 内容快照：克隆应用 DOM 等比缩进卡片 */
+      var snap=document.createElement('div'); snap.className='msnap';
+      var src=appEl(a.id);
+      if(src){
+        var c=src.cloneNode(true);
+        c.removeAttribute('id'); c.removeAttribute('style');
+        var ids=c.querySelectorAll('[id]');
+        for(var q=0;q<ids.length;q++)ids[q].removeAttribute('id');
+        c.className='snapprobe'+(P.dark?' dk':'');
+        var w=src.offsetWidth||360, h=src.offsetHeight||640;
+        c.style.width=w+'px'; c.style.height=h+'px';
+        c.style.webkitTransform='scale('+(124/w)+')';
+        c.style.transform='scale('+(124/w)+')';
+        snap.appendChild(c);
+      }
+      var nm=document.createElement('div'); nm.className='mcnm';
+      nm.innerHTML=a.name;
+      card.appendChild(snap); card.appendChild(nm);
+      row.appendChild(card);
     }
-    document.getElementById('mtask').innerHTML=(list.length?'<div class="mrow">'+h+'</div>':'');
+    mt.appendChild(row);
   }
   function openMtask(){
     if(animating)return;
