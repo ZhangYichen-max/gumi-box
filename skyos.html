@@ -175,10 +175,10 @@
     transition:transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1)}
   .pbody{position:absolute;top:100px;left:0;right:0;bottom:0;
     overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  #pgSettings,#pgMore,#pgBattery,#pgApps,#pgLock{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgSettings,#pgMore,#pgBattery,#pgApps,#pgLock,#pgHealth{-webkit-transform:translateX(0);transform:translateX(0)}
   #pgSettings{z-index:1}
-  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -565,6 +565,11 @@
     -webkit-justify-content:center;justify-content:center}
   .lockfab svg{width:21px;height:21px}
   .wall-light .lockfab{background:#ffffffb0}
+  /* 商店安装圆环（iOS 风） */
+  .ringw{position:relative;width:34px;height:34px;display:inline-block}
+  .ringw svg{width:34px;height:34px;display:block}
+  .ringw i{position:absolute;left:0;right:0;top:0;bottom:0;font-style:normal;
+    font-size:8.5px;font-weight:700;color:#8a93a3;text-align:center;line-height:34px}
   /* ===== 模态弹窗（自制 UI） ===== */
   #modal{position:absolute;top:0;left:0;right:0;bottom:0;z-index:70;display:none;opacity:0;
     background:#00000066;
@@ -641,6 +646,13 @@
             <div class="ct">应用管理</div>
             <div class="chev"></div>
           </div>
+          <div class="cell" id="cellUpdate">
+            <div class="cico" style="background:#3478f61a">
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/><path d="M20.5 3.5v4h-4" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="ct">检查更新</div>
+            <div class="chev"></div>
+          </div>
           <div class="cell" id="cellLock">
             <div class="cico" style="background:#2e8b571a">
               <svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="2.5" fill="none" stroke="#2e8b57" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="#2e8b57" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -700,6 +712,13 @@
         </div>
         <div class="pbody">
         <div class="list">
+          <div class="cell navopt" id="cellHealth">
+            <div class="cico acc-tint" id="cicoHealth">
+              <svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 4 13 4 9.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 3.5C20 13 17 16.5 12 21z" fill="none" stroke="#2e8b57" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="ct">电池健康</div>
+            <div class="chev"></div>
+          </div>
           <div class="cell" id="cellPct">
             <div class="cico acc-tint" id="cicoPct">
               <svg viewBox="0 0 24 24"><rect x="2.6" y="8" width="15" height="8" rx="2.6" fill="none" class="acc-s" stroke-width="1.8"/><path d="M20.6 10.6v2.8" class="acc-s" stroke-width="2.4"/><rect x="5" y="10.2" width="7" height="3.6" rx="1" class="acc-f"/></svg>
@@ -721,6 +740,20 @@
         <div class="sec">数字密码</div>
         <div class="grp" id="lockBody"></div>
         <div class="hint">设置后，每次亮屏需输入 4 位密码解锁。请牢记密码，忘记需恢复出厂设置。</div>
+        </div>
+      </div>
+
+      <div class="pg" id="pgHealth">
+        <div class="nav">
+          <span class="back" data-back="pgHealth"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>电池健康</h1>
+        </div>
+        <div class="pbody">
+        <div class="grp">
+          <div class="row"><span class="k">最大容量</span><span class="v">96%</span></div>
+          <div class="row"><span class="k">峰值性能能力</span><span class="v acc-c" style="color:#2e8b57">正常</span></div>
+        </div>
+        <div class="hint">电池健康状态良好。随着电池化学老化，最大容量会逐渐降低，不影响日常使用。</div>
         </div>
       </div>
 
@@ -754,13 +787,7 @@
           <div class="row"><span class="k">内核</span><span class="v">MegpoidKernel</span></div>
           <div class="row"><span class="k">图形引擎</span><span class="v">MegpoidUI</span></div>
         </div>
-        <div class="grp">
-          <div class="row navopt" id="cellUpdate">
-            <span class="k">检查更新</span><span class="v" id="updateState">SkyOS 1.1.0</span>
-            <span class="chev"></span>
-          </div>
-        </div>
-        <div class="hint">检查系统是否有新版本可用。</div>
+        <div class="hint">设备信息仅供查看。</div>
         </div>
       </div>
     </div>
@@ -929,6 +956,7 @@
   var pgAbout=document.getElementById('pgAbout');
   var pgApps=document.getElementById('pgApps');
   var pgLock=document.getElementById('pgLock');
+  var pgHealth=document.getElementById('pgHealth');
   var navbar=document.getElementById('navbar');
   var inApp=false, animating=false, mtMode=false;
   var mtask=document.getElementById('mtask');
@@ -1208,6 +1236,15 @@
     if(inApp||animating)return;
     animating=true; inApp=true; curAppId='settings'; bgRemove('settings');
     /* 不重置页面：后台保留界面，点图标恢复原本停留的页 */
+    /* curPage 与 DOM 实际 show 的页对齐（多级推页后变量可能失同步） */
+    (function(){
+      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth'];
+      curPage='pgSettings';
+      for(var i=0;i<ids.length;i++){
+        var el=document.getElementById(ids[i]);
+        if(el&&el.className.indexOf('show')>=0){curPage=ids[i];break;}
+      }
+    })();
     lsMode='view';lsNew='';lsCfgBuf='';
     if(curPage==='pgLock')renderLockSet();
     var r=icon.getBoundingClientRect(),
@@ -1278,7 +1315,7 @@
   function resetAppState(){
     pgSettings.className='pg';
     pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
-    pgApps.className='pg'; pgLock.className='pg';
+    pgApps.className='pg'; pgLock.className='pg'; pgHealth.className='pg';
     curPage='pgSettings';
   }
   /* ===== 多任务：多卡后台模式 ===== */
@@ -1421,17 +1458,18 @@
 
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   function showPage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth};
     if(curPage!==id&&map[id]){curPage=id;map[id].className='pg show';pgSettings.className='pg under';}
   }
   function hidePage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth};
     if(curPage===id){curPage='pgSettings';map[id].className='pg';pgSettings.className='pg';}
   }
   document.getElementById('cellAbout').addEventListener('click',function(){showPage('pgAbout');});
   document.getElementById('cellBattery').addEventListener('click',function(){showPage('pgBattery');});
   document.getElementById('cellMore').addEventListener('click',function(){showPage('pgMore');});
   document.getElementById('cellApps').addEventListener('click',function(){renderAppMgr();showPage('pgApps');});
+  document.getElementById('cellHealth').addEventListener('click',function(){showPage('pgHealth');});
   var backs=document.getElementsByClassName('back');
   for(var bi=0;bi<backs.length;bi++){
     (function(btn){ btn.addEventListener('click',function(){hidePage(btn.getAttribute('data-back'));},false); })(backs[bi]);
@@ -2184,10 +2222,12 @@
     for(var i=0;i<STORE.length;i++){
       var it=STORE[i],inst=isInst(it.id);
       var icoSvg=EXTAPPS[it.id]?EXTAPPS[it.id].svg:WPSVG;
+      var btnHtml=(installing===it.id)?ringSvg(ipct):
+        ('<span class="getb'+(inst?' done':'')+'">'+
+        (inst?(it.type==='app'?'打开':'已安装'):'获取')+'</span>');
       h+='<div class="scard"><div class="sico" style="background:'+it.ico+'"><svg viewBox="0 0 24 24" fill="none">'+icoSvg+'</svg></div>'+
         '<h4>'+it.name+'</h4><p>'+it.desc+'</p>'+
-        '<span class="getb'+(inst?' done':'')+'" data-gid="'+it.id+'">'+
-        (inst?(it.type==='app'?'打开':'已安装'):'获取')+'</span></div>';
+        '<span class="sbtn" data-gid="'+it.id+'">'+btnHtml+'</span></div>';
     }
     h+='</div><div class="sec">系统应用</div>';
     var sys=[['msg','信息'],['music','音乐'],['settings','设置']];
@@ -2199,7 +2239,7 @@
         '<div class="snm"><b>'+sa.name+'</b><span>系统应用 · 已安装</span></div><span class="getb done">打开</span></div>';
     }
     b.innerHTML=h;
-    var gbs=b.querySelectorAll('.getb[data-gid]');
+    var gbs=b.querySelectorAll('.sbtn[data-gid]');
     for(var g=0;g<gbs.length;g++){
       (function(bt){
         bt.addEventListener('click',function(e){
@@ -2220,6 +2260,18 @@
       })(rows[r]);
     }
   }
+  var ipct=0;
+  function ringSvg(p,gid){
+    var C=94.2, off=(C*(1-p/100)).toFixed(1);
+    return '<span class="ringw"'+(gid?' data-gid="'+gid+'"':'')+'><svg class="ring" viewBox="0 0 36 36">'+
+      '<circle cx="18" cy="18" r="15" fill="none" stroke="#00000016" stroke-width="3.4"/>'+
+      '<circle cx="18" cy="18" r="15" fill="none" stroke="'+(P.accent||'#2e8b57')+'" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'" transform="rotate(-90 18 18)"/></svg>'+
+      '<i>'+Math.round(p)+'%</i></span>';
+  }
+  function patchRing(id,p){
+    var b=document.querySelector('.sbtn[data-gid="'+id+'"]');
+    if(b)b.innerHTML=ringSvg(p);
+  }
   function installItem(id){
     if(installing)return;
     var it=null;
@@ -2228,9 +2280,11 @@
     installing=id;
     showBanner('正在安装「'+it.name+'」',it.desc,it.ico,true);
     var t0=Date.now(),DUR=4200;
+    ipct=0; patchRing(id,0);
     (function tick(){
       var p=Math.min((Date.now()-t0)/DUR*100,100);
       bannerProgress(p);
+      ipct=p; patchRing(id,p);
       if(p<100){bnProg=setTimeout(tick,90);return;}
       installing=null;
       addInst(id);
