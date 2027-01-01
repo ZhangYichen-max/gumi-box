@@ -1223,7 +1223,9 @@
   function openSettings(){
     if(inApp||animating)return;
     animating=true; inApp=true; curAppId='settings'; bgRemove('settings');
-    /* 不重置 curPage —— 后台保留的界面原样恢复 */
+    /* 点桌面图标进入 = 回到设置主页（深度页仅多任务恢复时保留） */
+    resetAppState();
+    lsMode='view';lsNew='';lsCfgBuf='';renderLockSet();
     var r=icon.getBoundingClientRect(),
         pr=document.getElementById('phone').getBoundingClientRect();
     app.style.webkitTransformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
@@ -1268,6 +1270,8 @@
   function openExtra(id){
     if(inApp||animating)return;
     animating=true; inApp=true; curAppId=id; bgRemove(id);
+    /* 点桌面图标进入 = 回应用首页（深度页仅多任务恢复时保留） */
+    document.getElementById('convPage').className='pgx';
     var el=appEl(id), ic=document.getElementById('btn_'+id);
     var r=ic.getBoundingClientRect(),
         pr=document.getElementById('phone').getBoundingClientRect();
@@ -1288,10 +1292,11 @@
   function openApp(id){
     if(id==='settings')openSettings(); else openExtra(id);
   }
-  /* 清后台：重置应用内页面状态 */
+  /* 清后台/点图标打开：重置应用内页面状态（多任务卡片恢复才保留界面） */
   function resetAppState(){
     pgSettings.className='pg';
     pgTheme.className='pg'; pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
+    pgApps.className='pg'; pgLock.className='pg';
     curPage='pgSettings';
   }
   /* ===== 多任务：多卡后台模式 ===== */
@@ -2489,11 +2494,11 @@
         renderLockSet();
         showBanner('设置','锁屏密码已启用','#2e8b57',false);
       }else{
-        var d=document.getElementById('lkDots');
-        if(d){d.style.color='#e0483e';}
+        var tip=document.getElementById('lkTip');
+        if(tip){tip.style.color='#e0483e';tip.innerHTML='两次密码不一致，请重新输入';}
         setTimeout(function(){
           lsMode='new';lsCfgBuf='';lsNew='';renderLockSet();
-        },520);
+        },700);
       }
     }
   }
@@ -2661,6 +2666,10 @@
     pushNote('SkyOS 团队','欢迎使用 SkyOS 1.1.0！桌面翻页、通知中心与多任务已就绪。');
     pushNote('音乐','《散步》已加入播放列表，去听听吧。');
   }
+  /* 打开即锁屏（亮起态：直接可上滑，不是黑屏也不是桌面） */
+  locked=true; lsAwake=true; lsBuf='';
+  LSEL.className='show awake';
+  document.getElementById('lsHint').innerHTML=getPwd()?'上滑输入密码':'上滑解锁';
 })();
 </script>
 </body>
