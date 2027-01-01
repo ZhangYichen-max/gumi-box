@@ -1207,9 +1207,9 @@
   function openSettings(){
     if(inApp||animating)return;
     animating=true; inApp=true; curAppId='settings'; bgRemove('settings');
-    /* 点桌面图标进入 = 回到设置主页（深度页仅多任务恢复时保留） */
-    resetAppState();
-    lsMode='view';lsNew='';lsCfgBuf='';renderLockSet();
+    /* 不重置页面：后台保留界面，点图标恢复原本停留的页 */
+    lsMode='view';lsNew='';lsCfgBuf='';
+    if(curPage==='pgLock')renderLockSet();
     var r=icon.getBoundingClientRect(),
         pr=document.getElementById('phone').getBoundingClientRect();
     app.style.webkitTransformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
@@ -1254,8 +1254,6 @@
   function openExtra(id){
     if(inApp||animating)return;
     animating=true; inApp=true; curAppId=id; bgRemove(id);
-    /* 点桌面图标进入 = 回应用首页（深度页仅多任务恢复时保留） */
-    document.getElementById('convPage').className='pgx';
     var el=appEl(id), ic=document.getElementById('btn_'+id);
     var r=ic.getBoundingClientRect(),
         pr=document.getElementById('phone').getBoundingClientRect();
