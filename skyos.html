@@ -265,7 +265,12 @@
   #mtask.show{display:block}
   #mtask .mrow{position:absolute;left:0;right:0;top:50%;margin-top:-125px;
     display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;
-    -webkit-align-items:flex-start;align-items:flex-start}
+    -webkit-align-items:flex-start;align-items:flex-start;
+    padding:0 14px 22px}
+  /* 卡片多于一屏 → 横向滚动浏览 */
+  #mtask .mrow.many{-webkit-justify-content:flex-start;justify-content:flex-start;
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  #mtask .mrow.many::-webkit-scrollbar{display:none}
   .mcard{width:140px;margin:0 9px;background:#fff;border-radius:16px;padding:8px 8px 10px;
     text-align:center;cursor:pointer;position:relative;
     -webkit-box-shadow:0 12px 30px #00000066;box-shadow:0 12px 30px #00000066}
@@ -1249,6 +1254,9 @@
       row.appendChild(card);
     }
     mt.appendChild(row);
+    /* 卡片总宽超出屏幕 → 横向滚动模式（居中会导致左端不可达） */
+    var need=list.length*158+28;
+    if(need>mt.offsetWidth)row.className='mrow many';
   }
   function openMtask(){
     if(animating)return;
