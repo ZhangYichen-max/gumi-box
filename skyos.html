@@ -356,7 +356,8 @@
     display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
     -webkit-justify-content:center;justify-content:center;color:#8a93a3;font-size:13.5px}
   .appwin.dk .searchbox{background:#1e242d;color:#8a93a3}
-  .shero{display:-webkit-flex;display:flex;margin:12px 0 4px;padding-left:18px}
+  .shero{display:-webkit-flex;display:flex;margin:12px 0 4px;padding:0 18px 6px 18px;
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
   .scard{-webkit-flex-shrink:0;flex-shrink:0;width:128px;margin-right:11px;background:#fff;
     border-radius:15px;padding:13px 12px;
     -webkit-box-shadow:0 1px 3px #00000012;box-shadow:0 1px 3px #00000012}
@@ -479,6 +480,13 @@
     -webkit-box-shadow:0 1px 3px #00000014;box-shadow:0 1px 3px #00000014;cursor:pointer}
   #ncenter.dk .ncitem{background:#1e242d;-webkit-box-shadow:none;box-shadow:none}
   .ncitem .nct2{font-size:13.5px;font-weight:700;color:#1c2330}
+  /* 通知中心右上叉号（独立 id，避开 .ncitem .ncx 内容行） */
+  #ncx{position:absolute;top:14px;right:14px;width:24px;height:24px;z-index:5;cursor:pointer;
+    border-radius:50%;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;background:#0000000a;
+    -webkit-box-sizing:border-box;box-sizing:border-box;padding:5px}
+  #ncenter.dk #ncx{background:#ffffff14}
+  #ncx svg{width:14px;height:14px;display:block}
   .ncitem .ncx{font-size:12.5px;color:#666f7c;margin-top:3px;line-height:1.5}
   .ncitem .nctm{font-size:10.5px;color:#a6adb8;position:absolute;top:12px;right:14px}
   #ncenter.dk .ncitem .nct2{color:#eef2f6}
@@ -1094,7 +1102,7 @@
 
     <!-- 通知中心 + 悬浮通知条 -->
     <div id="ncenter">
-      <span class="ncx" id="ncx"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#8a93a3" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span class="ncxc" id="ncx"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#8a93a3" stroke-width="2.2" stroke-linecap="round"/></svg></span>
       <div class="nchead"><span class="nct" id="ncClock">--:--</span><span class="ncd" id="ncDate"></span><h2>通知中心</h2></div>
       <div id="nclist"></div>
       <div class="ncfoot"><span id="ncClear">一键清除</span></div>
