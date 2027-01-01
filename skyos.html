@@ -433,6 +433,14 @@
 <body>
 <div id="stage">
   <div id="phone">
+    <div class="sbar dark" id="asbar" style="z-index:45;pointer-events:none">
+      <span class="clock">21:00</span>
+      <span class="sbico">
+        <span class="sig"><i></i><i></i><i></i><i></i></span>
+        <span class="pct">72%</span>
+        <span class="batt"><i></i></span>
+      </span>
+    </div>
 
     <!-- 桌面 -->
     <div id="launcher">
@@ -454,15 +462,6 @@
 
     <!-- 设置 App -->
     <div id="app">
-      <div class="sbar dark" id="asbar">
-        <span class="clock">21:00</span>
-        <span class="sbico">
-          <span class="sig"><i></i><i></i><i></i><i></i></span>
-          <span class="pct">72%</span>
-          <span class="batt"><i></i></span>
-        </span>
-      </div>
-
       <div class="pg" id="pgSettings">
         <div class="nav"><h1>设置</h1></div>
         <div class="pbody">
@@ -835,6 +834,8 @@
     else if(inApp) c=P.dark?'':'inapp';
     else if(wallIsLight()) c='indeskl';
     homebar.className=c;
+    /* 全局状态栏：应用内显示，桌面交给自带的那条 */
+    asbar.style.display=inApp?'':'none';
     /* 虚拟按键栏：颜色随背景，仅按键模式显示 */
     var nd=(inApp? !P.dark : wallIsLight());
     navbar.className=(P.nav==='buttons'?('show'+(nd?' dark':'')):'');
@@ -1156,6 +1157,7 @@
     if(!bgList.length&&!inApp){ mtMode=false; mtask.className=''; launcher.className=''; updateHomebar(); }
   }
   mtask.addEventListener('click',function(e){
+    if(emptyMt){ emptyMt=false; mtask.className=''; updateHomebar(); return; }
     var t=e.target;
     while(t&&t!==mtask){
       if(t.className&&(''+t.className).indexOf('mcard')>=0){
@@ -1392,6 +1394,14 @@
     for(var i=0;i<ws.length;i++)out.push(ws[i].getBoundingClientRect());
     return out;
   }
+  /* 其他图标占位（屏外页的 rect 自然不参与碰撞） */
+  function slotRects(exceptId){
+    var out=[], ss=qsAll('appslot');
+    for(var i=0;i<ss.length;i++){
+      if(ss[i].id!=='slot_'+exceptId)out.push(ss[i].getBoundingClientRect());
+    }
+    return out;
+  }
   function cellFree(cx,cy,rects,sr){
     for(var i=0;i<rects.length;i++){
       var w=rects[i];
@@ -1400,12 +1410,12 @@
     }
     return true;
   }
-  /* 落点碰撞则安置到最近空格（小组件占用的格进不去） */
-  function settleCellFor(sl,xp,yp){
+  /* 落点碰撞则安置到最近空格（小组件 + 其他图标的格都进不去） */
+  function settleCellFor(sl,xp,yp,appId){
     var g=snapGrid(xp,yp);
     var dr=desk.getBoundingClientRect(), sr=sl.getBoundingClientRect();
     var cx=dr.left+dr.width*g[0]/100, cy=dr.top+dr.height*g[1]/100;
-    var rects=widgetRects();
+    var rects=widgetRects().concat(slotRects(appId||''));
     if(cellFree(cx,cy,rects,sr))return g;
     var best=null,bd=1e9;
     for(var xi=0;xi<GRID_X.length;xi++)for(var yi=0;yi<GRID_Y.length;yi++){
@@ -1423,7 +1433,7 @@
       if(p[2]!==0)continue;   /* 小组件只在第一页 */
       var s=document.getElementById('slot_'+a.id);
       if(!s)continue;
-      var g=settleCellFor(s,p[0],p[1]);
+      var g=settleCellFor(s,p[0],p[1],a.id);
       if(g[0]!==snapGrid(p[0],p[1])[0]||g[1]!==snapGrid(p[0],p[1])[1]){
         p[0]=g[0];p[1]=g[1];s.style.left=g[0]+'%';s.style.top=g[1]+'%';moved=true;
       }
@@ -1491,7 +1501,7 @@
     var s=drag.slotEl, a=drag.appId;
     s.className='appslot';
     var x=parseFloat(s.style.left),y=parseFloat(s.style.top);
-    var g=(deskPage===0)?settleCellFor(s,x,y):snapGrid(x,y);
+    var g=settleCellFor(s,x,y,a);   /* 小组件 + 其他图标互斥（屏外页自动不碰撞） */
     s.className='appslot snap';
     s.style.left=g[0]+'%'; s.style.top=g[1]+'%';
     POS[a]=[g[0],g[1],deskPage];
