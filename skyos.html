@@ -52,10 +52,7 @@
   .desk{position:absolute;top:64px;left:0;right:0;bottom:70px;
     -webkit-transition:-webkit-transform .3s cubic-bezier(.32,.72,.36,1);
     transition:transform .3s cubic-bezier(.32,.72,.36,1)}
-  #desk.pg1{-webkit-transform:translateX(-100%);transform:translateX(-100%)}
   .dpage{position:absolute;top:0;bottom:0;width:100%}
-  #dp0{left:0}
-  #dp1{left:100%}
   #dots{position:absolute;left:0;right:0;bottom:44px;text-align:center;z-index:5;display:none}
   #dots.show{display:block}
   .dot{display:inline-block;width:7px;height:7px;border-radius:99px;background:#ffffff70;
@@ -453,8 +450,7 @@
         </span>
       </div>
       <div class="desk" id="desk">
-        <div class="dpage" id="dp0"></div>
-        <div class="dpage" id="dp1"></div>
+        <div class="dpage" id="dp0" style="left:0"></div>
       </div>
       <div id="dots"></div>
       <div id="sheet"><div id="sheetBox"></div></div>
@@ -823,7 +819,7 @@
   function applyWall(){
     launcher.style.background=WALLS[P.wall].bg;
     lsbar.className='sbar'+(wallIsLight()?' dark':'');
-    desk.className='desk'+(wallIsLight()?' wall-light':'')+(deskPage===1?' pg1':'');
+    desk.className='desk'+(wallIsLight()?' wall-light':'');
     updateHomebar();
     renderSwatchSel();
     savePrefs();
@@ -1358,7 +1354,7 @@
         var o=JSON.parse(decodeURIComponent(v));
         for(var k in o)if(o.hasOwnProperty&&o.hasOwnProperty(k)){
           var p=o[k];
-          if(p&&p.length===3&&p[0]>0&&p[0]<100&&p[1]>0&&p[1]<100&&(p[2]===0||p[2]===1))out[k]=p;
+          if(p&&p.length===3&&p[0]>0&&p[0]<100&&p[1]>0&&p[1]<100&&p[2]>=0&&p[2]<9)out[k]=p;
         }
       }catch(e){}
     }
@@ -1384,12 +1380,25 @@
     for(var i=0;i<n;i++)h+='<span class="dot'+(i===deskPage?' on':'')+'"></span>';
     d.innerHTML=h; d.className='show';
   }
+  /* 翻到某页（transform 平移，页数动态） */
   function switchPage(n){
     var pc=pageCount();
     if(n<0)n=0; if(n>=pc)n=pc-1;
     deskPage=n;
-    desk.className='desk'+(wallIsLight()?' wall-light':'')+(n===1?' pg1':'');
+    var tf='translateX(-'+(n*100)+'%)';
+    desk.style.webkitTransform=tf; desk.style.transform=tf;
     renderDots();
+  }
+  /* 按需创建页面容器 */
+  function getDpage(n){
+    var d=document.getElementById('dp'+n);
+    if(!d){
+      d=document.createElement('div');
+      d.className='dpage'; d.id='dp'+n;
+      d.style.left=(n*100)+'%';
+      desk.appendChild(d);
+    }
+    return d;
   }
   /* 小组件占用检测 */
   function widgetRects(){
@@ -1397,11 +1406,14 @@
     for(var i=0;i<ws.length;i++)out.push(ws[i].getBoundingClientRect());
     return out;
   }
-  /* 其他图标占位（屏外页的 rect 自然不参与碰撞） */
+  /* 其他图标占位：只算当前页的（跨页不碰撞） */
   function slotRects(exceptId){
     var out=[], ss=qsAll('appslot');
     for(var i=0;i<ss.length;i++){
-      if(ss[i].id!=='slot_'+exceptId)out.push(ss[i].getBoundingClientRect());
+      var id=ss[i].id.replace('slot_','');
+      if(id===exceptId)continue;
+      if(!POS[id]||POS[id][2]!==deskPage)continue;
+      out.push(ss[i].getBoundingClientRect());
     }
     return out;
   }
@@ -1413,16 +1425,17 @@
     }
     return true;
   }
-  /* 落点碰撞则安置到最近空格（小组件 + 其他图标的格都进不去） */
+  /* 落点碰撞则安置到最近空格（小组件 + 本页其他图标；坐标含页偏移） */
   function settleCellFor(sl,xp,yp,appId){
     var g=snapGrid(xp,yp);
     var dr=desk.getBoundingClientRect(), sr=sl.getBoundingClientRect();
-    var cx=dr.left+dr.width*g[0]/100, cy=dr.top+dr.height*g[1]/100;
+    var ox=dr.left+deskPage*dr.width;   /* 当前页原点的屏幕坐标 */
+    var cx=ox+dr.width*g[0]/100, cy=dr.top+dr.height*g[1]/100;
     var rects=widgetRects().concat(slotRects(appId||''));
     if(cellFree(cx,cy,rects,sr))return g;
     var best=null,bd=1e9;
     for(var xi=0;xi<GRID_X.length;xi++)for(var yi=0;yi<GRID_Y.length;yi++){
-      var px2=dr.left+dr.width*GRID_X[xi]/100, py2=dr.top+dr.height*GRID_Y[yi]/100;
+      var px2=ox+dr.width*GRID_X[xi]/100, py2=dr.top+dr.height*GRID_Y[yi]/100;
       if(!cellFree(px2,py2,rects,sr))continue;
       var d=(GRID_X[xi]-xp)*(GRID_X[xi]-xp)+(GRID_Y[yi]-yp)*(GRID_Y[yi]-yp);
       if(d<bd){bd=d;best=[GRID_X[xi],GRID_Y[yi]];}
@@ -1430,28 +1443,28 @@
     return best||g;
   }
   function settleAll(){
-    var moved=false;
+    var saved=deskPage, moved=false;
     for(var i=0;i<APPS.length;i++){
       var a=APPS[i],p=POS[a.id];
-      if(p[2]!==0)continue;   /* 小组件只在第一页 */
       var s=document.getElementById('slot_'+a.id);
       if(!s)continue;
+      deskPage=p[2];
       var g=settleCellFor(s,p[0],p[1],a.id);
       if(g[0]!==snapGrid(p[0],p[1])[0]||g[1]!==snapGrid(p[0],p[1])[1]){
         p[0]=g[0];p[1]=g[1];s.style.left=g[0]+'%';s.style.top=g[1]+'%';moved=true;
       }
     }
+    deskPage=saved;
     if(moved)savePos();
   }
   /* 渲染全部图标槽位 */
   function renderIcons(){
-    var dp0=document.getElementById('dp0'), dp1=document.getElementById('dp1');
     var olds=qsAll('appslot');
     for(var i=olds.length-1;i>=0;i--)olds[i].parentNode.removeChild(olds[i]);
     for(var j=0;j<APPS.length;j++){
       (function(a){
         var p=POS[a.id];
-        var host=(p[2]===1)?dp1:dp0;
+        var host=getDpage(p[2]);
         var s=document.createElement('div');
         s.className='appslot';
         s.id='slot_'+a.id;
@@ -1467,8 +1480,8 @@
     renderDots();
     setTimeout(settleAll,50);
   }
-  /* 拖拽（单例）+ 右缘停留翻页 */
-  var drag={on:false,lp:false,px:0,py:0,t:null,slotEl:null,appId:null,edgeT:null};
+  /* 拖拽（单例）+ 双向边缘停留翻页（页数动态扩展） */
+  var drag={on:false,lp:false,px:0,py:0,t:null,slotEl:null,appId:null,edgeT:null,edgeDir:0};
   function pctIn(e){
     var r=desk.getBoundingClientRect();
     var lx=e.clientX-r.left-deskPage*r.width;   /* 翻页后换算回当前页坐标 */
@@ -1483,24 +1496,30 @@
   function dragMove(e){
     var p=pctIn(e);
     drag.slotEl.style.left=p[0]+'%'; drag.slotEl.style.top=p[1]+'%';
-    if(p[0]>88&&drag.edgeT===null&&deskPage===0){
+    /* 右缘 → 下一页（动态扩展）；左缘 → 上一页（拖回） */
+    var dir=0;
+    if(p[0]>88)dir=1;
+    else if(p[0]<12&&deskPage>0)dir=-1;
+    if(dir!==0&&drag.edgeT===null&&drag.edgeDir!==dir){
+      drag.edgeDir=dir;
       drag.edgeT=setTimeout(function(){
-        if(!drag.on)return;
+        if(!drag.on){drag.edgeT=null;drag.edgeDir=0;return;}
         drag.edgeT=null;
-        /* 直接翻到第二页（松手后图标落此页，dots 随之更新） */
-        deskPage=1;
-        desk.className='desk'+(wallIsLight()?' wall-light':'')+' pg1';
-        document.getElementById('dp1').appendChild(drag.slotEl);
-        drag.slotEl.style.left='12.5%';
+        deskPage+=dir;
+        var tf='translateX(-'+(deskPage*100)+'%)';
+        desk.style.webkitTransform=tf; desk.style.transform=tf;
+        getDpage(deskPage).appendChild(drag.slotEl);
+        drag.slotEl.style.left=(dir>0?'12.5':'87.5')+'%';
+        drag.edgeDir=0;
       },380);
-    }else if(p[0]<=88&&drag.edgeT!==null){
-      clearTimeout(drag.edgeT); drag.edgeT=null;
+    }else if(dir===0&&drag.edgeT!==null){
+      clearTimeout(drag.edgeT); drag.edgeT=null; drag.edgeDir=0;
     }
   }
   function dragEnd(){
     if(!drag.on)return;
     drag.on=false;
-    if(drag.edgeT!==null){clearTimeout(drag.edgeT);drag.edgeT=null;}
+    if(drag.edgeT!==null){clearTimeout(drag.edgeT);drag.edgeT=null;drag.edgeDir=0;}
     var s=drag.slotEl, a=drag.appId;
     s.className='appslot';
     var x=parseFloat(s.style.left),y=parseFloat(s.style.top);
