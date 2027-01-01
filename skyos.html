@@ -519,10 +519,6 @@
   #lockscreen.awake .lsface{opacity:1}
   .lsface{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;
     -webkit-transition:opacity .4s ease;transition:opacity .4s ease}
-  /* 网络代数：信号图标上方小字 */
-  .sigw{position:relative;display:inline-block;padding-top:8px}
-  .sigw .ntag{position:absolute;top:-3px;left:-3px;font-size:7.5px;font-weight:600;
-    letter-spacing:.2px;opacity:.85;line-height:1}
   /* 通知中心底部退出横条 */
   #ncbar{position:relative;z-index:3;width:150px;height:6px;padding:8px 0;background-clip:content-box;
     background-color:#00000033;
@@ -654,7 +650,7 @@
     <div class="sbar dark" id="asbar" style="z-index:45;pointer-events:none">
       <span class="clock">21:00</span>
       <span class="sbico">
-        <span class="sigw"><span class="ntag">5G</span><span class="sig"><i></i><i></i><i></i><i></i></span></span>
+        <span class="sig"><i></i><i></i><i></i><i></i></span>
         <span class="pct">72%</span>
         <span class="batt"><i></i></span>
       </span>
@@ -665,7 +661,7 @@
       <div class="sbar" id="lsbar">
         <span id="clock">21:00</span>
         <span class="sbico">
-          <span class="sigw"><span class="ntag">5G</span><span class="sig"><i></i><i></i><i></i><i></i></span></span>
+          <span class="sig"><i></i><i></i><i></i><i></i></span>
           <span class="pct">72%</span>
           <span class="batt"><i></i></span>
         </span>
@@ -1884,16 +1880,7 @@
     renderBt();
   },false);
 
-  function applyNet(){
-    var N=getJson('skyos_net',{on:1,mode:'auto'});
-    var t='';
-    if(N.on)t=(N.mode==='4g')?'4G':'5G';
-    var tags=document.querySelectorAll('.ntag');
-    for(var i=0;i<tags.length;i++){
-      tags[i].innerHTML=t;
-      tags[i].style.display=t?'':'none';
-    }
-  }
+  function applyNet(){ /* 网络代数显示已移除 */ }
   function renderCellular(){
     var N=getJson('skyos_net',{on:1,mode:'auto'});
     var sw=document.getElementById('swCell');
