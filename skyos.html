@@ -49,7 +49,20 @@
   .sbar.dark .batt{border-color:#00000059}
   .sbar.dark .batt::before{background:#00000059}
   .sbar.dark .batt i{background:#3c4048}
-  .desk{position:absolute;top:64px;left:0;right:0;bottom:70px}
+  .desk{position:absolute;top:64px;left:0;right:0;bottom:70px;
+    -webkit-transition:-webkit-transform .3s cubic-bezier(.32,.72,.36,1);
+    transition:transform .3s cubic-bezier(.32,.72,.36,1)}
+  #desk.pg1{-webkit-transform:translateX(-100%);transform:translateX(-100%)}
+  .dpage{position:absolute;top:0;bottom:0;width:100%}
+  #dp0{left:0}
+  #dp1{left:100%}
+  #dots{position:absolute;left:0;right:0;bottom:44px;text-align:center;z-index:5;display:none}
+  #dots.show{display:block}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:99px;background:#ffffff70;
+    margin:0 4px;-webkit-transition:background-color .25s;transition:background-color .25s}
+  .dot.on{background:#ffffffe0}
+  .wall-light .dot{background:#00000040}
+  .wall-light .dot.on{background:#000000b0}
   /* 图标槽位：绝对定位 + 网格拖动 */
   .appslot{position:absolute;width:92px;z-index:2;cursor:pointer;touch-action:none;
     display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
@@ -251,6 +264,19 @@
   /* ===== 多任务（后台卡片） ===== */
   #mtask{position:absolute;inset:0;background:#000000b0;z-index:39;display:none}
   #mtask.show{display:block}
+  #mtask .mrow{position:absolute;left:0;right:0;top:50%;margin-top:-105px;
+    display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;
+    -webkit-align-items:flex-start;align-items:flex-start}
+  .mcard{width:128px;margin:0 9px;background:#fff;border-radius:18px;padding:16px 0 13px;
+    text-align:center;cursor:pointer;position:relative;
+    -webkit-box-shadow:0 12px 30px #00000066;box-shadow:0 12px 30px #00000066}
+  .mcard .mcico{width:54px;height:54px;border-radius:15px;margin:0 auto;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center}
+  .mcard .mcico svg{width:32px;height:32px}
+  .mcard .mcnm{margin-top:11px;font-size:12.5px;font-weight:600;color:#1c2330}
+  .mcard.mcdk{background:#1e242d}
+  .mcard.mcdk .mcnm{color:#eef2f6}
   #app.mt{opacity:1;pointer-events:auto;
     -webkit-transform:scale(.72) translateY(4%);transform:scale(.72) translateY(4%);
     border-radius:20px;
@@ -260,6 +286,122 @@
   #app.mt.fly{-webkit-transform:scale(.6) translateY(-135%);transform:scale(.6) translateY(-135%);opacity:0;
     -webkit-transition:-webkit-transform .3s cubic-bezier(.5,0,.8,.4), opacity .28s;
     transition:transform .3s cubic-bezier(.5,0,.8,.4), opacity .28s}
+  /* ===== 通用 App 窗口（信息/商店/音乐） ===== */
+  .appwin{position:absolute;inset:0;background:#f2f4f7;color:#1c2330;z-index:40;
+    opacity:0;-webkit-transform:scale(.35);transform:scale(.35);pointer-events:none;
+    -webkit-transform-origin:50% 62%;transform-origin:50% 62%;
+    border-radius:22px;overflow:hidden;will-change:transform,opacity;
+    -webkit-transition:opacity .32s ease, -webkit-transform .38s cubic-bezier(.32,.72,0,1), border-radius .38s;
+    transition:opacity .32s ease, transform .38s cubic-bezier(.32,.72,0,1), border-radius .38s}
+  .appwin.open{opacity:1;-webkit-transform:scale(1);transform:scale(1);border-radius:0;pointer-events:auto}
+  .appwin.dk{background:#12161c;color:#eef2f6}
+  .appwin.dk .nav{background:#12161ccc}
+  .appwin.dk .nav h1{color:#eef2f6}
+  .appwin .nav{top:0}
+  .appwin .pbody{top:56px}
+  /* 信息 */
+  .conv{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:13px 18px;cursor:pointer;-webkit-transition:background .15s;transition:background .15s}
+  .conv:active{background:#0000000a}
+  .avo{width:46px;height:46px;border-radius:50%;-webkit-flex-shrink:0;flex-shrink:0;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;font-size:17px;font-weight:700;color:#fff}
+  .cmain{margin-left:13px;-webkit-flex:1;flex:1;min-width:0}
+  .cname{font-size:15px;font-weight:600;color:#1c2330}
+  .cprev{font-size:12.5px;color:#8a93a3;margin-top:3px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .ctime{font-size:11.5px;color:#b0b7c1;-webkit-align-self:flex-start;align-self:flex-start;margin-top:4px}
+  .unread{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:99px;
+    background:#34a853;color:#fff;font-size:11px;font-weight:700;text-align:center;
+    margin-top:4px;padding:0 4px}
+  .appwin.dk .conv:active{background:#ffffff0a}
+  .appwin.dk .cname{color:#eef2f6}
+  .appwin.dk .ctime{color:#5b6675}
+  /* 对话 */
+  .pgx{position:absolute;inset:0;background:#f2f4f7;z-index:6;
+    -webkit-transform:translateX(100%);transform:translateX(100%);
+    -webkit-transition:-webkit-transform .32s cubic-bezier(.32,.72,.36,1);
+    transition:transform .32s cubic-bezier(.32,.72,.36,1)}
+  .pgx.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  .appwin.dk .pgx{background:#12161c}
+  .bubbles{position:absolute;top:56px;left:0;right:0;bottom:0;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;padding:16px 14px}
+  .bub{max-width:72%;padding:10px 13px;border-radius:17px;font-size:13.5px;line-height:1.5;
+    margin-bottom:9px}
+  .bub.in{background:#fff;color:#1c2330;border-bottom-left-radius:5px;
+    -webkit-box-shadow:0 1px 2px #0000000d;box-shadow:0 1px 2px #0000000d}
+  .bub.out{background:#34a853;color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+  .appwin.dk .bub.in{background:#1e242d;color:#eef2f6;-webkit-box-shadow:none;box-shadow:none}
+  /* 商店 */
+  .searchbox{margin:8px 18px 4px;height:37px;border-radius:11px;background:#e6e9ee;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;color:#8a93a3;font-size:13.5px}
+  .appwin.dk .searchbox{background:#1e242d;color:#8a93a3}
+  .shero{display:-webkit-flex;display:flex;margin:12px 0 4px;padding-left:18px}
+  .scard{-webkit-flex-shrink:0;flex-shrink:0;width:128px;margin-right:11px;background:#fff;
+    border-radius:15px;padding:13px 12px;
+    -webkit-box-shadow:0 1px 3px #00000012;box-shadow:0 1px 3px #00000012}
+  .appwin.dk .scard{background:#1e242d;-webkit-box-shadow:none;box-shadow:none}
+  .scard .sico{width:40px;height:40px;border-radius:12px;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center}
+  .scard .sico svg{width:24px;height:24px}
+  .scard h4{font-size:13px;font-weight:600;margin-top:9px;color:#1c2330}
+  .scard p{font-size:11px;color:#8a93a3;margin-top:3px;line-height:1.45;height:31px;overflow:hidden}
+  .appwin.dk .scard h4{color:#eef2f6}
+  .getb{display:inline-block;margin-top:9px;padding:5px 15px;border-radius:99px;
+    background:#0000000d;color:#2f7cf6;font-size:12px;font-weight:600}
+  .getb.done{color:#2e8b57}
+  .appwin.dk .getb{background:#ffffff14}
+  .srow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:11px 18px}
+  .srow .sico{width:47px;height:47px;border-radius:13px;-webkit-flex-shrink:0;flex-shrink:0;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center}
+  .srow .sico svg{width:27px;height:27px}
+  .srow .snm{margin-left:12px;-webkit-flex:1;flex:1}
+  .srow .snm b{font-size:14px;font-weight:600;color:#1c2330;display:block}
+  .srow .snm span{font-size:11.5px;color:#8a93a3}
+  .appwin.dk .srow .snm b{color:#eef2f6}
+  /* 音乐 */
+  .cover{width:210px;height:210px;margin:26px auto 0;border-radius:16px;
+    background:linear-gradient(135deg,#7c5cff,#e8558a);
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;
+    -webkit-box-shadow:0 18px 40px #00000030;box-shadow:0 18px 40px #00000030}
+  .cover svg{width:86px;height:86px}
+  .mtitle{text-align:center;margin-top:24px;font-size:19px;font-weight:700;color:#1c2330}
+  .mart{text-align:center;margin-top:5px;font-size:13px;color:#8a93a3}
+  .appwin.dk .mtitle{color:#eef2f6}
+  .prog{margin:22px 26px 0;height:4px;border-radius:99px;background:#e2e6ec;position:relative;cursor:pointer}
+  .prog i{position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:99px;background:#2e8b57}
+  .ptime{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+    margin:7px 26px 0;font-size:11px;color:#b0b7c1}
+  .appwin.dk .prog{background:#2a313b}
+  .mctl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;margin-top:16px}
+  .mctl .mb{width:52px;height:52px;border-radius:50%;margin:0 17px;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;color:#1c2330;cursor:pointer}
+  .mctl .mb svg{width:26px;height:26px;fill:currentColor}
+  .mctl .mb.play{width:64px;height:64px;background:#1c2330;color:#fff;margin:0 20px}
+  .mctl .mb.play svg{width:26px;height:26px}
+  .mctl .mb:active{opacity:.6}
+  .appwin.dk .mctl .mb{color:#eef2f6}
+  .appwin.dk .mctl .mb.play{background:#eef2f6;color:#12161c}
+  .plist{margin:18px 14px 20px;background:#fff;border-radius:14px;overflow:hidden;
+    -webkit-box-shadow:0 1px 2px #0000000a;box-shadow:0 1px 2px #0000000a}
+  .appwin.dk .plist{background:#1e242d;-webkit-box-shadow:none;box-shadow:none}
+  .pitem{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:12px 15px;cursor:pointer;border-top:1px solid #eef1f5}
+  .pitem:first-child{border-top:none}
+  .pitem:active{background:#0000000a}
+  .pitem .pn{font-size:13.5px;font-weight:600;color:#1c2330}
+  .pitem .pd{font-size:11px;color:#8a93a3;margin-top:2px}
+  .pitem .pnow{margin-left:auto;font-size:11px;color:#2e8b57;font-weight:700;display:none}
+  .pitem.on .pnow{display:block}
+  .appwin.dk .pitem{border-top-color:#2a313b}
+  .appwin.dk .pitem .pn{color:#eef2f6}
   /* ===== 模态弹窗（自制 UI） ===== */
   #modal{position:absolute;inset:0;z-index:70;display:none;
     -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
@@ -295,17 +437,10 @@
         </span>
       </div>
       <div class="desk" id="desk">
-        <div class="appslot" id="slotSettings">
-          <div class="appicon" id="btnSettings">
-            <svg viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="3.2" fill="#5b6675"/>
-              <path d="M12 2.6l1.1 2.6a7.4 7.4 0 0 1 1.9.8l2.7-.8 1.9 1.9-.8 2.7c.4.6.6 1.2.8 1.9l2.6 1.1v2.4l-2.6 1.1a7.4 7.4 0 0 1-.8 1.9l.8 2.7-1.9 1.9-2.7-.8a7.4 7.4 0 0 1-1.9.8L12 21.4l-1.1-2.6a7.4 7.4 0 0 1-1.9-.8l-2.7.8-1.9-1.9.8-2.7a7.4 7.4 0 0 1-.8-1.9L1.8 12v-2.4l2.6-1.1c.2-.7.4-1.3.8-1.9L4.4 3.9l1.9-1.9 2.7.8a7.4 7.4 0 0 1 1.9-.8L12 2.6z"
-                stroke="#5b6675" stroke-width="1.7" fill="none" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="applabel">设置</div>
-        </div>
+        <div class="dpage" id="dp0"></div>
+        <div class="dpage" id="dp1"></div>
       </div>
+      <div id="dots"></div>
       <div id="sheet"><div id="sheetBox"></div></div>
     </div>
 
@@ -452,6 +587,108 @@
       </div>
     </div>
 
+    <!-- 信息 App -->
+    <div class="appwin" id="app_msg">
+      <div class="nav"><h1>信息</h1></div>
+      <div class="pbody">
+        <div class="conv" data-conv="gumi">
+          <div class="avo" style="background:#7c5cff">G</div>
+          <div class="cmain">
+            <div class="cname">GUMI</div>
+            <div class="cprev">新歌Demo听了吗？给我点反馈呗</div>
+          </div>
+          <span class="unread">2</span>
+        </div>
+        <div class="conv" data-conv="team">
+          <div class="avo" style="background:#2f7cf6">S</div>
+          <div class="cmain">
+            <div class="cname">SkyOS 团队</div>
+            <div class="cprev">欢迎使用 SkyOS 1.1.0！本次更新带来…</div>
+          </div>
+          <span class="ctime">昨天</span>
+        </div>
+        <div class="conv" data-conv="note">
+          <div class="avo" style="background:#e8558a">C</div>
+          <div class="cmain">
+            <div class="cname">Crusher-P</div>
+            <div class="cprev">The ECHO remix sounds great!</div>
+          </div>
+          <span class="ctime">周三</span>
+        </div>
+        <div class="conv" data-conv="svc">
+          <div class="avo" style="background:#8a93a3">通</div>
+          <div class="cmain">
+            <div class="cname">服务通知</div>
+            <div class="cprev">您的云空间本月剩余 4.2 GB</div>
+          </div>
+          <span class="ctime">周一</span>
+        </div>
+      </div>
+      <div class="pgx" id="convPage">
+        <div class="nav">
+          <span class="back" id="convBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1 id="convName">信息</h1>
+        </div>
+        <div class="bubbles" id="convBubbles"></div>
+      </div>
+    </div>
+
+    <!-- 应用商店 App -->
+    <div class="appwin" id="app_store">
+      <div class="nav"><h1>应用商店</h1></div>
+      <div class="pbody">
+        <div class="searchbox">搜索应用与主题</div>
+        <div class="shero">
+          <div class="scard">
+            <div class="sico" style="background:#7c5cff"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#fff" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5h-8.5z" fill="#fff" opacity=".5"/></svg></div>
+            <h4>主题工坊</h4>
+            <p>上百款图标主题与配色，一键换新桌面。</p>
+            <span class="getb">获取</span>
+          </div>
+          <div class="scard">
+            <div class="sico" style="background:#2f7cf6"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#fff" stroke-width="1.8"/><path d="M8 13l3 3 5-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h4>桌面小组件包</h4>
+            <p>天气、步数、日程等 12 款小组件扩展。</p>
+            <span class="getb">获取</span>
+          </div>
+        </div>
+        <div class="sec">热门排行</div>
+        <div class="srow">
+          <div class="sico" style="background:#34a853"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.8c4.8 0 8.6 3.1 8.6 7 0 3.9-3.8 7-8.6 7-1.1 0-2.1-.2-3-.5L4.6 19.6l1.4-3.1C4.4 15.2 3.4 13.2 3.4 10.8c0-3.9 3.8-7 8.6-7z" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/></svg></div>
+          <div class="snm"><b>信息</b><span>系统应用 · 已安装</span></div>
+          <span class="getb done">打开</span>
+        </div>
+        <div class="srow">
+          <div class="sico" style="background:#e8558a"><svg viewBox="0 0 24 24" fill="none"><path d="M9.6 17.4V6l9-1.9v10.6" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><circle cx="7.1" cy="17.4" r="2.5" fill="#fff"/><circle cx="16.1" cy="14.7" r="2.5" fill="#fff"/></svg></div>
+          <div class="snm"><b>音乐</b><span>系统应用 · 已安装</span></div>
+          <span class="getb done">打开</span>
+        </div>
+        <div class="srow">
+          <div class="sico" style="background:#f2a33c"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="4.5" width="15" height="15" rx="4" stroke="#fff" stroke-width="1.8"/><path d="M12 8.5l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="#fff"/></svg></div>
+          <div class="snm"><b>星象日记</b><span>记录每天的心情与天气</span></div>
+          <span class="getb" data-install>获取</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 音乐 App -->
+    <div class="appwin" id="app_music">
+      <div class="nav"><h1>音乐</h1></div>
+      <div class="pbody">
+        <div class="cover"><svg viewBox="0 0 24 24" fill="none"><path d="M9.6 17.4V6l9-1.9v10.6" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7.1" cy="17.4" r="2.5" fill="#fff"/><circle cx="16.1" cy="14.7" r="2.5" fill="#fff"/></svg></div>
+        <div class="mtitle" id="mSong">散步</div>
+        <div class="mart" id="mArtist">GUMI · 散步的邪魔</div>
+        <div class="prog" id="mProg"><i id="mProgI"></i></div>
+        <div class="ptime"><span id="mCur">0:00</span><span id="mDur">2:57</span></div>
+        <div class="mctl">
+          <div class="mb" id="mPrev"><svg viewBox="0 0 24 24"><path d="M7 5h2.4v14H7z"/><path d="M18.5 5.6v12.8L9.8 12z"/></svg></div>
+          <div class="mb play" id="mPlay"><svg viewBox="0 0 24 24" id="mPlayIco"><path id="mPlayPath" d="M8.5 5.5v13l10-6.5z"/></svg></div>
+          <div class="mb" id="mNext"><svg viewBox="0 0 24 24"><path d="M14.6 5H17v14h-2.4z"/><path d="M5.5 5.6v12.8L14.2 12z"/></svg></div>
+        </div>
+        <div class="plist" id="mList"></div>
+      </div>
+    </div>
+
     <!-- 多任务后台层 + 模态弹窗 -->
     <div id="mtask"></div>
     <div id="modal">
@@ -483,8 +720,7 @@
   var desk=document.getElementById('desk');
   var lsbar=document.getElementById('lsbar');
   var asbar=document.getElementById('asbar');
-  var slot=document.getElementById('slotSettings');
-  var icon=document.getElementById('btnSettings');
+  var slot=null,icon=null;   /* 由桌面图标系统赋值（设置 App 的槽位/图标） */
   var homebar=document.getElementById('homebar');
   var sheet=document.getElementById('sheet');
   var sheetBox=document.getElementById('sheetBox');
@@ -568,6 +804,7 @@
   }
   function applyDark(){
     setAppClass();
+    syncDark();
     asbar.className='sbar'+(P.dark?'':' dark');
     document.getElementById('swDark').className='sw'+(P.dark?' on':'');
     applyAccent();
@@ -579,7 +816,7 @@
   function applyWall(){
     launcher.style.background=WALLS[P.wall].bg;
     lsbar.className='sbar'+(wallIsLight()?' dark':'');
-    desk.className='desk'+(wallIsLight()?' wall-light':'');
+    desk.className='desk'+(wallIsLight()?' wall-light':'')+(deskPage===1?' pg1':'');
     updateHomebar();
     renderSwatchSel();
     savePrefs();
@@ -642,7 +879,7 @@
       w.className='widget wclock'; w.id='wg-clock';
       w.style.left='50%'; w.style.top=(12+idx*17)+'%';
       w.innerHTML='<div class="wt" id="wclockTime">--:--</div><div class="wd" id="wclockDate"></div>';
-      desk.appendChild(w);
+      document.getElementById('dp0').appendChild(w);
       bindWidgetLP(w,'clock');
       idx++;
     }
@@ -652,7 +889,7 @@
       b.style.left='50%'; b.style.top=(12+idx*17)+'%';
       b.innerHTML='<svg viewBox="0 0 24 24"><path class="acc-s" d="M13 3l6 6-9.5 9.5a2.2 2.2 0 0 1-3.1 0l-2.9-2.9a2.2 2.2 0 0 1 0-3.1L13 3z" fill="none" stroke-width="1.8" stroke-linejoin="round"/><path class="acc-s" d="M14.5 5.5l4 4" stroke-width="1.8"/><path class="acc-f" d="M6 15l3 3" stroke-width="1.8" stroke-linecap="round"/></svg>'
         +'<div class="wl" id="boostLabel">一键加速</div>';
-      desk.appendChild(b);
+      document.getElementById('dp0').appendChild(b);
       b.addEventListener('click',doBoost,false);
       bindWidgetLP(b,'boost');
       idx++;
@@ -750,7 +987,7 @@
   /* ===== App 打开：从图标位置放大淡入 ===== */
   function openSettings(){
     if(inApp||animating)return;
-    animating=true; inApp=true; bgApp=true;
+    animating=true; inApp=true; curAppId='settings'; bgRemove('settings');
     /* 不重置 curPage —— 后台保留的界面原样恢复 */
     var r=icon.getBoundingClientRect(),
         pr=document.getElementById('phone').getBoundingClientRect();
@@ -767,28 +1004,54 @@
       setTimeout(function(){animating=false;},410);
     },30);
   }
-  /* 回桌面：只隐藏，不重置页内状态（保留所在界面） */
-  /* 回桌面：缩回图标（与打开动画对称） */
+  /* 回桌面：当前应用缩回图标并进后台（界面保留） */
   function goHome(){
     if(!inApp||animating)return;
     animating=true; inApp=false; mtMode=false;
     mtask.className='';
-    var r=icon.getBoundingClientRect(),
+    var id=curAppId, el=curEl();
+    bgRemove(id); bgList.unshift(id);
+    var ic=document.getElementById('btn_'+id);
+    var r=ic.getBoundingClientRect(),
         pr=document.getElementById('phone').getBoundingClientRect();
-    app.style.webkitTransformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
-    app.style.transformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
-    app.style.opacity='0';
-    app.style.webkitTransform='scale(.15)'; app.style.transform='scale(.15)';
-    app.style.boxShadow=''; app.style.webkitBoxShadow='';
-    app.className=(P.dark?' dk':'');
+    el.style.webkitTransformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
+    el.style.transformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
+    el.style.opacity='0';
+    el.style.webkitTransform='scale(.15)'; el.style.transform='scale(.15)';
+    el.style.boxShadow=''; el.style.webkitBoxShadow='';
+    el.className=(id==='settings')?(P.dark?' dk':''):('appwin'+(P.dark?' dk':''));
     launcher.className='';
     updateHomebar();
     setTimeout(function(){
-      app.style.opacity='';
-      app.style.webkitTransform=''; app.style.transform='';
-      app.style.webkitTransformOrigin='50% 62%'; app.style.transformOrigin='50% 62%';
+      el.style.opacity='';
+      el.style.webkitTransform=''; el.style.transform='';
+      el.style.webkitTransformOrigin='50% 62%'; el.style.transformOrigin='50% 62%';
       animating=false;
     },400);
+  }
+  /* 打开扩展应用（信息/商店/音乐）：与设置相同的开合动画 */
+  function openExtra(id){
+    if(inApp||animating)return;
+    animating=true; inApp=true; curAppId=id; bgRemove(id);
+    var el=appEl(id), ic=document.getElementById('btn_'+id);
+    var r=ic.getBoundingClientRect(),
+        pr=document.getElementById('phone').getBoundingClientRect();
+    el.style.webkitTransformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
+    el.style.transformOrigin=(r.left+r.width/2-pr.left)+'px '+(r.top+r.height/2-pr.top)+'px';
+    el.style.webkitTransition='none'; el.style.transition='none';
+    el.style.opacity='0'; el.style.webkitTransform='scale(.35)'; el.style.transform='scale(.35)';
+    el.className='appwin'+(P.dark?' dk':'');
+    setTimeout(function(){
+      el.style.webkitTransition=''; el.style.transition='';
+      el.style.opacity=''; el.style.webkitTransform=''; el.style.transform='';
+      el.className='appwin open'+(P.dark?' dk':'');
+      launcher.className='dim';
+      updateHomebar();
+      setTimeout(function(){animating=false;},410);
+    },30);
+  }
+  function openApp(id){
+    if(id==='settings')openSettings(); else openExtra(id);
   }
   /* 清后台：重置应用内页面状态 */
   function resetAppState(){
@@ -796,89 +1059,128 @@
     pgTheme.className='pg'; pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
     curPage='pgSettings';
   }
-  /* ===== 多任务：后台卡片模式 ===== */
+  /* ===== 多任务：多卡后台模式 ===== */
+  var bgList=[];            /* 后台应用 id（最近在前） */
+  var mtWasApp=null;       /* 进多任务时的当前 app */
+  function bgRemove(id){for(var i=bgList.length-1;i>=0;i--)if(bgList[i]===id)bgList.splice(i,1);}
+  function renderMcards(){
+    var list=bgList.slice(0);
+    if(inApp&&bgList.indexOf===undefined){}
+    if(inApp){
+      var has=false;
+      for(var i=0;i<list.length;i++)if(list[i]===curAppId)has=true;
+      if(!has)list.unshift(curAppId);
+    }
+    var h='';
+    for(var j=0;j<list.length;j++){
+      var a=null;
+      for(var k=0;k<APPS.length;k++)if(APPS[k].id===list[j])a=APPS[k];
+      if(!a)continue;
+      h+='<div class="mcard'+(P.dark?' mcdk':'')+'" data-app="'+a.id+'">'+
+        '<div class="mcico" style="background:'+a.bg+'"><svg viewBox="0 0 24 24" fill="none">'+a.svg+'</svg></div>'+
+        '<div class="mcnm">'+a.name+'</div></div>';
+    }
+    document.getElementById('mtask').innerHTML=(list.length?'<div class="mrow">'+h+'</div>':'');
+  }
   function openMtask(){
-    if(!inApp||animating)return;
-    mtMode=true;
-    app.style.webkitTransformOrigin='50% 50%'; app.style.transformOrigin='50% 50%';
-    app.style.webkitTransform=''; app.style.transform=''; app.style.opacity='';
-    app.className=(P.dark?'dk ':'')+'open mt';
-    launcher.className='dim';
+    if(animating)return;
+    mtMode=true; mtWasApp=curAppId;
+    renderMcards();
     mtask.className='show';
     updateHomebar();
   }
-  /* 退出多任务回桌面（应用留在后台，界面保留） */
+  /* 退出多任务：回之前的上下文（app 内 → 回 app；主屏 → 回主屏） */
   function exitMtask(){
-    if(!mtMode)return;
-    mtMode=false; inApp=false;
-    mtask.className='';
-    app.style.webkitTransformOrigin='50% 62%'; app.style.transformOrigin='50% 62%';
-    app.className=(P.dark?' dk':'');
-    launcher.className='';
-    updateHomebar();
-  }
-  /* 点卡片返回应用（恢复之前所在页面） */
-  function resumeApp(){
     if(!mtMode)return;
     mtMode=false;
     mtask.className='';
-    app.style.webkitTransformOrigin='50% 62%'; app.style.transformOrigin='50% 62%';
+    if(!inApp)launcher.className='';
+    updateHomebar();
+  }
+  /* 点卡片恢复应用（保留界面状态） */
+  function resumeApp(id){
+    if(!mtMode)return;
+    mtMode=false;
+    mtask.className='';
+    if(inApp&&id===curAppId){ updateHomebar(); return; }
+    if(inApp){
+      /* 切换到另一后台应用：当前 app 收进后台 */
+      var prev=curAppId;
+      bgRemove(prev); bgList.unshift(prev);
+      var pe=appEl(prev);
+      pe.className=(prev==='settings')?(P.dark?' dk':''):('appwin'+(P.dark?' dk':''));
+      pe.style.opacity=''; pe.style.webkitTransform=''; pe.style.transform='';
+      pe.style.webkitTransformOrigin='50% 62%'; pe.style.transformOrigin='50% 62%';
+    }
+    curAppId=id; bgRemove(id);
     inApp=true;
-    app.className=(P.dark?' dk ':'')+'open';
+    var el=appEl(id);
+    if(id==='settings'){ el.className='open'+(P.dark?' dk':''); }
+    else{ el.className='appwin open'+(P.dark?' dk':''); }
     launcher.className='dim';
     updateHomebar();
   }
-  /* 上滑卡片：清除后台（重置页面状态） */
-  function dismissApp(){
-    if(!mtMode)return;
-    mtMode=false;
-    app.className=(P.dark?'dk ':'')+'open mt fly';
-    setTimeout(function(){
-      inApp=false; bgApp=false;
+  /* 上滑卡片：清后台 */
+  function dismissOne(id){
+    bgRemove(id);
+    if(id===curAppId&&inApp){
+      /* 清掉的是当前应用 → 回主屏 */
+      mtMode=false; inApp=false;
       mtask.className='';
-      resetAppState();
-      app.style.webkitTransformOrigin='50% 62%'; app.style.transformOrigin='50% 62%';
-      app.className=(P.dark?' dk':'');
-      icon.style.visibility='';
+      var el=appEl(id);
+      el.className=(id==='settings')?(P.dark?' dk':''):('appwin'+(P.dark?' dk':''));
+      el.style.opacity=''; el.style.webkitTransform=''; el.style.transform='';
+      el.style.webkitTransformOrigin='50% 62%'; el.style.transformOrigin='50% 62%';
+      if(id==='settings')resetAppState();
+      curAppId=(bgList.length?bgList[0]:'settings');
       launcher.className='';
       updateHomebar();
-    },330);
+      return;
+    }
+    renderMcards();
+    if(!bgList.length&&!inApp){ mtMode=false; mtask.className=''; launcher.className=''; updateHomebar(); }
   }
-  mtask.addEventListener('click',function(){
-    if(emptyMt){ emptyMt=false; mtask.className=''; return; }
+  mtask.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==mtask){
+      if(t.className&&(''+t.className).indexOf('mcard')>=0){
+        var id=t.getAttribute('data-app');
+        if(id&&!cardSwiped)resumeApp(id);
+        return;
+      }
+      t=t.parentNode;
+    }
     exitMtask();
   },false);
-  /* 卡片手势：上滑清除 / 点按返回（rAF 节流） */
-  var cY=0,cDy=0,cDrag=false,cPend=false;
-  function applyCard(){
-    cPend=false;
-    if(!mtMode||!cDrag||cDy>=0)return;
-    app.style.webkitTransform='scale(.72) translateY('+cDy+'px)';
-    app.style.transform='scale(.72) translateY('+cDy+'px)';
-    app.style.opacity=Math.max(1+cDy/400,0);
-  }
-  app.addEventListener('touchstart',function(e){
-    if(!mtMode)return;
-    cY=e.touches[0].clientY; cDy=0; cDrag=true;
-    app.style.webkitTransition='none'; app.style.transition='none';
+  /* 卡片上滑清除 */
+  var cardSwiped=false,csY=0,csDy=0,csDrag=false,csCard=null;
+  mtask.addEventListener('touchstart',function(e){
+    var t=e.target;
+    while(t&&t!==mtask){ if(t.className&&(''+t.className).indexOf('mcard')>=0)break; t=t.parentNode; }
+    if(!t||t===mtask)return;
+    csCard=t; csY=e.touches[0].clientY; csDy=0; csDrag=true; cardSwiped=false;
+    t.style.webkitTransition='none'; t.style.transition='none';
   },false);
-  app.addEventListener('touchmove',function(e){
-    if(!mtMode||!cDrag)return;
-    cDy=e.touches[0].clientY-cY;
-    if(cDy<0){
+  mtask.addEventListener('touchmove',function(e){
+    if(!csDrag||!csCard)return;
+    csDy=e.touches[0].clientY-csY;
+    if(csDy<0){
       e.preventDefault&&e.preventDefault();
-      if(!cPend){ cPend=true; raf(applyCard); }
+      csCard.style.webkitTransform='translateY('+csDy+'px)';
+      csCard.style.transform='translateY('+csDy+'px)';
+      csCard.style.opacity=Math.max(1+csDy/300,0);
     }
   },false);
-  app.addEventListener('touchend',function(){
-    if(!mtMode||!cDrag)return;
-    cDrag=false;
-    app.style.webkitTransition=''; app.style.transition='';
-    app.style.webkitTransform=''; app.style.transform=''; app.style.opacity='';
-    if(cDy<-80){ dismissApp(); }
-    else if(Math.abs(cDy)<8){ resumeApp(); }
+  mtask.addEventListener('touchend',function(){
+    if(!csDrag||!csCard)return;
+    csDrag=false;
+    csCard.style.webkitTransition=''; csCard.style.transition='';
+    csCard.style.webkitTransform=''; csCard.style.transform='';
+    csCard.style.opacity='';
+    if(csDy<-70){ cardSwiped=true; dismissOne(csCard.getAttribute('data-app')); }
+    setTimeout(function(){cardSwiped=false;},350);
+    csCard=null;
   },false);
-  app.addEventListener('click',function(){ if(mtMode)resumeApp(); },false);
 
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   function showPage(id){
@@ -889,7 +1191,6 @@
     var map={pgTheme:pgTheme,pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery};
     if(curPage===id){curPage='pgSettings';map[id].className='pg';pgSettings.className='pg';}
   }
-  icon.addEventListener('click',function(e){e.preventDefault();if(!justDragged)openSettings();});
   document.getElementById('cellAbout').addEventListener('click',function(){showPage('pgAbout');});
   document.getElementById('cellTheme').addEventListener('click',function(){showPage('pgTheme');});
   document.getElementById('cellMore').addEventListener('click',function(){showPage('pgMore');});
@@ -913,9 +1214,13 @@
   },false);
   /* 虚拟按键功能 */
   document.getElementById('nbBack').addEventListener('click',function(){
+    if(animating)return;
     if(mtMode){ exitMtask(); return; }
-    if(curPage!=='pgSettings')hidePage(curPage);
-    else if(inApp)goHome();
+    if(curAppId==='msg'&&document.getElementById('convPage').className.indexOf('show')>=0){
+      document.getElementById('convPage').className='pgx'; return;
+    }
+    if(curAppId==='settings'&&curPage!=='pgSettings'){ hidePage(curPage); return; }
+    if(inApp)goHome();
   },false);
   document.getElementById('nbHome').addEventListener('click',function(){
     if(inApp&&!animating)goHome();
@@ -924,11 +1229,7 @@
     if(mtMode){ exitMtask(); return; }
     if(animating)return;
     if(inApp){ openMtask(); }
-    else if(bgApp){        /* 主屏：有后台应用 → 直达多任务 */
-      inApp=true;
-      launcher.className='dim';
-      openMtask();
-    }
+    else if(bgList.length){ openMtask(); }   /* 主屏直达多任务 */
   },false);
 
   /* ===== 主题色 / 壁纸选择器 ===== */
@@ -1001,13 +1302,64 @@
       });
   },false);
 
-  /* ===== 图标网格拖动 + Cookie 存位 ===== */
-  var CK='skyos_icon_settings';
+  /* ===== 桌面图标系统：多 App 注册 + 双页 + Cookie 存位 ===== */
+  var APPS=[
+    {id:'settings',name:'设置',bg:'linear-gradient(145deg,#f4f7fa,#dfe6ee)',
+     svg:'<circle cx="12" cy="12" r="3.2" fill="#5b6675"/><path d="M12 2.6l1.1 2.6a7.4 7.4 0 0 1 1.9.8l2.7-.8 1.9 1.9-.8 2.7c.4.6.6 1.2.8 1.9l2.6 1.1v2.4l-2.6 1.1a7.4 7.4 0 0 1-.8 1.9l.8 2.7-1.9 1.9-2.7-.8a7.4 7.4 0 0 1-1.9.8L12 21.4l-1.1-2.6a7.4 7.4 0 0 1-1.9-.8l-2.7.8-1.9-1.9.8-2.7a7.4 7.4 0 0 1-.8-1.9L1.8 12v-2.4l2.6-1.1c.2-.7.4-1.3.8-1.9L4.4 3.9l1.9-1.9 2.7.8a7.4 7.4 0 0 1 1.9-.8L12 2.6z" stroke="#5b6675" stroke-width="1.7" fill="none" stroke-linejoin="round"/>'},
+    {id:'msg',name:'信息',bg:'#34a853',
+     svg:'<path d="M12 3.8c4.8 0 8.6 3.1 8.6 7 0 3.9-3.8 7-8.6 7-1.1 0-2.1-.2-3-.5L4.6 19.6l1.4-3.1C4.4 15.2 3.4 13.2 3.4 10.8c0-3.9 3.8-7 8.6-7z" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round"/>'},
+    {id:'store',name:'应用商店',bg:'#2f7cf6',
+     svg:'<path d="M6.7 8.3h10.6l1.1 12.1H5.6z" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round"/><path d="M9 8.2V6.9a3 3 0 0 1 6 0v1.3" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/>'},
+    {id:'music',name:'音乐',bg:'#e8558a',
+     svg:'<path d="M9.6 17.4V6l9-1.9v10.6" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round"/><circle cx="7.1" cy="17.4" r="2.5" fill="#fff"/><circle cx="16.1" cy="14.7" r="2.5" fill="#fff"/>'}
+  ];
+  var ICK='skyos_icons';
+  var deskPage=0;
   var justDragged=false;
   function nearest(v,arr){var b=arr[0],d=1e9;for(var i=0;i<arr.length;i++){var dd=Math.abs(v-arr[i]);if(dd<d){d=dd;b=arr[i];}}return b;}
   function snapGrid(xp,yp){return [nearest(xp,GRID_X),nearest(yp,GRID_Y)];}
-  function placeIcon(xp,yp){ slot.style.left=xp+'%'; slot.style.top=yp+'%'; }
-  /* 小组件占用检测：图标格中心与任一小组件矩形相交 = 占用 */
+  function defaultPos(i){return [GRID_X[i%4],GRID_Y[0],0];}
+  function loadPos(){
+    var out={},v=getCookie(ICK);
+    if(v){
+      try{
+        var o=JSON.parse(decodeURIComponent(v));
+        for(var k in o)if(o.hasOwnProperty&&o.hasOwnProperty(k)){
+          var p=o[k];
+          if(p&&p.length===3&&p[0]>0&&p[0]<100&&p[1]>0&&p[1]<100&&(p[2]===0||p[2]===1))out[k]=p;
+        }
+      }catch(e){}
+    }
+    for(var j=0;j<APPS.length;j++)if(!out[APPS[j].id])out[APPS[j].id]=defaultPos(j);
+    return out;
+  }
+  var POS=loadPos();
+  function savePos(){
+    var o={};
+    for(var i=0;i<APPS.length;i++)o[APPS[i].id]=POS[APPS[i].id];
+    setCookie(ICK,encodeURIComponent(JSON.stringify(o)));   /* JSON+URL 编码，避免非法字符被拒收 */
+  }
+  /* 有效页数 = 有图标的最大页 + 1（下一页没应用就不显示这一页） */
+  function pageCount(){
+    var mx=0;
+    for(var i=0;i<APPS.length;i++)if(POS[APPS[i].id][2]>mx)mx=POS[APPS[i].id][2];
+    return mx+1;
+  }
+  function renderDots(){
+    var n=pageCount(), d=document.getElementById('dots');
+    if(n<2){ d.className=''; d.innerHTML=''; return; }
+    var h='';
+    for(var i=0;i<n;i++)h+='<span class="dot'+(i===deskPage?' on':'')+'"></span>';
+    d.innerHTML=h; d.className='show';
+  }
+  function switchPage(n){
+    var pc=pageCount();
+    if(n<0)n=0; if(n>=pc)n=pc-1;
+    deskPage=n;
+    desk.className='desk'+(wallIsLight()?' wall-light':'')+(n===1?' pg1':'');
+    renderDots();
+  }
+  /* 小组件占用检测 */
   function widgetRects(){
     var out=[], ws=qsAll('widget');
     for(var i=0;i<ws.length;i++)out.push(ws[i].getBoundingClientRect());
@@ -1022,8 +1374,9 @@
     return true;
   }
   /* 落点碰撞则安置到最近空格（小组件占用的格进不去） */
-  function settleCell(g,x,y){
-    var dr=desk.getBoundingClientRect(), sr=slot.getBoundingClientRect();
+  function settleCellFor(sl,xp,yp){
+    var g=snapGrid(xp,yp);
+    var dr=desk.getBoundingClientRect(), sr=sl.getBoundingClientRect();
     var cx=dr.left+dr.width*g[0]/100, cy=dr.top+dr.height*g[1]/100;
     var rects=widgetRects();
     if(cellFree(cx,cy,rects,sr))return g;
@@ -1031,65 +1384,152 @@
     for(var xi=0;xi<GRID_X.length;xi++)for(var yi=0;yi<GRID_Y.length;yi++){
       var px2=dr.left+dr.width*GRID_X[xi]/100, py2=dr.top+dr.height*GRID_Y[yi]/100;
       if(!cellFree(px2,py2,rects,sr))continue;
-      var d=(GRID_X[xi]-x)*(GRID_X[xi]-x)+(GRID_Y[yi]-y)*(GRID_Y[yi]-y);
+      var d=(GRID_X[xi]-xp)*(GRID_X[xi]-xp)+(GRID_Y[yi]-yp)*(GRID_Y[yi]-yp);
       if(d<bd){bd=d;best=[GRID_X[xi],GRID_Y[yi]];}
     }
     return best||g;
   }
-  (function(){
-    var v=getCookie(CK),ok=false;
-    if(v){var p=v.split('_');var x=parseFloat(p[0]),y=parseFloat(p[1]);
-      if(x>0&&x<100&&y>0&&y<100){var g=snapGrid(x,y);placeIcon(g[0],g[1]);ok=true;}}
-    if(!ok)placeIcon(GRID_X[0],GRID_Y[0]);
-  })();
-  function pct(e){
+  function settleAll(){
+    var moved=false;
+    for(var i=0;i<APPS.length;i++){
+      var a=APPS[i],p=POS[a.id];
+      if(p[2]!==0)continue;   /* 小组件只在第一页 */
+      var s=document.getElementById('slot_'+a.id);
+      if(!s)continue;
+      var g=settleCellFor(s,p[0],p[1]);
+      if(g[0]!==snapGrid(p[0],p[1])[0]||g[1]!==snapGrid(p[0],p[1])[1]){
+        p[0]=g[0];p[1]=g[1];s.style.left=g[0]+'%';s.style.top=g[1]+'%';moved=true;
+      }
+    }
+    if(moved)savePos();
+  }
+  /* 渲染全部图标槽位 */
+  function renderIcons(){
+    var dp0=document.getElementById('dp0'), dp1=document.getElementById('dp1');
+    var olds=qsAll('appslot');
+    for(var i=olds.length-1;i>=0;i--)olds[i].parentNode.removeChild(olds[i]);
+    for(var j=0;j<APPS.length;j++){
+      (function(a){
+        var p=POS[a.id];
+        var host=(p[2]===1)?dp1:dp0;
+        var s=document.createElement('div');
+        s.className='appslot';
+        s.id='slot_'+a.id;
+        s.style.left=p[0]+'%'; s.style.top=p[1]+'%';
+        s.innerHTML='<div class="appicon" id="btn_'+a.id+'" style="background:'+a.bg+'">'+
+          '<svg viewBox="0 0 24 24" fill="none">'+a.svg+'</svg></div>'+
+          '<div class="applabel">'+a.name+'</div>';
+        host.appendChild(s);
+        bindSlot(s,a);
+        if(a.id==='settings'){ slot=s; icon=s.firstChild; }
+      })(APPS[j]);
+    }
+    renderDots();
+    setTimeout(settleAll,50);
+  }
+  /* 拖拽（单例）+ 右缘停留翻页 */
+  var drag={on:false,lp:false,px:0,py:0,t:null,slotEl:null,appId:null,edgeT:null};
+  function pctIn(e){
     var r=desk.getBoundingClientRect();
-    var x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100;
+    var lx=e.clientX-r.left-deskPage*r.width;   /* 翻页后换算回当前页坐标 */
+    var x=lx/r.width*100, y=(e.clientY-r.top)/r.height*100;
     if(x<7)x=7; if(x>93)x=93; if(y<6)y=6; if(y>94)y=94;
     return [x,y];
   }
-  function startDrag(){ dragging=true; lp=false; slot.className='appslot drag'; }
-  function moveDrag(e){ var p=pct(e); placeIcon(p[0],p[1]); }
-  function endDrag(){
-    if(!dragging)return;
-    dragging=false;
-    slot.className='appslot';
-    var x=parseFloat(slot.style.left),y=parseFloat(slot.style.top);
-    var g=settleCell(snapGrid(x,y),x,y);
-    slot.className='appslot snap';
-    placeIcon(g[0],g[1]);
+  function dragStart(){
+    drag.on=true; drag.lp=false;
+    drag.slotEl.className='appslot drag';
+  }
+  function dragMove(e){
+    var p=pctIn(e);
+    drag.slotEl.style.left=p[0]+'%'; drag.slotEl.style.top=p[1]+'%';
+    if(p[0]>88&&drag.edgeT===null&&deskPage===0){
+      drag.edgeT=setTimeout(function(){
+        if(!drag.on)return;
+        drag.edgeT=null;
+        /* 直接翻到第二页（松手后图标落此页，dots 随之更新） */
+        deskPage=1;
+        desk.className='desk'+(wallIsLight()?' wall-light':'')+' pg1';
+        document.getElementById('dp1').appendChild(drag.slotEl);
+        drag.slotEl.style.left='12.5%';
+      },380);
+    }else if(p[0]<=88&&drag.edgeT!==null){
+      clearTimeout(drag.edgeT); drag.edgeT=null;
+    }
+  }
+  function dragEnd(){
+    if(!drag.on)return;
+    drag.on=false;
+    if(drag.edgeT!==null){clearTimeout(drag.edgeT);drag.edgeT=null;}
+    var s=drag.slotEl, a=drag.appId;
+    s.className='appslot';
+    var x=parseFloat(s.style.left),y=parseFloat(s.style.top);
+    var g=(deskPage===0)?settleCellFor(s,x,y):snapGrid(x,y);
+    s.className='appslot snap';
+    s.style.left=g[0]+'%'; s.style.top=g[1]+'%';
+    POS[a]=[g[0],g[1],deskPage];
+    savePos();
+    renderDots();
     justDragged=true;
     setTimeout(function(){justDragged=false;},350);
-    setTimeout(function(){slot.className='appslot';},180);
-    setCookie(CK,g[0]+'_'+g[1]);
+    setTimeout(function(){s.className='appslot';},180);
   }
-  var px=0,py=0,dragging=false,lp=false,pressT=null;
-  slot.addEventListener('touchstart',function(e){
-    px=e.touches[0].clientX; py=e.touches[0].clientY;
-    lp=true;
-    pressT=setTimeout(function(){ if(lp){ startDrag(); moveDrag({clientX:px,clientY:py}); } },450);
+  function bindSlot(s,a){
+    var ic=s.firstChild;
+    ic.addEventListener('click',function(e){
+      e.preventDefault();
+      if(!justDragged)openApp(a.id);
+    },false);
+    s.addEventListener('touchstart',function(e){
+      drag.px=e.touches[0].clientX; drag.py=e.touches[0].clientY;
+      drag.lp=true; drag.slotEl=s; drag.appId=a.id;
+      drag.t=setTimeout(function(){ if(drag.lp){ dragStart(); dragMove({clientX:drag.px,clientY:drag.py}); } },450);
+    },false);
+    s.addEventListener('touchmove',function(e){
+      var dx=e.touches[0].clientX-drag.px, dy=e.touches[0].clientY-drag.py;
+      if(drag.on){ dragMove(e.touches[0]); e.preventDefault&&e.preventDefault(); }
+      else if(drag.lp&&(dx*dx+dy*dy>144)){ drag.lp=false; clearTimeout(drag.t); }
+    },false);
+    s.addEventListener('touchend',function(){
+      drag.lp=false; clearTimeout(drag.t);
+      if(drag.on)dragEnd();
+    },false);
+    s.addEventListener('mousedown',function(e){
+      e.preventDefault();
+      drag.lp=true; drag.px=e.clientX; drag.py=e.clientY;
+      drag.slotEl=s; drag.appId=a.id;
+      drag.t=setTimeout(function(){ if(drag.lp){ dragStart(); dragMove({clientX:drag.px,clientY:drag.py}); } },350);
+    },false);
+  }
+  document.addEventListener('mousemove',function(e){ if(drag.on)dragMove(e); },false);
+  document.addEventListener('mouseup',function(){ drag.lp=false; clearTimeout(drag.t); if(drag.on)dragEnd(); },false);
+  /* 桌面空白横滑翻页 */
+  var swX=0,swY=0,swiping=false;
+  desk.addEventListener('touchstart',function(e){
+    if(!deskIsBlank(e.target))return;
+    swX=e.touches[0].clientX; swY=e.touches[0].clientY; swiping=true;
   },false);
-  slot.addEventListener('touchmove',function(e){
-    var dx=e.touches[0].clientX-px, dy=e.touches[0].clientY-py;
-    if(dragging){ moveDrag(e.touches[0]); e.preventDefault&&e.preventDefault(); }
-    else if(lp&&(dx*dx+dy*dy>144)){ lp=false; clearTimeout(pressT); }
+  desk.addEventListener('touchmove',function(e){
+    if(!swiping)return;
+    var dx=e.touches[0].clientX-swX, dy=e.touches[0].clientY-swY;
+    if(Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)){ e.preventDefault&&e.preventDefault(); }
   },false);
-  slot.addEventListener('touchend',function(){
-    lp=false; clearTimeout(pressT);
-    if(dragging)endDrag();
+  desk.addEventListener('touchend',function(e){
+    if(!swiping)return;
+    swiping=false;
+    var t=e.changedTouches[0];
+    var dx=t.clientX-swX, dy=t.clientY-swY;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)switchPage(deskPage+(dx<0?1:-1));
   },false);
-  slot.addEventListener('mousedown',function(e){
-    lp=true; px=e.clientX; py=e.clientY;
-    pressT=setTimeout(function(){ if(lp){ startDrag(); moveDrag({clientX:px,clientY:py}); } },350);
-  },false);
-  document.addEventListener('mousemove',function(e){ if(dragging)moveDrag(e); },false);
-  document.addEventListener('mouseup',function(){ lp=false; clearTimeout(pressT); if(dragging)endDrag(); },false);
 
   /* ===== 全面屏手势（应用内回桌面/多任务；桌面停顿上滑直达多任务） ===== */
   var sy=0,dy=0,draggingApp=false,lastMv=0,tmPend=false,wasInApp=false;
   var sigY=0,py=0,pt=0,velV=0;   /* 抖动容差 + 释放速度 */
   var lastTouchT=0;    /* 触摸后抑制合成 click */
-  var bgApp=false;      /* 应用是否在后台 */
+  var bgApp=false;      /* 兼容旧引用：是否有后台应用 */
+  var curAppId='settings';
+  function appEl(id){return id==='settings'?app:document.getElementById('app_'+id);}
+  function curEl(){return appEl(curAppId);}
   var emptyMt=false;   /* 多任务空态（无后台应用） */
   var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(f){setTimeout(f,16);};
   function ts(e){
@@ -1097,15 +1537,16 @@
     lastTouchT=Date.now();
     sy=e.touches[0].clientY; dy=0; lastMv=Date.now(); draggingApp=true;
     wasInApp=inApp; sigY=sy; py=sy; pt=Date.now(); velV=0;
-    if(inApp){ app.style.webkitTransition='none'; app.style.transition='none'; }
+    if(inApp){ var el0=curEl(); el0.style.webkitTransition='none'; el0.style.transition='none'; }
   }
   function applyDrag(){
     tmPend=false;
     if(!draggingApp||!wasInApp)return;
     var s=1+dy/700; if(s<.55)s=.55;
-    app.style.webkitTransform='translateY('+dy+'px) scale('+s+')';
-    app.style.transform='translateY('+dy+'px) scale('+s+')';
-    app.style.opacity=Math.max(1+dy/500,0);
+    var el=curEl();
+    el.style.webkitTransform='translateY('+dy+'px) scale('+s+')';
+    el.style.transform='translateY('+dy+'px) scale('+s+')';
+    el.style.opacity=Math.max(1+dy/500,0);
   }
   function tm(e){
     if(!draggingApp)return;
@@ -1126,19 +1567,21 @@
     if(!draggingApp)return;
     draggingApp=false;
     lastTouchT=Date.now();
-    if(wasInApp){ app.style.webkitTransition=''; app.style.transition=''; }
+    var el=curEl();
+    if(wasInApp){ el.style.webkitTransition=''; el.style.transition=''; }
     if(dy<-70){
       /* 停顿判定双保险：抖动容差后的静止 ≥120ms，或释放速度接近零（<0.3px/ms） */
       var stall=(Date.now()-lastMv)>=120;
       var slow=Math.abs(velV)<0.3;
       var held=dy<-70&&(stall||slow);
       if(wasInApp){
-        if(held){ openMtask(); } else { goHome(); }
+        if(held){
+          el.style.webkitTransform=''; el.style.transform=''; el.style.opacity='';
+          openMtask();
+        } else { goHome(); }
       }else if(held){
         /* 桌面停顿上滑 → 多任务 */
-        if(bgApp){
-          inApp=true;
-          launcher.className='dim';
+        if(bgList.length){
           openMtask();
         }else{
           emptyMt=true;
@@ -1147,7 +1590,7 @@
         }
       }
     }
-    else if(wasInApp){ app.style.webkitTransform=''; app.style.transform=''; app.style.opacity=''; }
+    else if(wasInApp){ el.style.webkitTransform=''; el.style.transform=''; el.style.opacity=''; }
   }
   homebar.addEventListener('touchstart',ts,false);
   homebar.addEventListener('touchmove',tm,false);
@@ -1164,7 +1607,10 @@
     if(e.keyCode===27){
       if(emptyMt){ emptyMt=false; mtask.className=''; return; }
       if(mtMode){ exitMtask(); return; }
-      if(curPage!=='pgSettings')hidePage(curPage);
+      if(curAppId==='msg'&&document.getElementById('convPage').className.indexOf('show')>=0){
+        document.getElementById('convPage').className='pgx'; return;
+      }
+      if(curAppId==='settings'&&curPage!=='pgSettings')hidePage(curPage);
       else if(inApp)goHome();
     }
   });
@@ -1183,19 +1629,132 @@
     },1100);
   },false);
 
+  /* ===== 信息 App：会话与对话 ===== */
+  var CONVS={
+    gumi:{name:'GUMI',msgs:[
+      ['out','散步的Demo发你了，副歌那段帮我听听？'],
+      ['in','听了！副歌进得太爽了，就是第二段鼓可以再密一点'],
+      ['out','懂，我回去改。ECHO 的翻配也排上日程了'],
+      ['in','来了来了，搞完第一时间给我！']]},
+    team:{name:'SkyOS 团队',msgs:[
+      ['in','欢迎使用 SkyOS 1.1.0！本次更新：全新桌面翻页、信息与音乐应用、更流畅的开合动画。'],
+      ['in','如需帮助，可在「设置 › 关于手机」检查系统更新。']]},
+    note:{name:'Crusher-P',msgs:[
+      ['in','The ECHO remix sounds great!'],
+      ['out','Thanks! The vocal took forever to tune lol'],
+      ['in','Worth it. GUMI sounds amazing on it.']]},
+    svc:{name:'服务通知',msgs:[
+      ['in','您的云空间本月剩余 4.2 GB。'],
+      ['in','系统已自动优化后台，电量消耗降低 12%。']]}
+  };
+  var convs=qsAll('conv');
+  for(var ci=0;ci<convs.length;ci++){
+    (function(row){
+      row.addEventListener('click',function(){
+        var c=CONVS[row.getAttribute('data-conv')];
+        if(!c)return;
+        var u=row.querySelector?row.querySelector('.unread'):null;
+        if(u)u.style.display='none';
+        document.getElementById('convName').innerHTML=c.name;
+        var h='';
+        for(var i=0;i<c.msgs.length;i++)h+='<div class="bub '+c.msgs[i][0]+'">'+c.msgs[i][1]+'</div>';
+        document.getElementById('convBubbles').innerHTML=h;
+        document.getElementById('convPage').className='pgx show';
+      },false);
+    })(convs[ci]);
+  }
+  document.getElementById('convBack').addEventListener('click',function(){
+    document.getElementById('convPage').className='pgx';
+  },false);
+
+  /* ===== 应用商店：获取 → 安装中 → 打开 ===== */
+  var gbs=qsAll('getb');
+  for(var gi=0;gi<gbs.length;gi++){
+    (function(b){
+      if(b.className.indexOf('done')>=0)return;
+      b.addEventListener('click',function(e){
+        e.stopPropagation&&e.stopPropagation();
+        if(b.innerHTML!=='获取')return;
+        b.innerHTML='安装中…';
+        setTimeout(function(){ b.innerHTML='打开'; b.className='getb done'; },900);
+      },false);
+    })(gbs[gi]);
+  }
+
+  /* ===== 音乐 App：播放器 ===== */
+  var SONGS=[
+    {t:'散步',a:'GUMI · 散步的邪魔',d:177},
+    {t:'ECHO',a:'GUMI · Crusher-P',d:186},
+    {t:'胧月',a:'GUMI · 朧月',d:292}
+  ];
+  var mIdx=0,mPos=0,mPlaying=false,mTimer=null;
+  function fmt(s){var m=Math.floor(s/60),ss=s%60;return m+':'+(ss<10?'0':'')+ss;}
+  function renderMlist(){
+    var h='';
+    for(var i=0;i<SONGS.length;i++){
+      h+='<div class="pitem'+(i===mIdx?' on':'')+'" data-i="'+i+'">'+
+        '<div><div class="pn">'+SONGS[i].t+'</div><div class="pd">'+SONGS[i].a+'</div></div>'+
+        '<span class="pnow">正在播放</span></div>';
+    }
+    var ml=document.getElementById('mList');
+    ml.innerHTML=h;
+    var its=ml.children;
+    for(var j=0;j<its.length;j++){
+      (function(it){
+        it.addEventListener('click',function(){ setSong(parseInt(it.getAttribute('data-i'),10),true); },false);
+      })(its[j]);
+    }
+  }
+  function mTick(){
+    if(!mPlaying)return;
+    mPos++;
+    if(mPos>=SONGS[mIdx].d){ setSong((mIdx+1)%SONGS.length,true); return; }
+    paintProg();
+  }
+  function paintProg(){
+    document.getElementById('mProgI').style.width=(mPos/SONGS[mIdx].d*100)+'%';
+    document.getElementById('mCur').innerHTML=fmt(mPos);
+  }
+  function setPlayIcon(){
+    document.getElementById('mPlayPath').setAttribute('d',
+      mPlaying?'M7.5 5h3.4v14H7.5zM13.1 5h3.4v14h-3.4z':'M8.5 5.5v13l10-6.5z');
+  }
+  function setSong(i,play){
+    mIdx=i; mPos=0;
+    document.getElementById('mSong').innerHTML=SONGS[i].t;
+    document.getElementById('mArtist').innerHTML=SONGS[i].a;
+    document.getElementById('mDur').innerHTML=fmt(SONGS[i].d);
+    if(play&&!mPlaying){ mPlaying=true; mTimer=setInterval(mTick,1000); }
+    setPlayIcon();
+    paintProg();
+    renderMlist();
+  }
+  document.getElementById('mPlay').addEventListener('click',function(){
+    mPlaying=!mPlaying;
+    if(mPlaying)mTimer=setInterval(mTick,1000);
+    else{clearInterval(mTimer);mTimer=null;}
+    setPlayIcon();
+  },false);
+  document.getElementById('mPrev').addEventListener('click',function(){
+    setSong((mIdx+SONGS.length-1)%SONGS.length,mPlaying);
+  },false);
+  document.getElementById('mNext').addEventListener('click',function(){
+    setSong((mIdx+1)%SONGS.length,mPlaying);
+  },false);
+  renderMlist();
+
+  /* ===== 深色同步（已打开/后台的扩展应用） ===== */
+  function syncDark(){
+    var ws=qsAll('appwin');
+    for(var i=0;i<ws.length;i++){
+      var isOpen=ws[i].className.indexOf('open')>=0;
+      ws[i].className=(isOpen?'appwin open':'appwin')+(P.dark?' dk':'');
+    }
+  }
+
   /* 初始应用偏好 */
   applyNav(); applyWall(); applyDark(); applyPct(); renderWidgets();
-
-  /* 载入后校验图标位：若与小组件重叠 → 挪到最近空格 */
-  (function(){
-    var x=parseFloat(slot.style.left), y=parseFloat(slot.style.top);
-    if(isNaN(x)||isNaN(y))return;
-    var g=settleCell(snapGrid(x,y),x,y);
-    if(g[0]!==snapGrid(x,y)[0]||g[1]!==snapGrid(x,y)[1]){
-      placeIcon(g[0],g[1]);
-      setCookie(CK,g[0]+'_'+g[1]);
-    }
-  })();
+  renderIcons();   /* 图标渲染内置小组件避让校验 */
 })();
 </script>
 </body>
