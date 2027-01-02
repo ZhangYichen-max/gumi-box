@@ -5264,8 +5264,11 @@
           var ns=(getNotes()||[]).filter(function(n2){return Date.now()-(n2.tm||0)<6000;});
           if(!ns.length)ns=islNotiItem()?[islNotiItem()]:[];
           for(var qi=0;qi<Math.min(ns.length,3);qi++){
+            var nx2=ns[qi].x||'';
+            if(nx2.length>26)nx2=nx2.slice(0,25)+'…';
             h+='<div class="ixcard" style="border:none;margin-top:4px;padding-top:0">'+
-               '<div class="ixname" style="cursor:default">'+esc(ns[qi].t)+' — '+esc(ns[qi].x)+'</div></div>';
+               '<div class="ixname" style="cursor:default;color:#8fd6ac">'+esc(ns[qi].t)+'</div>'+
+               '<div class="ixname" style="cursor:default">'+esc(nx2)+'</div></div>';
           }
           if(!ns.length)h+='<div class="ixname" style="cursor:default">暂无通知</div>';
         }else if(k==='always'){
@@ -5640,7 +5643,9 @@
       if(k==='stop')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtMS(swMs)+'</b></span>';
       if(k==='noti'){
         var ni3=islNotiItem();
-        return '<span class="statcap">'+IDLD+'<b style="font-weight:600">'+(ni3?ni3.x:'通知')+'</b></span>';
+        var nx=ni3?ni3.x:'通知';
+        if(nx.length>16)nx=nx.slice(0,15)+'…';
+        return '<span class="statcap" style="max-width:230px;overflow:hidden;text-overflow:ellipsis">'+IDLD+'<b style="font-weight:600">'+nx+'</b></span>';
       }
       if(k==='always'){
         return '<span class="statcap" style="padding:6px 13px"><i style="font-style:normal;display:inline-block;width:16px;height:5px;border-radius:99px;background:#fff;opacity:.5"></i></span>';
@@ -5658,7 +5663,7 @@
       else if(l[i]==='stop'){ico+=ISECT;if(!mainTxt)mainTxt=fmtMS(swMs);}
       else if(l[i]==='noti'){
         var ni2=islNotiItem();
-        ico+=IDLD;if(!mainTxt)mainTxt=ni2?ni2.x:'通知';
+        ico+=IDLD;if(!mainTxt){mainTxt=ni2?ni2.x:'通知';if(mainTxt.length>16)mainTxt=mainTxt.slice(0,15)+'…';}
       }
       else if(l[i]==='always'){ico+=IDLD;if(!mainTxt)mainTxt='';}
       else{ico+=IDLD;if(!mainTxt)mainTxt='下载 '+Math.round(installing[l[i].slice(3)]||0)+'%';}
