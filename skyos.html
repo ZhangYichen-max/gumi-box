@@ -6386,9 +6386,8 @@
   })();
   /* ===== 开机动画 ===== */
   function playBoot(cb){
+    /* 首播信任 CSS 自动动画，不再重置（重置会导致字母弹一半重播） */
     var bf=document.getElementById('bootfx');
-    bf.className='';
-    rebfx(bf);
     setTimeout(function(){bf.className='hide';},1750);
     if(cb)cb();
   }
