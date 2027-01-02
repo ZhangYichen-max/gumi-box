@@ -4039,10 +4039,20 @@
     a.unshift({i:'n'+Date.now()+Math.floor(Math.random()*90+10),t:t,x:x,tm:Date.now()});
     if(a.length>30)a.length=30;
     saveNotes(a);
+    if(window.__paintIsland)window.__paintIsland();
   }
   /* ===== 悬浮通知条 ===== */
   var bnT1=null,bnProg=null,installing={};
   function showBanner(t,x,ico,prog,noPush){
+    /* 通知上岛：普通通知（无进度条）经灵动岛展示，不再弹悬浮横幅 */
+    if(!prog&&typeof islNoti==='function'&&islNoti()&&t!=='截屏'){
+      var nn=getNotes()||[];
+      nn.unshift({i:'n'+Date.now()+Math.floor(Math.random()*90+10),t:t,x:x,tm:Date.now()});
+      if(nn.length>30)nn.length=30;
+      saveNotes(nn);
+      if(window.__paintIsland)window.__paintIsland();
+      return;
+    }
     var b=document.getElementById('banner');
     /* 除进度型/显式排除外，全部写入通知中心（cookie 保留） */
     if(!prog&&!noPush)pushNote(t,x||'');
@@ -5250,9 +5260,14 @@
             '<span class="ixb main" data-act="tp">'+(tmrRun?svgPause():svgPlay())+'</span>'+
             '<span class="ixb" data-act="te">'+svgStop()+'</span></div>';
         }else if(k==='noti'){
-          var ni4=islNotiItem();
-          h+=cardHead('','灵动岛通知')+
-            '<div class="ixname" style="cursor:default">'+(ni4?esc(ni4.x):'暂无通知')+'</div>';
+          h+=cardHead('','灵动岛通知');
+          var ns=(getNotes()||[]).filter(function(n2){return Date.now()-(n2.tm||0)<6000;});
+          if(!ns.length)ns=islNotiItem()?[islNotiItem()]:[];
+          for(var qi=0;qi<Math.min(ns.length,3);qi++){
+            h+='<div class="ixcard" style="border:none;margin-top:4px;padding-top:0">'+
+               '<div class="ixname" style="cursor:default">'+esc(ns[qi].t)+' — '+esc(ns[qi].x)+'</div></div>';
+          }
+          if(!ns.length)h+='<div class="ixname" style="cursor:default">暂无通知</div>';
         }else if(k==='always'){
           h+=cardHead('','灵动岛常驻')+
             '<div class="ixname" style="cursor:default">常驻显示中，任务上岛时自动让位</div>';
