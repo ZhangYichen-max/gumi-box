@@ -579,6 +579,11 @@
   .bmk{margin:24px 18px 0}
   .bmk-t{font-size:12px;color:#8a93a3;padding:0 4px 6px;display:block}
   .bmk .row .k{font-size:14.5px}
+  .adsico{width:78px;height:78px;border-radius:19px;margin:0 auto;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;
+    -webkit-box-shadow:0 6px 18px #00000022;box-shadow:0 6px 18px #00000022}
+  .adsico svg{width:46px;height:46px}
   .bdel{width:26px;height:26px;margin-left:6px;border-radius:50%;background:#0000000d;color:#8a93a3;
     font-size:16px;line-height:26px;text-align:center;cursor:pointer}
   .bdel:active{background:#e0483e26;color:#e0483e}
@@ -1865,12 +1870,14 @@
     if(pageStack[pageStack.length-1]===id)return;
     pageStack.push(id);
     curPage=id;
+    map[id].style.zIndex=6+pageStack.length;   /* 栈顶页永远压住下层推页 */
     map[id].className='pg show';pgSettings.className='pg under';
   }
   function hidePage(id){
     var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf};
     if(pageStack[pageStack.length-1]!==id)return;
     map[id].className='pg';
+    map[id].style.zIndex='';
     pageStack.pop();
     if(pageStack.length){
       var t=pageStack[pageStack.length-1];
@@ -2201,6 +2208,8 @@
     var a=getInst(),b=[];
     for(var i=0;i<a.length;i++)if(a[i]!==id)b.push(a[i]);
     saveInst(b); rebuildApps();
+    POS[id]=null; savePos();
+    renderIcons(); renderStore(); renderAppMgr();   /* 卸载即刻反映到桌面/商店/应用管理 */
   }
   /* 桌面/多任务可见应用 = 系统内置 + 已安装第三方 */
   function rebuildApps(){
@@ -2592,6 +2601,7 @@
     },1300);
   }
   document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');renderVm();},false);
+  document.getElementById('rowStorageAbout').addEventListener('click',function(){showPage('pgStorage');},false);
   function renderVm(){
     var V=getJson('skyos_vmem',{on:1});
     var sw=document.getElementById('swVm'),v=document.getElementById('pfVmV');
@@ -2991,7 +3001,7 @@
     document.getElementById('adTitle').innerHTML=it.name;
     document.getElementById('adBody').innerHTML=
       '<div style="text-align:center;padding-top:26px">'+
-      '<div class="sico" style="width:76px;height:76px;border-radius:19px;margin:0 auto;background:'+it.ico+'"><svg viewBox="0 0 24 24" fill="none" style="width:44px;height:44px">'+svg+'</svg></div>'+
+      '<div class="adsico" style="background:'+it.ico+'"><svg viewBox="0 0 24 24" fill="none">'+svg+'</svg></div>'+
       '<div style="font-size:19px;font-weight:700;color:#1c2330;margin-top:12px">'+it.name+'</div>'+
       '<div style="font-size:13px;color:#8a93a3;margin-top:4px">Megpoid Studio</div>'+
       '<div style="margin-top:14px"><span class="getb'+(inst?' done':'')+'" id="adBtn" style="padding:9px 40px">'+(inst?'打开':'获取')+'</span>'+
@@ -3096,6 +3106,14 @@
     function go(u){
       u=(u||inp.value||'').replace(/^\s+|\s+$/g,'');
       if(!u)return;
+      var isUrl=/^https?:\/\//i.test(u)||(u.indexOf('.')>0&&!/[\u4e00-\u9fa5\s]/.test(u));
+      if(!isUrl){
+        /* 汉字/词句/无点号 → 百度搜索 */
+        inp.value=u;
+        st.style.display='none';win.style.display='block';
+        win.src='https://www.baidu.com/s?wd='+encodeURIComponent(u);
+        return;
+      }
       if(!/^https?:\/\//i.test(u))u='https://'+u;
       st.style.display='none';
       win.style.display='block';
