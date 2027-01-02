@@ -586,6 +586,36 @@
   .appwin.dk .creply input{background:#242b36;color:#eef2f6;border-color:#ffffff1a}
   .creply span{margin-left:9px;font-size:14.5px;font-weight:600;color:#2e8b57;cursor:pointer;padding:6px 4px}
   #convPage .bubbles{bottom:52px}
+  /* 关机动画：SkyOS 字样缩小消失 */
+  #shutfx{position:absolute;top:0;left:0;right:0;bottom:0;z-index:9998;background:#000;display:none}
+  #shutfx.show{display:block}
+  .shutword{position:absolute;top:50%;left:0;right:0;margin-top:-30px;text-align:center;
+    font-size:58px;font-weight:700;letter-spacing:4px;color:#e8edf2;
+    -webkit-transform-origin:50% 50%;transform-origin:50% 50%}
+  #shutfx.show .shutword{
+    -webkit-animation:shutshr 1.7s cubic-bezier(.5,.1,.3,1) forwards;
+    animation:shutshr 1.7s cubic-bezier(.5,.1,.3,1) forwards}
+  @-webkit-keyframes shutshr{0%{-webkit-transform:scale(1);opacity:1}
+    100%{-webkit-transform:scale(.1);opacity:0}}
+  @keyframes shutshr{0%{transform:scale(1);opacity:1}
+    100%{transform:scale(.1);opacity:0}}
+  /* 电源菜单（长按锁屏键） */
+  #pmenu{position:absolute;top:0;left:0;right:0;bottom:0;z-index:120;display:none;
+    background:#00000066}
+  #pmenu.show{display:block}
+  .pmbox{position:absolute;left:22px;right:22px;bottom:96px;background:#fff;border-radius:22px;overflow:hidden;
+    -webkit-box-shadow:0 10px 40px #00000040;box-shadow:0 10px 40px #00000040}
+  .pmrow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:17px 22px;cursor:pointer}
+  .pmrow + .pmrow{border-top:1px solid #0000000f}
+  .pmrow svg{width:22px;height:22px;margin-right:14px}
+  .pmrow span{font-size:16px;color:#1c2330}
+  .pmrow span.red{color:#e0483e}
+  .pmrow:active{background:#00000008}
+  .pmcancel{position:absolute;left:22px;right:22px;bottom:26px;background:#fff;border-radius:22px;
+    text-align:center;padding:17px;font-size:16px;color:#2e8b57;cursor:pointer}
+  #app.dk .pmbox,#app.dk .pmcancel{background:#1a2029}
+  #app.dk .pmrow span{color:#eef2f6}
   /* 开机动画：纯 SkyOS 字母秀 */
   #bootfx{position:absolute;top:0;left:0;right:0;bottom:0;z-index:9999;background:#000;
     overflow:hidden;opacity:1;-webkit-transition:opacity .5s ease;transition:opacity .5s ease}
@@ -616,6 +646,51 @@
     100%{opacity:0;background-position:-40% 0}}
   @keyframes bfxsweep{0%{opacity:0;background-position:120% 0}25%{opacity:1}
     100%{opacity:0;background-position:-40% 0}}
+  /* 电话 */
+  .navact{position:absolute;right:18px;top:14px;font-size:14.5px;color:#2e8b57;cursor:pointer}
+  .phdial{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;
+    -webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:flex-end;justify-content:flex-end;
+    padding:0 26px 22px;-webkit-box-sizing:border-box;box-sizing:border-box}
+  .phnum{min-height:52px;text-align:center;font-size:34px;font-weight:300;color:#1c2330;
+    letter-spacing:1px;padding:0 0 18px;word-break:break-all}
+  .appwin.dk .phnum{color:#eef2f6}
+  .phgrid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .phkey{width:33.33%;height:66px;-webkit-box-sizing:border-box;box-sizing:border-box;padding:7px;cursor:pointer}
+  .phkey i{display:block;height:100%;border-radius:50%;background:#0000000a;font-style:normal;
+    font-size:26px;color:#1c2330;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center}
+  .appwin.dk .phkey i{background:#ffffff0f;color:#eef2f6}
+  .phkey:active i{background:#00000018}
+  .phkey .sub{display:block;font-size:9px;color:#8a93a3;text-align:center;margin-top:1px}
+  .phcallrow{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin-top:10px}
+  .phcallbtn{width:66px;height:66px;border-radius:50%;background:#2e9d5f;cursor:pointer;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+    -webkit-box-shadow:0 6px 16px #2e9d5f55;box-shadow:0 6px 16px #2e9d5f55}
+  .phcallbtn:active{background:#25824e}
+  .phcallbtn svg{width:28px;height:28px}
+  .phincall{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,#101820,#0a0e14);
+    display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
+    -webkit-align-items:center;align-items:center;padding-top:90px}
+  .phactname{font-size:16px;color:#9aa5b1;letter-spacing:1px}
+  .phactnum{font-size:38px;font-weight:300;color:#eef2f6;margin-top:14px;letter-spacing:1px}
+  .phacttimer{font-size:15px;color:#5f6a76;margin-top:10px}
+  .phhang{width:70px;height:70px;border-radius:50%;background:#e0483e;cursor:pointer;margin-top:auto;margin-bottom:70px;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+    -webkit-box-shadow:0 6px 18px #e0483e66;box-shadow:0 6px 18px #e0483e66}
+  .phhang:active{background:#b53028}
+  .phhang svg{width:28px;height:28px}
+  /* 通讯录 */
+  .ctrow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:13px 22px;cursor:pointer}
+  .ctrow + .ctrow{border-top:1px solid #0000000a}
+  .ctav{width:44px;height:44px;border-radius:50%;-webkit-flex-shrink:0;flex-shrink:0;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+    color:#fff;font-size:17px}
+  .ctmain{margin-left:14px}
+  .ctmain b{display:block;font-size:15px;color:#1c2330;font-weight:600}
+  .appwin.dk .ctmain b{color:#eef2f6}
+  .ctmain span{display:block;font-size:12.5px;color:#8a93a3;margin-top:2px}
+  .ctempty{text-align:center;color:#8a93a3;font-size:13.5px;padding:60px 0}
   /* 计算器 */
   .cwrap{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;
     -webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:flex-end;justify-content:flex-end;
@@ -898,7 +973,7 @@
               <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/><path d="M20.5 3.5v4h-4" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="ct">检查更新</div>
-            <span class="v" style="margin-right:4px">2.0.0</span>
+            <span class="v" style="margin-right:4px">2.1.0</span>
             <div class="chev"></div>
           </div>
           <div class="cell" id="cellLock">
@@ -920,7 +995,7 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="1.8"/><path d="M12 10.5v6" class="acc-s" stroke="#2e8b57" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" class="acc-f" fill="#2e8b57"/></svg>
             </div>
             <div class="ct">关于手机</div>
-            <span class="sub2">SkyOS 2.0.0</span>
+            <span class="sub2">SkyOS 2.1.0</span>
             <div class="chev"></div>
           </div>
         </div>
@@ -935,20 +1010,6 @@
         </div>
         <div class="pbody">
         <div class="list">
-          <div class="cell" id="cellReboot">
-            <div class="cico" style="background:#3478f61a">
-              <svg viewBox="0 0 24 24"><path d="M12 4v8" stroke="#3478f6" stroke-width="2" stroke-linecap="round"/><path d="M6.2 8.2a8 8 0 1 1-1.5 4.6" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/></svg>
-            </div>
-            <div class="ct">重新启动</div>
-            <div class="chev"></div>
-          </div>
-          <div class="cell" id="cellPower">
-            <div class="cico" style="background:#8a93a31a">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="none" stroke="#8a93a3" stroke-width="1.9"/><path d="M12 3.6v6" stroke="#8a93a3" stroke-width="2.2" stroke-linecap="round"/></svg>
-            </div>
-            <div class="ct red">关机</div>
-            <div class="chev"></div>
-          </div>
           <div class="cell" id="cellReset">
             <div class="cico" style="background:#e0483e1a">
               <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-6.7 3" fill="none" stroke="#e0483e" stroke-width="1.9" stroke-linecap="round"/><path d="M5 3v4h4" fill="none" stroke="#e0483e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1194,7 +1255,7 @@
           <div class="uplogo">
             <img src="skyos_logo.png" alt="SkyOS"/>
           </div>
-          <div class="upver">SkyOS 2.0.0</div>
+          <div class="upver">SkyOS 2.1.0</div>
           <div class="upstate" id="upState">已是最新版本</div>
           <div style="padding:26px 40px 8px">
             <span class="getb" id="upGo" style="display:inline-block;padding:12px 46px;font-size:15.5px">检查更新</span>
@@ -1238,7 +1299,7 @@
           <div class="brandRow"><img src="skyos_logo.png" alt="SkyOS"><span>SkyOS</span></div>
           <div class="osSub">轻快 · 纯粹 · 安全</div>
           <div class="verBig">2.0<i>.0</i></div>
-          <div class="verLbl">VERSION 2.0.0 · 正式版</div>
+          <div class="verLbl">VERSION 2.1.0 · 正式版</div>
         </div>
         <div class="sec">设备信息</div>
         <div class="grp">
@@ -1246,12 +1307,7 @@
           <div class="row"><span class="k">处理器</span><span class="v">Megpoid 2000S</span></div>
           <div class="row navopt" id="rowStorageAbout"><span class="k">存储组合</span><span class="v">16GB+512GB</span><span class="chev"></span></div>
           <div class="row"><span class="k">电池容量</span><span class="v">6000mAh</span></div>
-          <div class="row"><span class="k">版本</span><span class="v">SkyOS 2.0.0</span></div>
-        </div>
-        <div class="grp">
-          <div class="row navopt" id="cellStorage">
-            <span class="k">存储空间管理</span><span class="v">86GB/512GB</span><span class="chev"></span>
-          </div>
+          <div class="row"><span class="k">版本</span><span class="v">SkyOS 2.1.0</span></div>
         </div>
         <div class="hint">设备信息仅供查看。</div>
         </div>
@@ -1274,7 +1330,7 @@
           <div class="avo" style="background:#2f7cf6">S</div>
           <div class="cmain">
             <div class="cname">SkyOS 团队</div>
-            <div class="cprev">欢迎使用 SkyOS 2.0.0！本次更新带来…</div>
+            <div class="cprev">欢迎使用 SkyOS 2.1.0！本次更新带来…</div>
           </div>
           <span class="ctime">昨天</span>
         </div>
@@ -1325,6 +1381,39 @@
     </div>
 
     <!-- 应用商店 App -->
+    <div class="appwin" id="app_contacts">
+      <div class="nav"><h1>通讯录</h1><span class="navact" id="ctAdd">＋ 添加</span></div>
+      <div class="pbody" id="ctBody"></div>
+      <div class="pgx" id="ctEditPage">
+        <div class="nav">
+          <span class="back" id="ctEditBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1 id="ctEditTitle">新建联系人</h1>
+        </div>
+        <div class="pbody">
+          <div class="grp">
+            <div class="row"><span class="k">姓名</span><input id="ctName" type="text" placeholder="联系人姓名" class="acin" maxlength="12" style="width:150px"/></div>
+            <div class="row"><span class="k">号码</span><input id="ctTel" type="tel" placeholder="11 位手机号" class="acin" maxlength="12" style="width:150px"/></div>
+          </div>
+          <div style="padding:18px 40px 8px;text-align:center"><span class="getb" id="ctSave" style="display:inline-block;padding:11px 52px;font-size:15px">保存</span></div>
+          <div style="padding:0 40px;text-align:center"><span id="ctDel" style="color:#e0483e;font-size:13.5px;cursor:pointer">删除联系人</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="appwin" id="app_phone">
+      <div class="phdial" id="phDial">
+        <div class="phnum" id="phNum">&nbsp;</div>
+        <div class="phgrid" id="phGrid"></div>
+        <div class="phcallrow">
+          <div class="phcallbtn" id="phCallBtn"><svg viewBox="0 0 24 24"><path d="M6.8 3.8c.6-.6 1.6-.5 2.1.2l1.7 2.4c.4.6.3 1.4-.2 1.9l-1 1a12.6 12.6 0 0 0 5.3 5.3l1-1c.5-.5 1.3-.6 1.9-.2l2.4 1.7c.7.5.8 1.5.2 2.1l-1.5 1.5c-.6.6-1.5.9-2.3.7-2.4-.6-4.8-1.9-6.9-4s-3.4-4.5-4-6.9c-.2-.8.1-1.7.7-2.3l1.6-1.4z" fill="#fff"/></svg></div>
+        </div>
+      </div>
+      <div class="phincall" id="phActive" style="display:none">
+        <div class="phactname" id="phActName">正在呼叫…</div>
+        <div class="phactnum" id="phActNum"></div>
+        <div class="phacttimer" id="phActTimer"></div>
+        <div class="phhang" id="phHang"><svg viewBox="0 0 24 24"><path d="M6.8 3.8c.6-.6 1.6-.5 2.1.2l1.7 2.4c.4.6.3 1.4-.2 1.9l-1 1a12.6 12.6 0 0 0 5.3 5.3l1-1c.5-.5 1.3-.6 1.9-.2l2.4 1.7c.7.5.8 1.5.2 2.1l-1.5 1.5c-.6.6-1.5.9-2.3.7-2.4-.6-4.8-1.9-6.9-4s-3.4-4.5-4-6.9c-.2-.8.1-1.7.7-2.3l1.6-1.4z" fill="#fff" transform="rotate(135 12 12)"/></svg></div>
+      </div>
+    </div>
     <div class="appwin" id="app_calc">
       <div class="cwrap">
         <div class="cscr" id="cScr">0</div>
@@ -1479,6 +1568,18 @@
       <div class="navbtn" id="nbMt"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4"/></svg></div>
     </div>
 
+    <div id="shutfx"><span class="shutword">SkyOS</span></div>
+    <div id="pmenu">
+      <div class="pmbox">
+        <div class="pmrow" id="pmReboot">
+          <svg viewBox="0 0 24 24"><path d="M12 4.5v7.5" stroke="#3478f6" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6.6 8.4a7 7 0 1 1-1.4 4.3" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <span>重新启动</span></div>
+        <div class="pmrow" id="pmPower">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="13.2" r="6.8" fill="none" stroke="#e0483e" stroke-width="1.9"/><path d="M12 3.8v6" stroke="#e0483e" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="red">关机</span></div>
+      </div>
+      <div class="pmcancel" id="pmCancel">取消</div>
+    </div>
     <div id="bootfx">
       <div class="bfxword"><span>S</span><span>k</span><span>y</span><span>O</span><span>S</span></div>
       <div class="bfxglow"></div>
@@ -1486,7 +1587,7 @@
   </div>
 </div>
 <script>
-/* SkyOS 2.0.0 — 纯 ES5，兼容老内核 webview */
+/* SkyOS 2.1.0 — 纯 ES5，兼容老内核 webview */
 (function(){
   var app=document.getElementById('app');
   var launcher=document.getElementById('launcher');
@@ -2109,6 +2210,7 @@
   },false);
   /* 虚拟按键功能 */
   document.getElementById('nbBack').addEventListener('click',function(){
+    if(inCall)return;
     if(lpHold)return;
     if(ncOpen){ closeNcenter(); return; }
     if(animating)return;
@@ -2120,10 +2222,12 @@
     if(inApp)goHome();
   },false);
   document.getElementById('nbHome').addEventListener('click',function(){
+    if(inCall)return;
     if(ncOpen){ closeNcenter(); return; }
     if(inApp&&!animating)goHome();
   },false);
   document.getElementById('nbMt').addEventListener('click',function(){
+    if(inCall)return;
     if(lpHold)return;
     if(mtMode){ exitMtask(); return; }
     if(animating)return;
@@ -2360,6 +2464,10 @@
 
   /* ===== 桌面图标系统：多 App 注册 + 双页 + Cookie 存位 ===== */
   var BASEAPPS=[
+    {id:'phone',name:'电话',bg:'linear-gradient(145deg,#2e9d5f,#1f7a47)',
+     svg:'<path d="M6.8 3.8c.6-.6 1.6-.5 2.1.2l1.7 2.4c.4.6.3 1.4-.2 1.9l-1 1a12.6 12.6 0 0 0 5.3 5.3l1-1c.5-.5 1.3-.6 1.9-.2l2.4 1.7c.7.5.8 1.5.2 2.1l-1.5 1.5c-.6.6-1.5.9-2.3.7-2.4-.6-4.8-1.9-6.9-4s-3.4-4.5-4-6.9c-.2-.8.1-1.7.7-2.3l1.6-1.4z" fill="#fff"/>'},
+    {id:'contacts',name:'通讯录',bg:'linear-gradient(145deg,#5b8def,#3b64c9)',
+     svg:'<circle cx="12" cy="8.6" r="3.6" fill="#fff"/><path d="M5.4 19.2c1-3.2 3.6-4.8 6.6-4.8s5.6 1.6 6.6 4.8" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/>'},
     {id:'settings',name:'设置',bg:'linear-gradient(145deg,#f4f7fa,#dfe6ee)',
      svg:'<circle cx="12" cy="12" r="3.2" fill="#5b6675"/><path d="M12 2.6l1.1 2.6a7.4 7.4 0 0 1 1.9.8l2.7-.8 1.9 1.9-.8 2.7c.4.6.6 1.2.8 1.9l2.6 1.1v2.4l-2.6 1.1a7.4 7.4 0 0 1-.8 1.9l.8 2.7-1.9 1.9-2.7-.8a7.4 7.4 0 0 1-1.9.8L12 21.4l-1.1-2.6a7.4 7.4 0 0 1-1.9-.8l-2.7.8-1.9-1.9.8-2.7a7.4 7.4 0 0 1-.8-1.9L1.8 12v-2.4l2.6-1.1c.2-.7.4-1.3.8-1.9L4.4 3.9l1.9-1.9 2.7.8a7.4 7.4 0 0 1 1.9-.8L12 2.6z" stroke="#5b6675" stroke-width="1.7" fill="none" stroke-linejoin="round"/>'},
     {id:'msg',name:'信息',bg:'#34a853',
@@ -2761,6 +2869,8 @@
     }
     else if(wasInApp){ el.style.webkitTransform=''; el.style.transform=''; el.style.opacity=''; }
   }
+  var _tsOrig=ts;
+  ts=function(e){if(inCall)return;_tsOrig(e);};
   homebar.addEventListener('touchstart',ts,false);
   homebar.addEventListener('touchmove',tm,false);
   homebar.addEventListener('touchend',te,false);
@@ -2802,7 +2912,7 @@
       updBusy=false;
       go.innerHTML='检查更新';
       st.innerHTML='已是最新版本';
-      showBanner('检查更新','当前已是最新版本（SkyOS 2.0.0）','#3478f6',false);
+      showBanner('检查更新','当前已是最新版本（SkyOS 2.1.0）','#3478f6',false);
     },1300);
   }
   document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');renderVm();},false);
@@ -2878,27 +2988,72 @@
   bindNavLP(document.getElementById('nbMt'),'mt');
   bindNavLP(document.getElementById('nbBack'),'bk');
 
-  /* ===== 重启 / 关机 ===== */
-  document.getElementById('cellReboot').addEventListener('click',function(){
+  /* ===== 电源菜单：长按桌面锁屏键 ===== */
+  var pwpwdOn=function(){return getCookie('skyos_pwpwd')!=='0';};   /* 关机是否需要密码，默认要 */
+  var pmenu=document.getElementById('pmenu');
+  var pmenuArmedAt=0;
+  function closePmenu(){pmenu.className='';}
+  function openPmenu(){
+    if(typeof mtMode!=='undefined'&&mtMode)exitMtask();
+    pmenu.className='show';
+    pmenuArmedAt=Date.now()+600;   /* 吸收长按松手时的合成 click */
+  }
+  pmenu.addEventListener('touchstart',function(e){
+    if(e.target===pmenu&&Date.now()>=pmenuArmedAt)closePmenu();
+  },false);
+  pmenu.addEventListener('click',function(e){
+    if(e.target===pmenu&&Date.now()>=pmenuArmedAt)closePmenu();
+  },false);
+  document.getElementById('pmCancel').addEventListener('click',closePmenu,false);
+  function doReboot(){
+    closePmenu();
     if(typeof inApp!=='undefined'&&inApp)goHome();
     var bf=document.getElementById('bootfx');
     bf.className='';rebfx(bf);
     setTimeout(function(){location.reload();},2300);
+  }
+  function doShutdown(){
+    closePmenu();
+    if(typeof pageStack!=='undefined'&&pageStack.length)goHome();
+    document.getElementById('shutfx').className='show';
+    setTimeout(function(){
+      document.getElementById('phone').style.opacity='0';
+      setTimeout(function(){location.href='https://zhangyichen.asia/';},600);
+    },1800);
+  }
+  document.getElementById('pmReboot').addEventListener('click',function(){
+    if(Date.now()<pmenuArmedAt)return;
+    doReboot();
   },false);
-  document.getElementById('cellPower').addEventListener('click',function(){
-    verifyPwd('输入锁屏密码以关机',function(){
-      var bf=document.getElementById('bootfx');
-      bf.className='';
-      bf.querySelector('.bfxword').innerHTML='<span>正</span><span>在</span><span>关</span><span>机</span><span>…</span>';
-      bf.querySelector('.bfxglow').style.display='none';
-      rebfx(bf);
-      if(typeof pageStack!=='undefined'&&pageStack.length)goHome();
-      setTimeout(function(){
-        document.getElementById('phone').style.opacity='0';
-        setTimeout(function(){location.href='https://zhangyichen.asia/';},600);
-      },1500);
-    });
+  document.getElementById('pmPower').addEventListener('click',function(){
+    if(Date.now()<pmenuArmedAt)return;
+    closePmenu();
+    if(pwpwdOn()&&getPwd()){
+      verifyPwd('输入锁屏密码以关机',doShutdown);
+    }else{
+      doShutdown();
+    }
   },false);
+  var fabHold=false;
+  (function(){
+    var fab=document.getElementById('lockFab'),t=null,fired=false;
+    if(!fab)return;
+    fab.addEventListener('touchstart',function(){
+      fired=false;
+      t=setTimeout(function(){fired=true;
+        if(navigator.vibrate)navigator.vibrate(18);
+        openPmenu();
+      },650);
+    },false);
+    function cancel(){if(t){clearTimeout(t);t=null;}}
+    fab.addEventListener('touchmove',cancel,false);
+    fab.addEventListener('touchend',function(){
+      cancel();
+      if(fired){fired=false;fabHold=true;pmenuArmedAt=Date.now()+600;
+        setTimeout(function(){fabHold=false;},400);}
+    },false);
+    fab.addEventListener('touchcancel',cancel,false);
+  })();
   /* 电量耗尽自动重启 */
   (function(){
     var t=setInterval(function(){
@@ -3229,7 +3384,7 @@
       ['out','懂，我回去改。ECHO 的翻配也排上日程了'],
       ['in','来了来了，搞完第一时间给我！']]},
     team:{name:'SkyOS 团队',msgs:[
-      ['in','欢迎使用 SkyOS 2.0.0！本次更新：全新桌面翻页、信息与音乐应用、更流畅的开合动画。'],
+      ['in','欢迎使用 SkyOS 2.1.0！本次更新：全新桌面翻页、信息与音乐应用、更流畅的开合动画。'],
       ['in','如需帮助，可在「设置 › 关于手机」检查系统更新。']]},
     note:{name:'Crusher-P',msgs:[
       ['in','The ECHO remix sounds great!'],
@@ -3466,6 +3621,7 @@
   }
   function openNcenter(){
     if(ncOpen)return;
+    if(inCall)return;   /* 通话中锁定通知中心 */
     ncOpen=true;
     var nc=document.getElementById('ncenter');
     renderNcenter();
@@ -3687,6 +3843,151 @@
     updateHomebar();
   }
   renderStore();
+
+  /* ===== 电话 App ===== */
+  var inCall=false,callT=null,callSec=0;
+  function callLockGuard(){return inCall;}
+  var PHKEYS=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],
+    ['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']];
+  (function(){
+    var num=document.getElementById('phNum'),grid=document.getElementById('phGrid');
+    var h='',i;
+    for(i=0;i<PHKEYS.length;i++)h+='<div class="phkey" data-k="'+PHKEYS[i][0]+'"><i>'+PHKEYS[i][0]+(PHKEYS[i][1]?'<span class="sub">'+PHKEYS[i][1]+'</span>':'')+'</i></div>';
+    grid.innerHTML=h;
+    grid.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==grid){if(t.getAttribute&&t.getAttribute('data-k')){key(t.getAttribute('data-k'));return;}t=t.parentNode;}
+    },false);
+    function key(k){
+      if(inCall)return;
+      var v=(num.innerHTML==='&nbsp;'?'':num.innerHTML);
+      if(v.length>=13)return;
+      num.innerHTML=v+k;
+    }
+    /* 长按 0 输 +（简化：0 键就是 0+，不额外处理长按） */
+    function fmtT(sec){
+      var m=Math.floor(sec/60),ss=sec%60;
+      return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;
+    }
+    function startCall(number,name){
+      var n=(number||num.innerHTML||'').replace(/[^0-9+*#]/g,'');
+      if(!n)return;
+      inCall=true;callSec=0;
+      if(typeof updateHomebar==='function')updateHomebar();
+      document.getElementById('phDial').style.display='none';
+      var act=document.getElementById('phActive');
+      act.style.display='';
+      document.getElementById('phActName').innerHTML=name?('正在呼叫 '+name+'…'):'正在呼叫…';
+      document.getElementById('phActNum').innerHTML=n;
+      document.getElementById('phActTimer').innerHTML='';
+      setTimeout(function(){
+        if(!inCall)return;
+        document.getElementById('phActName').innerHTML='通话中';
+        callT=setInterval(function(){
+          callSec++;
+          var t=document.getElementById('phActTimer');
+          if(t)t.innerHTML=fmtT(callSec);
+        },1000);
+      },2200);
+      if(navigator.vibrate)navigator.vibrate(24);
+    }
+    function endCall(){
+      inCall=false;
+      if(callT){clearInterval(callT);callT=null;}
+      callSec=0;
+      if(typeof updateHomebar==='function')updateHomebar();
+      document.getElementById('phActive').style.display='none';
+      document.getElementById('phDial').style.display='';
+      var nn=document.getElementById('phNum');
+      nn.innerHTML='&nbsp;';
+      if(navigator.vibrate)navigator.vibrate(18);
+    }
+    document.getElementById('phCallBtn').addEventListener('click',function(){startCall();},false);
+    document.getElementById('phHang').addEventListener('click',endCall,false);
+    /* 供通讯录呼叫 */
+    window.__skyDial=function(number,name){
+      if(typeof openExtra==='function')openExtra('phone');
+      setTimeout(function(){startCall(number,name);},350);
+    };
+  })();
+
+  /* ===== 通讯录 App ===== */
+  var CTK='skyos_contacts';
+  function getCts(){
+    var v=getCookie(CTK);
+    if(!v)return [];
+    try{var a=JSON.parse(decodeURIComponent(v));return (a instanceof Array)?a:[];}catch(e){return[];}
+  }
+  function saveCts(a){setCookie(CTK,encodeURIComponent(JSON.stringify(a)));}
+  var ctEditIdx=-1;
+  function renderCts(){
+    var a=getCts(),h='',i;
+    if(!a.length)h='<div class="ctempty">暂无联系人<br/>点右上角「＋ 添加」新建</div>';
+    for(i=0;i<a.length;i++){
+      h+='<div class="ctrow" data-i="'+i+'">'+
+        '<div class="ctav" style="background:'+(a[i].c||'#5b8def')+'">'+esc((a[i].n||'?').charAt(0))+'</div>'+
+        '<div class="ctmain"><b>'+esc(a[i].n)+'</b><span>'+esc(a[i].p)+'</span></div></div>';
+    }
+    document.getElementById('ctBody').innerHTML=h;
+    var rows=document.querySelectorAll('#ctBody .ctrow');
+    for(i=0;i<rows.length;i++)(function(el){
+      el.addEventListener('click',function(){
+        ctEditIdx=parseInt(el.getAttribute('data-i'),10);
+        openCtEdit();
+      },false);
+    })(rows[i]);
+  }
+  function openCtEdit(){
+    var a=getCts(),isNew=(ctEditIdx<0||!a[ctEditIdx]);
+    document.getElementById('ctEditTitle').innerHTML=isNew?'新建联系人':'编辑联系人';
+    document.getElementById('ctName').value=isNew?'':(a[ctEditIdx].n||'');
+    document.getElementById('ctTel').value=isNew?'':(a[ctEditIdx].p||'');
+    document.getElementById('ctDel').style.display=isNew?'none':'';
+    var ins=document.getElementById('ctEditPage').querySelectorAll('.acin');
+    for(var i=0;i<ins.length;i++)ins[i].style.background='transparent';
+    document.getElementById('ctEditPage').className='pgx show';
+  }
+  document.getElementById('ctAdd').addEventListener('click',function(){ctEditIdx=-1;openCtEdit();},false);
+  document.getElementById('ctEditBack').addEventListener('click',function(){
+    document.getElementById('ctEditPage').className='pgx';
+  },false);
+  document.getElementById('ctSave').addEventListener('click',function(){
+    var n=document.getElementById('ctName').value.replace(/^\s+|\s+$/g,'');
+    var p=document.getElementById('ctTel').value.replace(/\D/g,'');
+    if(!n){showBanner('通讯录','请输入姓名','#e0483e',false);return;}
+    if(!p){showBanner('通讯录','请输入号码','#e0483e',false);return;}
+    var a=getCts();
+    if(ctEditIdx<0||!a[ctEditIdx]){a.push({n:n,p:p,c:['#5b8def','#2e9d5f','#e0893e','#7c5cff','#e05a78'][a.length%5]});ctEditIdx=a.length-1;}
+    else{a[ctEditIdx].n=n;a[ctEditIdx].p=p;}
+    saveCts(a);
+    document.getElementById('ctEditPage').className='pgx';
+    renderCts();
+    showBanner('通讯录','已保存「'+n+'」','#2e8b57',false);
+  },false);
+  document.getElementById('ctDel').addEventListener('click',function(){
+    var a=getCts(),nm=a[ctEditIdx]?a[ctEditIdx].n:'';
+    a.splice(ctEditIdx,1);saveCts(a);ctEditIdx=-1;
+    document.getElementById('ctEditPage').className='pgx';
+    renderCts();
+    showBanner('通讯录','已删除「'+nm+'」','#8a93a3',false);
+  },false);
+  renderCts();
+  /* 通讯录详情里的呼叫：编辑页内加"呼叫"行（保存按钮下） */
+  (function(){
+    var cv=document.createElement('div');
+    cv.style.cssText='padding:14px 40px;text-align:center';
+    cv.innerHTML='<span class="getb" id="ctCall2" style="display:inline-block;padding:11px 52px;font-size:15px;background:#2e9d5f">呼叫</span>';
+    var del=document.getElementById('ctDel');
+    del.parentNode.insertBefore(cv,del);
+    document.getElementById('ctCall2').addEventListener('click',function(){
+      var a=getCts();
+      if(ctEditIdx<0||!a[ctEditIdx]){showBanner('通讯录','请先保存联系人','#e0483e',false);return;}
+      var c=a[ctEditIdx];
+      document.getElementById('ctEditPage').className='pgx';
+      window.__skyDial(c.p,c.n);
+    },false);
+  })();
+  renderCts();
 
   /* ===== 计算器 App ===== */
   (function(){
@@ -4078,6 +4379,7 @@
     }
   })();
   document.getElementById('lockFab').addEventListener('click',function(){
+    if(fabHold)return;
     /* 未设密码也可锁屏（上滑即解）；给个引导提示 */
     if(!getPwd())showBanner('锁屏','尚未设置密码，可在「设置 › 锁屏密码」中设置','#2e8b57',false);
     lockNow();
@@ -4142,7 +4444,26 @@
         (has?
         '<div class="row" id="lkChange" style="cursor:pointer"><span class="k">修改密码</span><span class="chev"></span></div>'+
         '<div class="row" id="lkOff" style="cursor:pointer"><span class="k red">关闭密码</span></div>':
-        '<div class="row" id="lkNew" style="cursor:pointer"><span class="k">设置密码</span><span class="chev"></span></div>');
+        '<div class="row" id="lkNew" style="cursor:pointer"><span class="k">设置密码</span><span class="chev"></span></div>')+
+        '<div class="row"><span class="k">关机需要密码</span><span class="sw'+(pwpwdOn()?' on':'')+'" id="swPwPwd"><b></b></span></div>';
+      var spp=document.getElementById('swPwPwd');
+      if(spp){
+        spp.addEventListener('click',function(e){
+          e.stopPropagation();
+          var on=pwpwdOn();
+          if(on){   /* 关闭需验证 */
+            if(!getPwd()){setCookie('skyos_pwpwd','0');renderLockSet();
+              showBanner('设置','关机将不再需要密码','#8a93a3',false);return;}
+            verifyPwd('输入锁屏密码以关闭该保护',function(){
+              setCookie('skyos_pwpwd','0');renderLockSet();
+              showBanner('设置','关机将不再需要密码','#8a93a3',false);
+            });
+          }else{
+            setCookie('skyos_pwpwd','1');renderLockSet();
+            showBanner('设置','关机需要密码已开启','#2e8b57',false);
+          }
+        },false);
+      }
       if(has){
         document.getElementById('lkChange').addEventListener('click',function(){
           verifyPwd('输入当前密码以修改',function(){startLsCfg('new');});
@@ -4388,7 +4709,7 @@
 
   /* 首次使用：欢迎通知 */
   if(getNotes()===null){
-    pushNote('SkyOS 团队','欢迎使用 SkyOS 2.0.0！桌面翻页、通知中心与多任务已就绪。');
+    pushNote('SkyOS 团队','欢迎使用 SkyOS 2.1.0！桌面翻页、通知中心与多任务已就绪。');
     pushNote('音乐','《散步》已加入播放列表，去听听吧。');
   }
   /* 版本 cookie：版本变更时推送"已更新到最新版本"（boot 尾，通知系统已就绪） */
