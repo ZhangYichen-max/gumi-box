@@ -966,10 +966,21 @@
             </div>
             <div class="row"><span class="k">运行频率</span><span class="v" id="pfFreq">--GHz</span></div>
           </div>
+          <div class="sec">GPU</div>
+          <div class="grp">
+            <div class="row"><span class="k">核心</span><span class="v" style="font-size:13px">Mali-G725 MP24</span></div>
+            <div class="row"><span class="k">频率</span><span class="v">980MHz</span></div>
+            <div class="row"><span class="k">GPU 占用</span><span class="v" id="pfGpu">--%</span></div>
+            <div style="padding:4px 22px 10px">
+              <div style="height:12px;border-radius:99px;background:#00000012;overflow:hidden">
+                <i id="pfGpuBar" style="display:block;height:100%;width:0%;border-radius:99px;background:#7c5cff"></i>
+              </div>
+            </div>
+          </div>
           <div class="sec">内存</div>
           <div class="grp">
             <div class="row"><span class="k">总容量</span><span class="v">16GB</span></div>
-            <div class="row"><span class="k">虚拟内存</span><span class="v">10GB</span></div>
+            <div class="row"><span class="k">虚拟内存 <span class="v" id="pfVmV" style="font-size:13px;margin-left:4px">10GB</span></span><span class="sw on" id="swVm" style="display:inline-block;vertical-align:middle"></span></div>
             <div class="row"><span class="k">已用</span><span class="v" id="pfMem">--</span></div>
             <div style="padding:4px 22px 10px">
               <div style="height:12px;border-radius:99px;background:#00000012;overflow:hidden">
@@ -1495,10 +1506,14 @@
       arc.setAttribute('stroke-dashoffset',(94.2*(1-p/100)).toFixed(1));
       pc.innerHTML=p+'%';
       if(tt<1){setTimeout(t,60);return;}
-      var mb=280+Math.floor(Math.random()*520);
+      /* 真清理：清掉后台卡片，释放量按实际后台数计算 */
+      var nb=bgList.length;
+      bgList.length=0;
+      renderMcards();
+      var mb=nb*380+120+Math.floor(Math.random()*160);
       pc.innerHTML='';
-      msg.innerHTML='加速完成，已释放 '+mb+' MB 内存';
-      go.innerHTML='再次加速';go.style.display='';
+      msg.innerHTML=nb?('清理完成，已关闭 '+nb+' 个后台应用，释放 '+mb+' MB'):'后台已是空的，释放了 '+mb+' MB 缓存';
+      go.innerHTML='再次清理';go.style.display='';
       boostBusy=false;
     })();
   }
@@ -1840,7 +1855,7 @@
     map[id].className='pg show';pgSettings.className='pg under';
   }
   function hidePage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf};
     if(pageStack[pageStack.length-1]!==id)return;
     map[id].className='pg';
     pageStack.pop();
@@ -2563,14 +2578,27 @@
       showBanner('检查更新','当前已是最新版本（SkyOS 1.1.0）','#3478f6',false);
     },1300);
   }
-  document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');},false);
+  document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');renderVm();},false);
+  function renderVm(){
+    var V=getJson('skyos_vmem',{on:1});
+    var sw=document.getElementById('swVm'),v=document.getElementById('pfVmV');
+    sw.className='sw'+(V.on?' on':'');paintSw(sw);
+    v.innerHTML=V.on?'10GB':'已关闭';v.style.color=V.on?'':'#8a93a3';
+  }
+  document.getElementById('swVm').addEventListener('click',function(e){
+    e.stopPropagation();
+    var V=getJson('skyos_vmem',{on:1});
+    V.on=V.on?0:1;setJson('skyos_vmem',V);renderVm();
+    showBanner('性能','虚拟内存已'+(V.on?'开启（10GB）':'关闭'),'#7c5cff',false);
+  },false);
   var perfBgN=-1;
   setInterval(function(){
     if(curPage!=='pgPerf')return;
-    var n=bgList.length+(inApp?1:0);
-    if(n===perfBgN&&document.getElementById('pfCpu').innerText.indexOf('%')>0&&Math.random()>0.35)return;
+    var n=bgList.length;   /* 纯后台卡片数：空载 1% */
+    if(n===perfBgN&&document.getElementById('pfCpu').innerText.indexOf('%')>0&&Math.random()>0.9)return;
     perfBgN=n;
-    var cpu=Math.min(93,9+n*14+Math.round(Math.random()*9));
+    /* 空载 1%；2 开 ≤20%；3 开 ≤45%；5 开 ≤68% —— 8.0·n^1.28 曲线 */
+    var cpu=Math.round(Math.max(1,8.0*Math.pow(n,1.28)+(n?Math.random()*4-2:0)));
     var mem=(4.2+n*1.2+(Math.random()*0.5));
     var freq=(1.9+cpu*0.016+Math.random()*0.12).toFixed(2);
     var c=document.getElementById('pfCpu');
@@ -2581,7 +2609,14 @@
     document.getElementById('pfFreq').innerHTML=freq+'GHz';
     document.getElementById('pfMem').innerHTML=mem.toFixed(1)+' GB / 16GB';
     document.getElementById('pfMemBar').style.width=Math.round(mem/16*100)+'%';
-    document.getElementById('pfBg').innerHTML=n+' 个'+(n?'（内存占用 '+n+'×1.2GB）':'');
+    document.getElementById('pfBg').innerHTML=n+' 个';
+    var gpu=Math.min(96,12+n*9+Math.round(Math.random()*14));
+    var g=document.getElementById('pfGpu');
+    if(g){
+      g.innerHTML=gpu+'%';
+      document.getElementById('pfGpuBar').style.width=gpu+'%';
+      document.getElementById('pfGpuBar').style.background=gpu>75?'#e0483e':(gpu>50?'#f2a33c':'#7c5cff');
+    }
   },2000);
   document.getElementById('stClean').addEventListener('click',function(){
     this.style.pointerEvents='none';
