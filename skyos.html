@@ -1056,7 +1056,7 @@
         <div class="grp">
           <div class="row" id="rowDevName" style="cursor:pointer"><span class="k">设备名称</span><span class="v" id="devName">SkyOS Phone</span></div>
           <div class="row"><span class="k">处理器</span><span class="v">Megpoid 2000S</span></div>
-          <div class="row"><span class="k">存储组合</span><span class="v">16GB+512GB</span></div>
+          <div class="row navopt" id="rowStorageAbout"><span class="k">存储组合</span><span class="v">16GB+512GB</span><span class="chev"></span></div>
           <div class="row"><span class="k">电池容量</span><span class="v">6000mAh</span></div>
           <div class="row"><span class="k">版本</span><span class="v">SkyOS 2.0.0</span></div>
         </div>
@@ -2602,6 +2602,7 @@
     e.stopPropagation();
     var V=getJson('skyos_vmem',{on:1});
     V.on=V.on?0:1;setJson('skyos_vmem',V);renderVm();
+    perfBgN=-1;
     showBanner('性能','虚拟内存已'+(V.on?'开启（10GB）':'关闭'),'#7c5cff',false);
   },false);
   var perfBgN=-1;
@@ -2612,7 +2613,8 @@
     perfBgN=n;
     /* 空载 1%；2 开 ≤20%；3 开 ≤45%；5 开 ≤68% —— 8.0·n^1.28 曲线 */
     var cpu=Math.round(Math.max(1,8.0*Math.pow(n,1.28)+(n?Math.random()*4-2:0)));
-    var mem=(4.2+n*1.2+(Math.random()*0.5));
+    var vmOn=getJson('skyos_vmem',{on:1}).on?1:0;
+    var mem=(4.2+n*1.2+(Math.random()*0.5))*(vmOn?0.72:1.25);   /* 虚拟内存开：换出更省；关：全部压在物理内存 */
     var freq=(1.9+cpu*0.016+Math.random()*0.12).toFixed(2);
     var c=document.getElementById('pfCpu');
     if(!c)return;
