@@ -666,12 +666,12 @@
   .fsMI:active{background:#00000008}
   .fsempty{text-align:center;color:#8a93a3;font-size:13.5px;padding:70px 30px;pointer-events:none}
   /* 闹钟 App */
-  .altabs{display:-webkit-flex;display:flex;margin:10px 18px 4px;border-radius:12px;background:#0000000a;padding:3px}
+  .altabs{display:-webkit-flex;display:flex;margin:100px 18px 4px;border-radius:12px;background:#0000000a;padding:3px}
   .appwin.dk .altabs{background:#ffffff10}
   .altab{-webkit-flex:1;flex:1;text-align:center;font-size:12.5px;color:#8a93a3;padding:8px 0;border-radius:10px;cursor:pointer}
   .altab.on{background:#fff;color:#2e8b57;font-weight:600;-webkit-box-shadow:0 1px 4px #00000012;box-shadow:0 1px 4px #00000012}
   .appwin.dk .altab.on{background:#ffffff1c}
-  .alpanel{position:absolute;top:96px;left:0;right:0;bottom:0;overflow:auto}
+  .alpanel{position:absolute;top:152px;left:0;right:0;bottom:0;overflow:auto}
   .alwrow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:14px 24px}
   .alwrow + .alwrow{border-top:1px solid #0000000a}
   .alwrow .wc{font-size:15px;color:#1c2330;font-weight:600;width:86px}
@@ -4527,11 +4527,11 @@
     var fsx=getFs(),nd=fsNode(fsx,fsPath),f=nd.children[idx];
     if(!f)return;
     var ov=document.createElement('div');
-    ov.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:#f2f4f7;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column';
+    ov.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:#f2f4f7;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-box-sizing:border-box;box-sizing:border-box;padding-top:100px';
     var isMd=f.name.slice(-3)==='.md';
     ov.innerHTML='<div class="nav"><span class="back" id="feB"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1 id="feT">'+esc(f.name)+'</h1><span class="navact" id="feS">保存</span></div>'+
       (isMd?'<div style="padding:8px 22px;font-size:11.5px;color:#8a93a3">Markdown 文件 · 可编辑保存</div>':'')+
-      '<textarea id="feA" style="-webkit-flex:1;flex:1;margin:0 16px 16px;border:1px solid #00000014;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.6;color:#1c2330;background:#fff;resize:none;outline:none;-webkit-user-select:text;user-select:text"></textarea>';
+      '<div style="height:26px"></div><textarea id="feA" style="-webkit-flex:1;flex:1;margin:0 16px 16px;border:1px solid #00000014;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.6;color:#1c2330;background:#fff;resize:none;outline:none;-webkit-user-select:text;user-select:text"></textarea>';
     document.getElementById('app_files').appendChild(ov);
     var ta=ov.querySelector('#feA');
     ta.value=f.content||'';
