@@ -4735,16 +4735,18 @@
   var FSK='skyos_fs';
   var SEEDJS='/* 灵动岛测试应用 */\nvar h=\'<div style="padding:30px 24px;text-align:center"><div style="font-size:44px">🍃</div><div style="font-size:17px;font-weight:600;color:#1c2330;margin:8px 0 4px">灵动岛测试</div><div style="font-size:12.5px;color:#8a93a3;margin-bottom:22px">向灵动岛发送一条测试通知</div><span id="tgo" style="display:inline-block;padding:10px 40px;background:#2e8b57;color:#fff;border-radius:99px;font-size:14px;font-weight:600">发送测试通知</span><div id="tmsg" style="margin-top:14px;font-size:12px;color:#8a93a3"></div></div>\';\nbox.innerHTML=h;\nbox.querySelector(\'#tgo\').addEventListener(\'click\',function(){\n  var t=new Date();\n  var hh=(t.getHours()<10?\'0\':\'\')+t.getHours()+\':\'+(t.getMinutes()<10?\'0\':\'\')+t.getMinutes();\n  banner(\'岛测试\',\'测试通知已发送（\'+hh+\'），看看状态栏！\',\'#2e8b57\',false);\n  box.querySelector(\'#tmsg\').textContent=\'已于 \'+hh+\' 发送，打开设置→灵动岛换样式试试\';\n});';
   function getFs(){
+    /* localStorage 优先（5MB，装得下上传文件）；旧 cookie 数据自动迁移 */
+    try{
+      var lv=null;
+      try{lv=window.localStorage?window.localStorage.getItem(FSK):null;}catch(le){}
+      if(lv){var ol=JSON.parse(lv);if(ol&&ol.root){fsSeed(ol.root);return ol;}}
+    }catch(e1){}
     var v=getCookie(FSK);
     if(v){try{var o=JSON.parse(decodeURIComponent(v));
-      if(o&&o.root){
-        /* 预置：灵动岛测试侧载包（仅首次注入） */
-        var has=false;
-        for(var q=0;q<o.root.length;q++)if(o.root[q].type==='file'&&o.root[q].name==='灵动岛测试.js')has=true;
-        if(!has)o.root.push({type:'file',name:'灵动岛测试.js',content:SEEDJS});
-        return o;
-      }
-      var f1={root:[]};fsSeed(f1.root);return f1;}catch(e){}}
+      if(o&&o.root){fsSeed(o.root);
+        try{if(window.localStorage)window.localStorage.setItem(FSK,JSON.stringify(o));}catch(le2){}
+        return o;}
+    }catch(e){}}
     var f2={root:[]};try{fsSeed(f2.root);}catch(e2){}
     return f2;
   }
@@ -4754,9 +4756,13 @@
     return {root:[]};
   }
   function saveFs(fs){
-    try{setCookie(FSK,encodeURIComponent(JSON.stringify(fs)));
-      return true;}
-    catch(e){
+    try{
+      var j=JSON.stringify(fs);
+      try{window.localStorage.setItem(FSK,j);return true;}
+      catch(le){
+        showBanner('文件管理','保存失败：空间不足','#e0483e',false);
+        return false;}
+    }catch(e){
       showBanner('文件管理','保存失败：内容太大','#e0483e',false);
       return false;}
   }
@@ -5049,7 +5055,7 @@
     w.className='appwin';w.id=id;
     w.innerHTML='<div class="nav"><span class="back" id="sb_'+sd.id+'"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1>'+esc(sd.name)+'</h1></div>'+
       '<div class="pbody" id="sbc_'+sd.id+'" style="top:60px;-webkit-overflow-scrolling:touch;overflow:auto"></div>';
-    document.getElementById('app').appendChild(w);
+    document.getElementById('phone').appendChild(w);   /* 挂 phone：挂 app(settings 容器) 会随父 opacity:0 黑屏 */
     document.getElementById('sb_'+sd.id).addEventListener('click',function(){goHome();},false);
   }
   function runSideJs(sd){
