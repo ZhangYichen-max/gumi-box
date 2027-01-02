@@ -5292,7 +5292,7 @@
     showPage('pgAod');renderAod();applyAccent();
   },false);
   /* ===== 灵动岛设置 ===== */
-  function islNoti(){return getCookie('skyos_isl_noti')==='1';}
+  function islNoti(){return getCookie('skyos_isl_noti')!=='0';}
   function islStyle(){var v=getCookie('skyos_isl_style');return (v==='atomic'||v==='live')?v:'island';}
   /* 样式切换：清场后重渲 */
   function applyIslandStyle(){
@@ -7330,6 +7330,55 @@
   paintLockBg();
   document.getElementById('lsHint').innerHTML=getPwd()?'上滑输入密码':'上滑解锁';
 })();
+
+  /* ===== SkyOS 开放接口（window.SkyOS）——侧载应用与后续功能扩展统一入口 ===== */
+  window.SkyOS={
+    /* UI */
+    openApp:function(id){openAppFor&&openAppFor(id);},
+    goHome:function(){goHome();},
+    toast:function(t,x,ico){showBanner(t,x,ico||'#3478f6',false,true);},
+    notify:function(t,x,ico){showBanner(t,x,ico||'#3478f6',false,false);},
+    /* 灵动岛 */
+    island:{
+      push:function(t,x,ico){showBanner(t,x,ico||'#2e8b57',false,false);},
+      style:function(){return getCookie('skyos_isl_style')||'dynamic';},
+      setStyle:function(v){setCookie('skyos_isl_style',v,3650);paintIsland&&paintIsland();},
+      notiOn:function(){return islNoti();},
+      setNoti:function(on){setCookie('skyos_isl_noti',on?'1':'0',3650);}
+    },
+    /* 触感 */
+    vib:function(ms){vib(ms||10);},
+    /* 存储（侧载应用数据：自动带 skyos_app_ 前缀） */
+    kv:{
+      get:function(k){return getCookie('skyos_app_'+k);},
+      set:function(k,v){setCookie('skyos_app_'+k,String(v),3650);},
+      del:function(k){setCookie('skyos_app_'+k,'',-1);}
+    },
+    /* 文件管理（localStorage 5MB） */
+    fs:{
+      read:function(){var fs=getFs();return fs.root;},
+      save:function(root){var fs=getFs();fs.root=root;return saveFs(fs);}
+    },
+    /* 通知中心 */
+    notes:{
+      all:function(){return getNotes()||[];},
+      push:function(t,x){pushNote(t,x);},
+      clear:function(){saveNotes([]);renderNC&&renderNC();}
+    },
+    /* 系统 */
+    sys:{
+      version:'3.0.3',
+      kernel:'MegpoidKernel',
+      dark:function(){return !!P.dark;},
+      battery:function(){return LB;},
+      time:function(){var d=new Date();return (d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();}
+    },
+    /* 窗口管理（侧载应用自身） */
+    app:{
+      exit:function(){goHome();},
+      setTitle:function(name){try{var c=document.querySelector('.appwin.show .nav h1');if(c)c.textContent=name;}catch(e){}}
+    }
+  };
 </script>
 </body>
 </html>
