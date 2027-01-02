@@ -1,0 +1,59 @@
+═══════════════════════════════════════════════
+  gumi-box 仓库说明（zhangyichen.asia）
+  SkyOS 3.0.6 · 内核 MegpoidKernel · 2027-01-02
+═══════════════════════════════════════════════
+
+【这是什么】
+张轶尘的个人网站 + 网页手机模拟系统 SkyOS。
+GitHub Pages 直出，无后端，所有数据存设备本地
+（localStorage + cookie），纯 ES5 兼容老内核 webview。
+
+【文件清单】
+- skyos.html        SkyOS 本体（单文件系统，~7300 行）
+- index.html        主页
+- 404.html          ECHO 梗彩蛋页
+- study.html        学习板块（登录墙）
+- games.html        Mini Games（含 2D Minecraft mc.html）
+- usrinformation.json 前端登录账号
+- SkyOS应用开发指南.txt   侧载 js 应用开发文档（API 详情）
+- 如何写一个SkyOS应用.txt  三行速成 + 最小示例
+- 本文件            仓库总览
+
+【SkyOS 快速画像】
+- 锁屏（4位密码）、动态翻页桌面、十余系统应用
+- 灵动岛（唯一岛样式）+ 无活动自动隐藏（1~8s 七档可调）
+- 通知中心、三指下滑截屏、动态电量、侧载 js 应用
+- 文件管理预置「灵动岛测试.js」：带界面+发通知按钮，
+  是侧载应用的标准模板
+- 版本号修改要全局同步：搜 3.0.6 全部替换
+
+【window.SkyOS 接口速查】（侧载应用与扩展统一入口）
+  SkyOS.openApp(id, params)  打开应用，params 可选（应用间传参）
+  SkyOS.appParams()          目标应用取参（读后即清，5分钟过期）
+  SkyOS.goHome()             回桌面
+  SkyOS.toast(t,x,ico)       横幅提示（不上岛）
+  SkyOS.notify(t,x,ico)      通知（走灵动岛）
+  SkyOS.island.push(t,x,ico) 强制上岛
+  SkyOS.island.style()/setStyle(v) 查/切岛样式
+  SkyOS.island.notiOn()/setNoti(on) 通知上岛开关
+  SkyOS.kv.get/set/del(k)    侧载应用存储（skyos_app_ 前缀）
+  SkyOS.fs.read()/save(root) 文件管理读写（localStorage 5MB）
+  SkyOS.notes.all()/push/clear 通知中心
+  SkyOS.vib(ms)              震动
+  SkyOS.sys.version/dark()/battery()/time()
+  SkyOS.app.exit()/setTitle(name)
+
+【铁律】（详细版见开发指南 txt）
+1. 纯 ES5，禁 let/const/箭头函数/模板串/class
+2. 界面文案禁止技术词（HTML/CSS/Cookie 等），内核叫
+   MegpoidKernel，"像真的手机"是第一需求
+3. cookie 键用 skyos_ 前缀；侧载应用用 skyos_app_ 前缀
+4. 持久化：小数据 cookie，大数据（>3KB）localStorage
+5. 禁 WebSocket（老内核卡死 UI），联网只用异步 XHR
+6. 改前 commit 备份，推后等 100 秒 CDN 再验证
+7. 回归基线：桌面 10 图标、锁屏、设置各页、文件管理、
+   零 pageerror
+
+【git 备份点】
+- skyos-3.0.4-pre-atomic-removal  原子通知/实况窗删除前
+- 各次上线均有独立 commit，可按提交历史回滚

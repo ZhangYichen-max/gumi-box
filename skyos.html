@@ -1237,7 +1237,7 @@
               <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/><path d="M20.5 3.5v4h-4" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="ct">检查更新</div>
-            <span class="v" style="margin-right:4px">3.0.5</span>
+            <span class="v" style="margin-right:4px">3.0.6</span>
             <div class="chev"></div>
           </div>
           <div class="cell" id="cellLock">
@@ -1259,7 +1259,7 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="1.8"/><path d="M12 10.5v6" class="acc-s" stroke="#2e8b57" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" class="acc-f" fill="#2e8b57"/></svg>
             </div>
             <div class="ct">关于手机</div>
-            <span class="sub2">SkyOS 3.0.5</span>
+            <span class="sub2">SkyOS 3.0.6</span>
             <div class="chev"></div>
           </div>
         </div>
@@ -1561,7 +1561,7 @@
           <div class="uplogo">
             <img src="skyos_logo.png" alt="SkyOS"/>
           </div>
-          <div class="upver">SkyOS 3.0.5</div>
+          <div class="upver">SkyOS 3.0.6</div>
           <div class="upstate" id="upState">已是最新版本</div>
           <div style="padding:26px 40px 8px">
             <span class="getb" id="upGo" style="display:inline-block;padding:12px 46px;font-size:15.5px">检查更新</span>
@@ -1604,7 +1604,7 @@
         <div class="aboutHero">
           <div class="brandRow"><img src="skyos_logo.png" alt="SkyOS"><span>SkyOS</span></div>
           <div class="osSub">轻快 · 纯粹 · 安全</div>
-          <div class="verLbl">VERSION 3.0.5 · 正式版</div>
+          <div class="verLbl">VERSION 3.0.6 · 正式版</div>
         </div>
         <div class="sec">设备信息</div>
         <div class="grp">
@@ -1612,7 +1612,7 @@
           <div class="row"><span class="k">处理器</span><span class="v">Megpoid 2000S</span></div>
           <div class="row navopt" id="rowStorageAbout"><span class="k">存储组合</span><span class="v">16GB+512GB</span><span class="chev"></span></div>
           <div class="row"><span class="k">电池容量</span><span class="v">6000mAh</span></div>
-          <div class="row" id="rowVersion" style="cursor:pointer"><span class="k">版本</span><span class="v">SkyOS 3.0.5</span></div>
+          <div class="row" id="rowVersion" style="cursor:pointer"><span class="k">版本</span><span class="v">SkyOS 3.0.6</span></div>
         </div>
         <div class="hint">设备信息仅供查看。</div>
         </div>
@@ -1635,7 +1635,7 @@
           <div class="avo" style="background:#2f7cf6">S</div>
           <div class="cmain">
             <div class="cname">SkyOS 团队</div>
-            <div class="cprev">欢迎使用 SkyOS 3.0.5！本次更新带来…</div>
+            <div class="cprev">欢迎使用 SkyOS 3.0.6！本次更新带来…</div>
           </div>
           <span class="ctime">昨天</span>
         </div>
@@ -1997,7 +1997,7 @@
   </div>
 </div>
 <script>
-/* SkyOS 3.0.5 — 纯 ES5，兼容老内核 webview */
+/* SkyOS 3.0.6 — 纯 ES5，兼容老内核 webview */
 (function(){
   var app=document.getElementById('app');
   var launcher=document.getElementById('launcher');
@@ -3446,7 +3446,7 @@
       updBusy=false;
       go.innerHTML='检查更新';
       st.innerHTML='已是最新版本';
-      showBanner('检查更新','当前已是最新版本（SkyOS 3.0.5）','#3478f6',false);
+      showBanner('检查更新','当前已是最新版本（SkyOS 3.0.6）','#3478f6',false);
     },1300);
   }
   document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');renderVm();},false);
@@ -3925,7 +3925,7 @@
       ['out','懂，我回去改。ECHO 的翻配也排上日程了'],
       ['in','来了来了，搞完第一时间给我！']]},
     team:{name:'SkyOS 团队',msgs:[
-      ['in','欢迎使用 SkyOS 3.0.5！本次更新：灵动岛自动隐藏时长可调。'],
+      ['in','欢迎使用 SkyOS 3.0.6！本次更新：灵动岛自动隐藏时长可调。'],
       ['in','如需帮助，可在「设置 › 关于手机」检查系统更新。']]},
     note:{name:'Crusher-P',msgs:[
       ['in','The ECHO remix sounds great!'],
@@ -7143,12 +7143,12 @@
 
   /* 首次使用：欢迎通知 */
   if(getNotes()===null){
-    pushNote('SkyOS 团队','欢迎使用 SkyOS 3.0.5！灵动岛与打断动画已就绪。');
+    pushNote('SkyOS 团队','欢迎使用 SkyOS 3.0.6！灵动岛与打断动画已就绪。');
     pushNote('音乐','《散步》已加入播放列表，去听听吧。');
   }
   /* 版本 cookie：版本变更时推送"已更新到最新版本"（boot 尾，通知系统已就绪） */
   (function(){
-    var cv='3.0.5';
+    var cv='3.0.6';
     var m=document.cookie.match(/(?:^|; )skyos_ver=([^;]*)/);
     var old='';try{old=m?JSON.parse(decodeURIComponent(m[1])).v:'';}catch(e){old='';}
     if(old!==cv){
@@ -7186,7 +7186,12 @@
   /* ===== SkyOS 开放接口（window.SkyOS）——侧载应用与后续功能扩展统一入口 ===== */
   window.SkyOS={
     /* UI */
-    openApp:function(id){openAppFor&&openAppFor(id);},
+    openApp:function(id,params){
+      if(params!==undefined){
+        try{window.localStorage.setItem('skyos_deep_'+id,JSON.stringify({p:params,tm:Date.now()}));}catch(de){}
+      }
+      openAppFor&&openAppFor(id);
+    },
     goHome:function(){goHome();},
     toast:function(t,x,ico){showBanner(t,x,ico||'#3478f6',false,true);},
     notify:function(t,x,ico){showBanner(t,x,ico||'#3478f6',false,false);},
@@ -7224,6 +7229,18 @@
       dark:function(){return !!P.dark;},
       battery:function(){return LB;},
       time:function(){var d=new Date();return (d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();}
+    },
+    /* 应用间传参：A 调 SkyOS.openApp('music',{kw:'歌名'})，music 启动后调 SkyOS.appParams() 取（读后即清，5 分钟过期） */
+    appParams:function(){
+      try{
+        var id=(function(){var m=(document.querySelector('.appwin.show')||{}).id||'';return m.replace(/^app_/,'');})();
+        var j=window.localStorage.getItem('skyos_deep_'+id);
+        if(!j)return null;
+        var o=JSON.parse(j);
+        if(!o||Date.now()-(o.tm||0)>300000){window.localStorage.removeItem('skyos_deep_'+id);return null;}
+        window.localStorage.removeItem('skyos_deep_'+id);
+        return o.p;
+      }catch(e){return null;}
     },
     /* 窗口管理（侧载应用自身） */
     app:{
