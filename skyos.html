@@ -2868,7 +2868,9 @@
       },false);
       document.getElementById('swFind').addEventListener('click',function(e){
         e.stopPropagation();
-        var A2=getAcct();A2.find=A2.find?0:1;setJson('skyos_acct',A2);renderAcctPage();
+        var A2=getAcct();
+        if(A2.find){renderFindVerify();return;}   /* 关闭需验证 */
+        A2.find=1;setJson('skyos_acct',A2);renderAcctPage();
       },false);
       document.getElementById('acOut').addEventListener('click',function(){
         var A2=getAcct();A2.u='';A2.phone='';setJson('skyos_acct',A2);
@@ -2879,6 +2881,41 @@
   }
   document.getElementById('cellAcct').addEventListener('click',function(){showPage('pgAcct');renderAcctPage();},false);
   renderAcctCell();
+  /* 关闭"查找"验证：向 17666666666 发码（同登录那套：2 秒横幅 + 服务通知留底） */
+  function renderFindVerify(){
+    var bd=document.getElementById('acctBody');
+    bd.innerHTML='<div class="acctHero">'+
+      '<div class="acctAv" style="background:linear-gradient(145deg,#e0483e,#b53028)"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3.4v5c0 4.6-3.1 8-7.5 9.6C7.6 19.4 4.5 16 4.5 11.4v-5L12 3z" stroke="#fff" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div>'+
+      '<b>关闭"查找我的手机"</b><span>为保护设备安全，关闭需要验证身份</span></div>'+
+      '<div class="grp">'+
+      '<div class="row"><span class="k">验证手机号</span><span class="v">176****6666</span></div>'+
+      '<div class="row"><span class="k">验证码</span><input id="fvCode" type="text" placeholder="6 位验证码" class="acin" style="width:90px"/><span class="getb" id="fvGet" style="padding:6px 12px;font-size:12.5px">获取验证码</span></div>'+
+      '</div>'+
+      '<div style="padding:18px 40px 8px;text-align:center"><span class="getb" id="fvOk" style="display:inline-block;padding:11px 52px;font-size:15px">验证并关闭</span></div>'+
+      '<div style="padding:0 40px 24px;text-align:center"><span id="fvCx" style="color:#8a93a3;font-size:13.5px;cursor:pointer">取消</span></div>';
+    var ins=bd.querySelectorAll('.acin');
+    for(var i=0;i<ins.length;i++)ins[i].style.background='transparent';
+    document.getElementById('fvGet').addEventListener('click',function(){
+      showBanner('MegAccount','验证码已发送，请注意查收','#3478f6',false);
+      setTimeout(function(){
+        pendCode=(''+(100000+Math.floor(Math.random()*900000)));
+        pendPhone='17666666666';
+        showBanner('MegAccount','您的验证码是 '+pendCode+'，5 分钟内有效。','#3478f6',false,true);
+        addMsg('__c_svc','in','【MegAccount】您的验证码是 '+pendCode+'，5 分钟内有效，请勿泄露。');
+        renderMsgDyn();
+      },2000);
+    },false);
+    document.getElementById('fvOk').addEventListener('click',function(){
+      var cd=document.getElementById('fvCode').value.replace(/\D/g,'');
+      if(!pendCode||pendPhone!=='17666666666'){showBanner('MegAccount','请先获取验证码','#e0483e',false);return;}
+      if(cd!==pendCode){showBanner('MegAccount','验证码不正确','#e0483e',false);return;}
+      pendCode=null;
+      var A2=getAcct();A2.find=0;setJson('skyos_acct',A2);
+      renderAcctPage();
+      showBanner('MegAccount','"查找我的手机"已关闭','#e0483e',false);
+    },false);
+    document.getElementById('fvCx').addEventListener('click',function(){renderAcctPage();},false);
+  }
   function renderVm(){
     var V=getJson('skyos_vmem',{on:1});
     var sw=document.getElementById('swVm'),v=document.getElementById('pfVmV');
