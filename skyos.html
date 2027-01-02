@@ -578,6 +578,9 @@
   .bmk{margin:24px 18px 0}
   .bmk-t{font-size:12px;color:#8a93a3;padding:0 4px 6px;display:block}
   .bmk .row .k{font-size:14.5px}
+  .bdel{width:26px;height:26px;margin-left:6px;border-radius:50%;background:#0000000d;color:#8a93a3;
+    font-size:16px;line-height:26px;text-align:center;cursor:pointer}
+  .bdel:active{background:#e0483e26;color:#e0483e}
   .bload{position:absolute;top:60px;left:0;right:0;text-align:center;font-size:12px;
     color:#8a93a3;z-index:1;display:none;padding:6px 0;background:#eef1f5}
   #app_browser.dk .bload{background:#1a2029}
@@ -1004,12 +1007,8 @@
           </div>
           <div class="upver">SkyOS 1.1.0</div>
           <div class="upstate" id="upState">已是最新版本</div>
-          <div style="padding:22px 40px 8px">
+          <div style="padding:26px 40px 8px">
             <span class="getb" id="upGo" style="display:inline-block;padding:12px 46px;font-size:15.5px">检查更新</span>
-          </div>
-          <div class="grp" style="text-align:left;margin-top:22px">
-            <div class="row" style="border-bottom:none;padding-bottom:4px"><span class="k">更新日志</span></div>
-            <div class="uplog">· 全新锁屏：密码、主题色跟随、状态栏统一<br/>· 应用商店：安装圆环进度、一键加速应用<br/>· 信息：编辑短信，会话 cookie 持久<br/>· 连接：无线局域网 / 蓝牙 / 移动网络<br/>· 动态电量与每日流量提醒</div>
           </div>
         </div>
       </div>
@@ -1137,19 +1136,25 @@
       <div class="bnav">
         <input class="burl" id="burl" type="text" placeholder="输入网址，如 baidu.com"/>
         <span class="bgo" id="bgo">前往</span>
+        <span class="bhome" id="bstar"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.9-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.8l5.8-.9z" fill="none" stroke="#f2a33c" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
         <span class="bhome" id="bhome"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4l8 7.5" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5V19h11v-8.5" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
       <div class="bframe">
         <iframe id="bwin" style="width:100%;height:100%;border:none;display:none" src="about:blank"></iframe>
         <div class="bstart" id="bstart">
           <div class="blogo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M3.4 12h17.2M12 3.4c2.6 2.3 3.9 5.2 3.9 8.6s-1.3 6.3-3.9 8.6c-2.6-2.3-3.9-5.2-3.9-8.6s1.3-6.3 3.9-8.6z" stroke="#fff" stroke-width="1.4" fill="none"/></svg></div>
-          <div class="bhint">输入网址访问真实网页。<br/>部分网站禁止内嵌（会显示空白），换个网址试试。</div>
           <div class="bmk">
             <span class="bmk-t">书签</span>
-            <div class="row navopt" data-url="https://www.baidu.com"><span class="k">百度</span><span class="chev"></span></div>
-            <div class="row navopt" data-url="https://www.w3school.com.cn"><span class="k">W3school 教程</span><span class="chev"></span></div>
-            <div class="row navopt" data-url="https://m.wikipedia.org"><span class="k">维基百科</span><span class="chev"></span></div>
-            <div class="row navopt" data-url="https://www.runoob.com"><span class="k">菜鸟教程</span><span class="chev"></span></div>
+            <div id="bmList"></div>
+            <div class="row navopt" id="bmAdd"><span class="k" style="color:#2e8b57">＋ 添加书签</span></div>
+            <div id="bmForm" style="display:none;padding:8px 16px 4px">
+              <input id="bmName" type="text" placeholder="名称" style="width:100%;-webkit-box-sizing:border-box;box-sizing:border-box;border:1px solid #0000001a;border-radius:10px;background:#fff;color:#1c2330;padding:9px 12px;font-size:14px;outline:none;margin-bottom:8px"/>
+              <input id="bmUrl" type="text" placeholder="网址，如 zhangyichen.asia" style="width:100%;-webkit-box-sizing:border-box;box-sizing:border-box;border:1px solid #0000001a;border-radius:10px;background:#fff;color:#1c2330;padding:9px 12px;font-size:14px;outline:none;margin-bottom:8px"/>
+              <div style="display:-webkit-flex;display:flex;-webkit-justify-content:flex-end;justify-content:flex-end">
+                <span class="getb done" id="bmCancel" style="padding:7px 18px;margin-right:8px;background:#0000000d">取消</span>
+                <span class="getb" id="bmSave" style="padding:7px 22px">保存</span>
+              </div>
+            </div>
           </div>
         </div>
         <div class="bload" id="bload">正在加载…</div>
@@ -1170,6 +1175,13 @@
       </div>
     </div>
     <div class="appwin" id="app_store">
+      <div class="pgx" id="appDetail">
+        <div class="nav">
+          <span class="back" id="adBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1 id="adTitle" style="font-size:17px">应用详情</h1>
+        </div>
+        <div class="pbody" id="adBody"></div>
+      </div>
       <div class="nav"><h1>应用商店</h1></div>
       <div class="pbody" id="storeBody"></div>
     </div>
@@ -2932,19 +2944,11 @@
       var btnHtml=(installing[it.id]!==undefined)?ringSvg(installing[it.id]):
         ('<span class="getb'+(inst?' done':'')+'">'+
         (inst?(it.type==='app'?'打开':'已安装'):'获取')+'</span>');
-      h+='<div class="scard"><div class="sico" style="background:'+it.ico+'"><svg viewBox="0 0 24 24" fill="none">'+icoSvg+'</svg></div>'+
+      h+='<div class="scard" data-gid="'+it.id+'"><div class="sico" style="background:'+it.ico+'"><svg viewBox="0 0 24 24" fill="none">'+icoSvg+'</svg></div>'+
         '<h4>'+it.name+'</h4><p>'+it.desc+'</p>'+
         '<span class="sbtn" data-gid="'+it.id+'">'+btnHtml+'</span></div>';
     }
-    h+='</div><div class="sec">系统应用</div>';
-    var sys=[['msg','信息'],['music','音乐'],['settings','设置']];
-    for(var s=0;s<sys.length;s++){
-      var sa=null;
-      for(var k=0;k<BASEAPPS.length;k++)if(BASEAPPS[k].id===sys[s][0])sa=BASEAPPS[k];
-      if(!sa)continue;
-      h+='<div class="srow" data-open="'+sa.id+'"><div class="sico" style="background:'+sa.bg+'"><svg viewBox="0 0 24 24" fill="none">'+sa.svg+'</svg></div>'+
-        '<div class="snm"><b>'+sa.name+'</b><span>系统应用 · 已安装</span></div><span class="getb done">打开</span></div>';
-    }
+    h+='</div>';
     b.innerHTML=h;
     var gbs=b.querySelectorAll('.sbtn[data-gid]');
     for(var g=0;g<gbs.length;g++){
@@ -2960,13 +2964,70 @@
         },false);
       })(gbs[g]);
     }
-    var rows=b.querySelectorAll('.srow[data-open]');
-    for(var r=0;r<rows.length;r++){
-      (function(row){
-        row.addEventListener('click',function(){activateApp(row.getAttribute('data-open'));},false);
-      })(rows[r]);
+    /* 点卡片主体 → 详情页 */
+    var cards=b.querySelectorAll('.scard[data-gid]');
+    for(var c=0;c<cards.length;c++){
+      (function(cd){
+        cd.addEventListener('click',function(e){
+          var t=e.target;
+          while(t&&t!==cd){if((''+(t.className||'')).indexOf('sbtn')>=0)return;t=t.parentNode;}
+          showDetail(cd.getAttribute('data-gid'));
+        },false);
+      })(cards[c]);
     }
   }
+  var adId=null;
+  function showDetail(id){
+    var it=null;
+    for(var i=0;i<STORE.length;i++)if(STORE[i].id===id)it=STORE[i];
+    if(!it)return;
+    adId=id;
+    var inst=isInst(id);
+    var svg=EXTAPPS[id]?EXTAPPS[id].svg:WPSVG;
+    var sizes={'themeshop':'12MB','widgetpack':'3MB','starnote':'8MB','boost':'9MB','browser':'18MB'};
+    document.getElementById('adTitle').innerHTML=it.name;
+    document.getElementById('adBody').innerHTML=
+      '<div style="text-align:center;padding-top:26px">'+
+      '<div class="sico" style="width:76px;height:76px;border-radius:19px;margin:0 auto;background:'+it.ico+'"><svg viewBox="0 0 24 24" fill="none" style="width:44px;height:44px">'+svg+'</svg></div>'+
+      '<div style="font-size:19px;font-weight:700;color:#1c2330;margin-top:12px">'+it.name+'</div>'+
+      '<div style="font-size:13px;color:#8a93a3;margin-top:4px">Megpoid Studio</div>'+
+      '<div style="margin-top:14px"><span class="getb'+(inst?' done':'')+'" id="adBtn" style="padding:9px 40px">'+(inst?'打开':'获取')+'</span>'+
+      (inst?' <span class="getb" id="adDel" style="padding:9px 22px;background:#0000000d;color:#e0483e">卸载</span>':'')+'</div></div>'+
+      '<div class="grp" style="margin-top:24px;text-align:left">'+
+      '<div class="row"><span class="k">介绍</span></div>'+
+      '<div style="padding:2px 22px 12px;font-size:13.5px;line-height:1.9;color:#5b6675">'+it.desc+'</div>'+
+      '</div>'+
+      '<div class="grp">'+
+      '<div class="row"><span class="k">版本</span><span class="v">1.0</span></div>'+
+      '<div class="row"><span class="k">大小</span><span class="v">'+(sizes[id]||'10MB')+'</span></div>'+
+      '<div class="row"><span class="k">开发者</span><span class="v">Megpoid Studio</span></div>'+
+      '<div class="row"><span class="k">类型</span><span class="v">'+(it.type==='app'?'应用':'功能包')+'</span></div>'+
+      '</div>';
+    document.getElementById('appDetail').className='pgx show'+(P.dark?' dk':'');
+    var bb=document.getElementById('adBtn');
+    if(bb)bb.addEventListener('click',function(){
+      if(isInst(adId)){ if(adId!=='settings')activateApp(adId); }
+      else { installItem(adId); hideDetail(); }
+    },false);
+    var dl=document.getElementById('adDel');
+    if(dl)dl.addEventListener('click',function(){
+      delInst(adId); hideDetail(); showBanner('应用商店','「'+it.name+'」已卸载','#e0483e',false);
+    },false);
+  }
+  function hideDetail(){document.getElementById('appDetail').className='pgx';}
+  document.getElementById('adBack').addEventListener('click',hideDetail,false);
+  /* 统一返回键委托：任何 .back[data-back] 都能返回（防新页漏绑） */
+  document.getElementById('app').addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==this){
+      if(t.getAttribute&&t.getAttribute('data-back')){
+        var id=t.getAttribute('data-back');
+        if(pageStack[pageStack.length-1]===id)hidePage(id);
+        return;
+      }
+      t=t.parentNode;
+    }
+  },false);
   var bannerPid=null;   /* 横幅只跟随最新一次安装 */
   function ringSvg(p,gid){
     var C=94.2, off=(C*(1-p/100)).toFixed(1);
@@ -3050,6 +3111,69 @@
     for(var i=0;i<mks.length;i++)(function(el){
       el.addEventListener('click',function(){go(el.getAttribute('data-url'));},false);
     })(mks[i]);
+    /* ===== 书签：cookie 存取 + 增删 ===== */
+    var DEF_BMS=[
+      {n:'百度',u:'https://www.baidu.com'},
+      {n:'W3school 教程',u:'https://www.w3school.com.cn'},
+      {n:'维基百科',u:'https://m.wikipedia.org'},
+      {n:'菜鸟教程',u:'https://www.runoob.com'}
+    ];
+    function getBms(){
+      var v=getJson('skyos_bms',null);
+      if(!v||!v.length)return DEF_BMS.slice(0);
+      return v;
+    }
+    function saveBms(a){setJson('skyos_bms',a);}
+    function renderBms(){
+      var list=getBms(),h='';
+      for(var i=0;i<list.length;i++){
+        h+='<div class="row navopt bmrow" data-url="'+list[i].u.replace(/"/g,'&quot;')+'"><span class="k">'+list[i].n+'</span><span class="chev"></span><span class="bdel" data-i="'+i+'">×</span></div>';
+      }
+      document.getElementById('bmList').innerHTML=h;
+      var rows=document.querySelectorAll('#bmList .bmrow');
+      for(var r=0;r<rows.length;r++)(function(el){
+        el.addEventListener('click',function(e){
+          if((''+(e.target.className||'')).indexOf('bdel')>=0){
+            var i=parseInt(e.target.getAttribute('data-i'),10);
+            var a=getBms();var nm=a[i]?a[i].n:'';
+            a.splice(i,1);saveBms(a);renderBms();
+            showBanner('浏览器','已删除书签「'+nm+'」','#f2a33c',false);
+            return;
+          }
+          go(el.getAttribute('data-url'));
+        },false);
+      })(rows[r]);
+    }
+    document.getElementById('bmAdd').addEventListener('click',function(){
+      var f=document.getElementById('bmForm');
+      f.style.display=f.style.display==='none'?'':'none';
+    },false);
+    document.getElementById('bmCancel').addEventListener('click',function(){
+      document.getElementById('bmForm').style.display='none';
+    },false);
+    document.getElementById('bmSave').addEventListener('click',function(){
+      var n=document.getElementById('bmName').value.replace(/^\s+|\s+$/g,'');
+      var u=document.getElementById('bmUrl').value.replace(/^\s+|\s+$/g,'');
+      if(!u){showBanner('浏览器','请输入网址','#e0483e',false);return;}
+      if(!/^https?:\/\//i.test(u))u='https://'+u;
+      if(!n){try{n=u.replace(/^https?:\/\//i,'').split('/')[0];}catch(e){n=u;}}
+      var a=getBms();
+      for(var i=0;i<a.length;i++)if(a[i].u===u){showBanner('浏览器','这个网址已在书签里','#f2a33c',false);return;}
+      a.push({n:n.slice(0,24),u:u});saveBms(a);renderBms();
+      document.getElementById('bmForm').style.display='none';
+      document.getElementById('bmName').value='';document.getElementById('bmUrl').value='';
+      showBanner('浏览器','已添加书签「'+n+'」','#2e8b57',false);
+    },false);
+    document.getElementById('bstar').addEventListener('click',function(){
+      var u=win.src||'';
+      if(!u||u==='about:blank'){showBanner('浏览器','先访问一个网页，再收藏它','#f2a33c',false);return;}
+      var a=getBms();
+      for(var i=0;i<a.length;i++)if(a[i].u===u){showBanner('浏览器','当前网页已在书签里','#f2a33c',false);return;}
+      var n='';try{n=u.replace(/^https?:\/\//i,'').split('/')[0];}catch(e){n=u;}
+      a.push({n:n.slice(0,24),u:u});saveBms(a);renderBms();
+      showBanner('浏览器','已收藏当前页','#2e8b57',false);
+    },false);
+    renderBms();
     /* 打开浏览器时回到起始页还是保留页面：保留 iframe（多任务快照恢复自然） */
   })();
 
