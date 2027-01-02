@@ -11,7 +11,9 @@
   new Function('box','banner','vib', 你的源码)(box, showBanner, vib)
 - box    : DOM 元素，你的应用界面容器（<div class="pbody">，已定位可滚动）
 - banner : 即 showBanner(标题, 内容, 颜色hex, 是否进度条, 不推送)
-          普通通知会走灵动岛展示（可在设置→灵动岛换样式体验）
+          第 4 参必须传 false（true=带进度条的横幅，会绕过灵动岛直接弹出）
+          第 5 参 noPush=true 不进通知中心，适合高频提示（防刷屏）
+          普通通知（prog=false）会走灵动岛展示（可在设置→灵动岛换样式体验）
 - vib    : vib(毫秒) 震动反馈（PC 环境自动忽略）
 注意：源码最长 2000 字符（安装时截断），别写超！
 
@@ -43,9 +45,14 @@ SkyOS 跑在很老的手机 webview 内核上：
 点击向灵动岛发一条带时间的通知——它就是标准模板，抄它准没错。
 
 【数据持久化】
-侧载应用目前没有独立 storage API。变通方案：
-- 让用户复制文本自己存（不优雅但能用）
-- 或在代码里操作 document.cookie（键名用 skyos_app_ 前缀避免冲突）
+侧载应用没有独立 storage API。变通方案：
+- 小数据：操作 document.cookie，键名必须用 skyos_app_ 前缀
+  （系统自身有约 89 处 cookie 读写，撞名=写坏系统设置）
+- 大数据（>3KB）：用 window.localStorage（约 5MB），
+  文件管理系统（skyos_files 键）已从 cookie 迁移到 localStorage（3.0.3 起），
+  cookie 只存小键值，别往 skyos_files 里写东西
+- 联网：不要用 WebSocket（老内核构造时会卡死 UI 几秒），
+  只用 XMLHttpRequest 且必须异步
 
 【开发流程】
 1. 在电脑/手机上写好 .js 文件
