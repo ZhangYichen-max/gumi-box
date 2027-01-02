@@ -3329,7 +3329,7 @@
       var v=getCookie('skyos_swbar')==='1'?'0':'1';
       setCookie('skyos_swbar',v,3650);
       swbEl.className='sw'+(v==='1'?' on':'');
-      if(typeof showToast==='function')showToast(v==='1'?'横条滑动切换应用已开启（全面屏手势）':'横条滑动切换应用已关闭');
+      showBanner('更多设置',v==='1'?'横条滑动切换应用已开启（全面屏手势）':'横条滑动切换应用已关闭','#2e8b57',false);
       vib(6);
     },false);
   }
@@ -3832,7 +3832,7 @@
       function done(save){
         var v=inp.value.replace(/^\s+|\s+$/g,'').slice(0,20);
         if(save&&v){setCookie('skyos_devname',v);dn.innerHTML=v;
-          showToast('设备名称已更改为「'+v+'」');}
+          showBanner('设置','设备名称已更改为「'+v+'」','#2e8b57',false);}
         else dn.innerHTML=old;
       }
       inp.addEventListener('blur',function(){done(true);},false);
@@ -5623,7 +5623,7 @@
       e.stopPropagation();
       var Sx=getSound();Sx.vib=Sx.vib?0:1;saveSound(Sx);renderSound();
       if(Sx.vib&&navigator.vibrate){try{navigator.vibrate(40);}catch(e2){}}   /* 开启瞬间给一次明显的 */
-      showToast(Sx.vib?'震动已开启':'震动已关闭');
+      showBanner('设置',Sx.vib?'震动已开启':'震动已关闭',Sx.vib?'#2e8b57':'#8a93a3',false);
     },false);
   }
   document.getElementById('cellSound').addEventListener('click',function(){
@@ -6667,14 +6667,14 @@
           var on=pwpwdOn();
           if(on){   /* 关闭需验证 */
             if(!getPwd()){setCookie('skyos_pwpwd','0');renderLockSet();
-              showToast('关机将不再需要密码');return;}
+              showBanner('锁屏密码','关机将不再需要密码','#8a93a3',false);return;}
             verifyPwd('输入锁屏密码以关闭该保护',function(){
               setCookie('skyos_pwpwd','0');renderLockSet();
-              showToast('关机将不再需要密码');
+              showBanner('锁屏密码','关机将不再需要密码','#8a93a3',false);
             });
           }else{
             setCookie('skyos_pwpwd','1');renderLockSet();
-            showToast('关机需要密码已开启');
+            showBanner('锁屏密码','关机需要密码已开启','#2e8b57',false);
           }
         },false);
       }
@@ -6685,7 +6685,7 @@
         document.getElementById('lkOff').addEventListener('click',function(){
           verifyPwd('输入当前密码以关闭',function(){
             clearPwd();renderLockSet();
-            showToast('锁屏密码已关闭');
+            showBanner('锁屏密码','锁屏密码已关闭','#8a93a3',false);
           });
         },false);
       }else{
@@ -6734,7 +6734,7 @@
       if(lsCfgBuf===lsNew){
         setPwd(lsNew);lsMode='view';lsNew='';lsCfgBuf='';
         renderLockSet();
-        showToast('锁屏密码已启用');
+        showBanner('锁屏密码','锁屏密码已启用','#2e8b57',false);
       }else{
         var tip=document.getElementById('lkTip');
         if(tip){tip.style.color='#e0483e';tip.innerHTML='两次密码不一致，请重新输入';}
@@ -6789,7 +6789,7 @@
         P.wall=parseInt(el.getAttribute('data-wall2'),10);
         launcher.style.background=WALLS[P.wall].bg;
         syncDark();savePrefs();renderTheme2();applyAccent();vib(6);
-        showToast('壁纸已更换');
+        showBanner('主题工坊','壁纸已更换','#2e8b57',false);
       },false);
     })(wr[w]);
   }
