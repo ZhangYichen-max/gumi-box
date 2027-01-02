@@ -632,6 +632,16 @@
     -webkit-justify-content:center;justify-content:center;
     -webkit-box-shadow:0 6px 18px #00000022;box-shadow:0 6px 18px #00000022}
   .adsico svg{width:46px;height:46px}
+  .bred{width:26px;height:26px;margin-left:4px;border-radius:50%;background:#0000000d;color:#8a93a3;
+    font-size:14px;line-height:26px;text-align:center;cursor:pointer}
+  .bred:active{background:#3478f622;color:#3478f6}
+  .bmed{-webkit-flex:1;flex:1;height:34px;border:1px solid #3478f244;border-radius:10px;
+    background:#fff;padding:0 10px;font-size:14.5px;color:#1c2330;outline:none;min-width:0;
+    -webkit-user-select:text;user-select:text}
+  .bmok{width:28px;height:28px;margin-left:6px;border-radius:50%;background:#2e8b57;color:#fff;
+    font-size:14px;line-height:28px;text-align:center;cursor:pointer}
+  .bmcx{width:28px;height:28px;margin-left:4px;border-radius:50%;background:#0000000d;color:#8a93a3;
+    font-size:14px;line-height:28px;text-align:center;cursor:pointer}
   .bdel{width:26px;height:26px;margin-left:6px;border-radius:50%;background:#0000000d;color:#8a93a3;
     font-size:16px;line-height:26px;text-align:center;cursor:pointer}
   .bdel:active{background:#e0483e26;color:#e0483e}
@@ -3518,22 +3528,56 @@
     function renderBms(){
       var list=getBms(),h='';
       for(var i=0;i<list.length;i++){
-        h+='<div class="row navopt bmrow" data-url="'+list[i].u.replace(/"/g,'&quot;')+'"><span class="k">'+list[i].n+'</span><span class="chev"></span><span class="bdel" data-i="'+i+'">×</span></div>';
+        h+='<div class="row navopt bmrow" data-url="'+list[i].u.replace(/"/g,'&quot;')+'" data-i="'+i+'"><span class="k">'+list[i].n+'</span><span class="chev"></span>'+
+          '<span class="bred" data-i="'+i+'">✎</span><span class="bdel" data-i="'+i+'">×</span></div>';
       }
       document.getElementById('bmList').innerHTML=h;
       var rows=document.querySelectorAll('#bmList .bmrow');
       for(var r=0;r<rows.length;r++)(function(el){
         el.addEventListener('click',function(e){
-          if((''+(e.target.className||'')).indexOf('bdel')>=0){
+          var cls=''+(e.target.className||'');
+          if(cls.indexOf('bdel')>=0){
             var i=parseInt(e.target.getAttribute('data-i'),10);
             var a=getBms();var nm=a[i]?a[i].n:'';
             a.splice(i,1);saveBms(a);renderBms();
             showBanner('浏览器','已删除书签「'+nm+'」','#f2a33c',false);
             return;
           }
+          if(cls.indexOf('bred')>=0){
+            editBm(parseInt(e.target.getAttribute('data-i'),10));
+            return;
+          }
           go(el.getAttribute('data-url'));
         },false);
       })(rows[r]);
+    }
+    /* 书签改名：行内编辑 */
+    function editBm(i){
+      var a=getBms();
+      if(!a[i])return;
+      var rows=document.querySelectorAll('#bmList .bmrow');
+      var row=null,j;
+      for(j=0;j<rows.length;j++)if(parseInt(rows[j].getAttribute('data-i'),10)===i)row=rows[j];
+      if(!row)return;
+      var old=a[i].n;
+      row.innerHTML='<input class="bmed" type="text" value="'+old.replace(/"/g,'&quot;')+'"/>'+
+        '<span class="bmok" data-i="'+i+'">✓</span><span class="bmcx" data-i="'+i+'">×</span>';
+      var inp=row.querySelector('.bmed');
+      try{inp.focus();}catch(e){}
+      function save(){
+        var nv=(inp.value||'').replace(/^\s+|\s+$/g,'');
+        var arr=getBms();
+        if(nv&&arr[i]){arr[i].n=nv.slice(0,24);saveBms(arr);}
+        renderBms();
+        if(nv&&nv!==old)showBanner('浏览器','书签已改名为「'+nv+'」','#2e8b57',false);
+      }
+      row.querySelector('.bmok').addEventListener('click',function(e){e.stopPropagation();save();},false);
+      row.querySelector('.bmcx').addEventListener('click',function(e){e.stopPropagation();renderBms();},false);
+      inp.addEventListener('keyup',function(e){
+        if(e.keyCode===13)save();
+        if(e.keyCode===27)renderBms();
+      },false);
+      inp.addEventListener('click',function(e){e.stopPropagation();},false);
     }
     document.getElementById('bmAdd').addEventListener('click',function(){
       var f=document.getElementById('bmForm');
