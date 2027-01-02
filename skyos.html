@@ -117,6 +117,12 @@
   #homebar{position:absolute;left:50%;bottom:0;margin-left:-60px;width:120px;height:26px;z-index:60;
     display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
     -webkit-justify-content:center;justify-content:center;cursor:pointer;touch-action:none}
+  #swHint{position:absolute;bottom:44px;left:50%;-webkit-transform:translateX(-50%) scale(.7);
+    transform:translateX(-50%) scale(.7);z-index:61;background:#111418;color:#fff;font-size:12px;
+    padding:5px 14px;border-radius:99px;opacity:0;pointer-events:none;
+    -webkit-transition:opacity .18s ease,-webkit-transform .18s ease;transition:opacity .18s ease,transform .18s ease;
+    white-space:nowrap}
+  #swHint.show{opacity:1;-webkit-transform:translateX(-50%) scale(1);transform:translateX(-50%) scale(1)}
   #homebar b{display:block;width:110px;height:4.5px;border-radius:99px;background:#ffffffb8;
     -webkit-transition:opacity .2s, background .25s;transition:opacity .2s, background .25s}
   #homebar.inapp b,#homebar.indeskl b{background:#00000066}
@@ -1134,11 +1140,11 @@
             <div class="ct">显示与主题</div>
             <div class="chev"></div>
           </div>
-          <div class="cell navopt" id="cellSide">
+          <div class="cell navopt" id="cellDev" style="display:none">
             <div class="cico" style="background:#e0a23e1a">
-              <svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="#e0a23e" stroke-width="1.7"/><path d="M10.5 9.5l-2.5 2.5 2.5 2.5M13.5 9.5l2.5 2.5-2.5 2.5" stroke="#e0a23e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M9.5 4.5L4 12l5.5 7.5M14.5 4.5L20 12l-5.5 7.5" fill="none" stroke="#e0a23e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <div class="ct">侧载应用</div>
+            <div class="ct">开发者选项</div>
             <div class="chev"></div>
           </div>
           <div class="cell navopt" id="cellSound">
@@ -1371,7 +1377,7 @@
       <div class="pg" id="pgSide">
         <div class="nav">
           <span class="back" data-back="pgSide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <h1>侧载应用</h1>
+          <h1>开发者选项</h1>
         </div>
         <div class="pbody" id="sideBody"></div>
         <input type="file" id="sideUp" accept=".js" style="display:none"/>
@@ -1546,7 +1552,7 @@
           <div class="row"><span class="k">处理器</span><span class="v">Megpoid 2000S</span></div>
           <div class="row navopt" id="rowStorageAbout"><span class="k">存储组合</span><span class="v">16GB+512GB</span><span class="chev"></span></div>
           <div class="row"><span class="k">电池容量</span><span class="v">6000mAh</span></div>
-          <div class="row"><span class="k">版本</span><span class="v">SkyOS 2.1.5</span></div>
+          <div class="row" id="rowVersion" style="cursor:pointer"><span class="k">版本</span><span class="v">SkyOS 2.1.5</span></div>
         </div>
         <div class="hint">设备信息仅供查看。</div>
         </div>
@@ -1889,6 +1895,7 @@
 
     <!-- 全面屏手势 / 虚拟按键 -->
     <div id="homebar"><b></b></div>
+    <div id="swHint"></div>
     <div id="navbar">
       <div class="navbtn" id="nbBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
       <div class="navbtn" id="nbHome"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/></svg></div>
@@ -1923,6 +1930,57 @@
   var asbar=document.getElementById('asbar');
   var slot=null,icon=null;   /* 由桌面图标系统赋值（设置 App 的槽位/图标） */
   var homebar=document.getElementById('homebar');
+  /* homebar 左右滑：应用内快速切换应用 */
+  (function(){
+    var hbX=null,hbHint=null,hbT=null;
+    function appOrder(){
+      var out=[];
+      for(var q=0;q<BASEAPPS.length;q++)out.push(BASEAPPS[q].id);
+      var a=getInst();
+      for(var r=0;r<a.length;r++){var it=EXTAPPS[a[r]];if(it&&it.type==='app')out.push(a[r]);}
+      return out;
+    }
+    function curAppId(){
+      for(var q=0;q<appOrder().length;q++){
+        var w=document.getElementById('app_'+appOrder()[q]);
+        if(w&&w.className.indexOf('open')>=0)return appOrder()[q];
+      }
+      return null;
+    }
+    function appName(id){
+      for(var q=0;q<BASEAPPS.length;q++)if(BASEAPPS[q].id===id)return BASEAPPS[q].name;
+      var it=EXTAPPS[id];return it?it.name:id;
+    }
+    function switchApp(dir){
+      var ord=appOrder(),cur=curAppId();
+      if(!cur||ord.length<2)return;
+      var i=ord.indexOf(cur);
+      var nxt=ord[(i+dir+ord.length)%ord.length];
+      vib(8);
+      var sh=document.getElementById('swHint');
+      sh.innerHTML=appName(nxt);
+      sh.className='show';
+      if(hbT)clearTimeout(hbT);
+      hbT=setTimeout(function(){sh.className='';},800);
+      if(typeof goHome==='function')goHome();
+      setTimeout(function(){
+        if(typeof openExtra==='function')openExtra(nxt);
+      },640);
+    }
+    homebar.addEventListener('touchstart',function(e){
+      if(!curAppId())return;
+      hbX=e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX;
+    },false);
+    homebar.addEventListener('touchmove',function(e){
+      if(hbX===null||!curAppId())return;
+      var x=e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX;
+      if(Math.abs(x-hbX)>46){
+        switchApp(x>hbX?1:-1);
+        hbX=null;
+      }
+    },false);
+    homebar.addEventListener('touchend',function(){hbX=null;},false);
+  })();
   var sheet=document.getElementById('sheet');
   var sheetBox=document.getElementById('sheetBox');
   var pgSettings=document.getElementById('pgSettings');
@@ -4856,8 +4914,7 @@
     h+='<div class="grp"><div class="row"><span class="k">侧载需要密码</span><span class="sw'+(sdPwdOn()?' on':'')+'" id="swSdPwd"><b></b></span></div></div>';
     h+='<div class="sec">安装新应用</div>';
     h+='<div class="grp">'+
-      '<div class="row navopt" id="sdFromDevice"><span class="k">从本机选择 .js 文件</span><span class="chev"></span></div>'+
-      '<div class="row navopt" id="sdFromFiles"><span class="k">从「文件管理」选择</span><span class="chev"></span></div>'+
+      '<div class="row navopt" id="sdFromFiles"><span class="k">从「文件管理」选择 .js 文件</span><span class="chev"></span></div>'+
       '</div>';
     if(sidePick){
       h+='<div class="sec">应用信息</div><div class="grp">'+
@@ -4881,9 +4938,6 @@
     body.innerHTML=h;
     var ins=body.querySelectorAll('.acin');
     for(i=0;i<ins.length;i++)ins[i].style.background='transparent';
-    document.getElementById('sdFromDevice').addEventListener('click',function(){
-      document.getElementById('sideUp').click();
-    },false);
     document.getElementById('sdFromFiles').addEventListener('click',function(){
       var fsx=getFs(),out=[];
       (function walk(nd){
@@ -4953,7 +5007,32 @@
       el.addEventListener('click',function(){delSide(el.getAttribute('data-id'));renderSide();},false);
     })(dels[i]);
   }
-  document.getElementById('cellSide').addEventListener('click',function(){
+  /* 开发者模式：连点版本 7 次（cookie 记忆入口显隐） */
+  function devOn(){return getCookie('skyos_dev')==='1';}
+  function syncDevCell(){
+    var cd=document.getElementById('cellDev');
+    if(cd)cd.style.display=devOn()?'':'none';
+  }
+  (function(){
+    var taps=0,tapT=null;
+    document.getElementById('rowVersion').addEventListener('click',function(){
+      if(devOn()){taps=0;return;}
+      taps++;
+      if(tapT)clearTimeout(tapT);
+      tapT=setTimeout(function(){taps=0;},2400);
+      if(taps>=7){
+        taps=0;
+        setCookie('skyos_dev','1',3650);
+        syncDevCell();
+        vib(20);
+        showBanner('开发者选项','已开启开发者模式','#e0a23e',false);
+      }else if(taps>=4){
+        showBanner('开发者选项','再点 '+(7-taps)+' 次进入开发者模式','#8a93a3',false);
+      }
+    },false);
+    syncDevCell();
+  })();
+  document.getElementById('cellDev').addEventListener('click',function(){
     showPage('pgSide');renderSide();applyAccent();
   },false);
   document.getElementById('sideUp').addEventListener('change',function(){
@@ -5369,7 +5448,7 @@
     if(l.length===1){
       var k=l[0];
       if(k==='music')return '<span class="statcap">'+IMUS+'<b style="font-weight:600">'+(SONGS[mIdx]?SONGS[mIdx].t:'音乐')+'</b></span>';
-      if(k==='timer')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtT(tmrLeft)+'</b>'+(tmrRun?'':'<i style="font-style:normal;font-size:9px;margin-left:4px;opacity:.7">⏸</i>')+'</span>';
+      if(k==='timer')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtT(tmrLeft)+'</b>'+(tmrRun?'':'<i style="font-style:normal;display:inline-block;width:7px;height:8px;margin-left:5px;vertical-align:-1px;background:#fff;border-radius:1px;opacity:.75"></i>')+'</span>';
       if(k==='stop')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtMS(swMs)+'</b></span>';
       var did=k.slice(3),dit=null,q;
       for(q=0;q<STORE.length;q++)if(STORE[q].id===did)dit=STORE[q];
