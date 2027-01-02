@@ -5448,6 +5448,18 @@
             var cv=document.createElement('canvas');
             cv.width=W;cv.height=H;
             cv.getContext('2d').drawImage(img,0,0,W,H);
+            /* 黑图检测：老内核 foreignObject 渲染失败不报错，直接画黑 → 采样判定后降级 */
+            var dark=0;
+            try{
+              var sd=cv.getContext('2d').getImageData(0,0,W,H).data;
+              var lum=0,cnt=0;
+              for(var si=0;si<sd.length;si+=4*Math.max(1,Math.floor(sd.length/4/200))){
+                if(sd[si+3]<10)continue;
+                lum+=sd[si]*0.3+sd[si+1]*0.6+sd[si+2]*0.1;cnt++;
+              }
+              if(cnt&&lum/cnt<6)dark=1;
+            }catch(eS){}
+            if(dark)throw new Error('blank');
             var d=cv.toDataURL('image/jpeg',0.8);
             var ph=getPhotos();
             ph.unshift({d:d,t:Date.now(),st:1});
@@ -5481,6 +5493,43 @@
                 g.fillStyle=(P.dark?'#eef2f6':'#1c2330');
                 g.textAlign='center';g.font='600 19px sans-serif';
                 g.fillText(appName,W/2,80);
+                /* 内容条：模拟列表骨架 */
+                g.textAlign='left';
+                for(var li=0;li<8;li++){
+                  var ly=116+li*64;
+                  g.fillStyle=P.dark?'#262e38':'#e4e8ee';
+                  g.beginPath();
+                  if(g.roundRect)g.roundRect(24,ly,W-48,52,10);else g.rect(24,ly,W-48,52);
+                  g.fill();
+                  g.fillStyle=P.dark?'#3a434e':'#c9d0d9';
+                  g.fillRect(36,ly+12,110,10);
+                  g.fillRect(36,ly+32,70,8);
+                }
+              }else{
+                /* 桌面：图标网格（读 DOM 位置） */
+                try{
+                  var pag=document.querySelector('.dpage.cur')||document.getElementById('desk');
+                  var its=pag.querySelectorAll('.dicon');
+                  g.textAlign='center';
+                  for(var di=0;di<its.length;di++){
+                    var ri=its[di].getBoundingClientRect();
+                    var cx=ri.left+ri.width/2,cy=ri.top+Math.min(ri.height,ri.width)*0.42;
+                    if(cy<40||cy>H-70)continue;
+                    var rr=Math.max(20,ri.width*0.42);
+                    var grad=g.createLinearGradient(cx-rr,cy-rr,cx+rr,cy+rr);
+                    grad.addColorStop(0,'rgba(255,255,255,.28)');
+                    grad.addColorStop(1,'rgba(255,255,255,.12)');
+                    g.fillStyle=grad;
+                    g.beginPath();
+                    if(g.roundRect)g.roundRect(cx-rr,cy-rr,rr*2,rr*2,rr*0.42);else g.rect(cx-rr,cy-rr,rr*2,rr*2);
+                    g.fill();
+                    var nm2=its[di].querySelector('.dname,span,div');
+                    if(nm2&&nm2.textContent){
+                      g.font='11px sans-serif';g.fillStyle='#ffffffcc';
+                      g.fillText(nm2.textContent.slice(0,5),cx,cy+rr+18);
+                    }
+                  }
+                }catch(eIcons){}
               }
               /* 状态栏时间 */
               var now=new Date();
