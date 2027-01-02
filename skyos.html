@@ -4839,6 +4839,19 @@
         /* XMLSerializer 输出合法 XML（void 元素自闭合、实体已转义） */
         var clone=phone.cloneNode(true);
         clone.setAttribute('xmlns','http://www.w3.org/1999/xhtml');
+        try{
+          var vids=clone.querySelectorAll('video');
+          for(var vi=0;vi<vids.length;vi++)vids[vi].parentNode&&vids[vi].parentNode.removeChild(vids[vi]);
+          var ims=clone.querySelectorAll('img');
+          for(var ii=0;ii<ims.length;ii++){
+            var src2=ims[ii].getAttribute('src')||'';
+            if(src2.indexOf('data:')===0){
+              var ph3=document.createElement('div');
+              ph3.style.cssText='width:'+((ims[ii].offsetWidth||40))+'px;height:'+((ims[ii].offsetHeight||40))+'px;background:#dfe4ea;border-radius:8px';
+              ims[ii].parentNode.replaceChild(ph3,ims[ii]);
+            }
+          }
+        }catch(eClean){}
         var ser=new XMLSerializer();
         var inner='<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+W+'px;height:'+H+'px">'+
           '<style>'+stTxt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</style>'+
@@ -4858,7 +4871,7 @@
             try{
               localStorage.setItem(PHK,JSON.stringify(ph));
               if(getSound().vib&&navigator.vibrate){try{navigator.vibrate([15,50,15]);}catch(e){}}
-              showBanner('截屏','已截屏，保存到相册','#2e8b57',false);
+              showBanner('截屏','已截屏（完整），保存到相册','#2e8b57',false);
             }catch(e2){showBanner('截屏','存储空间不足，未能保存','#e0483e',false);}
           }catch(eCanvas){
             /* 部分内核禁止合成图作画 → 降级绘制当前界面快照 */
@@ -4870,23 +4883,36 @@
               if(typeof P!=='undefined'&&P.accent){
                 bg1=shade(P.accent,-0.35);bg2=shade(P.accent,-0.68);
               }
-              var grad=g.createLinearGradient(0,0,0,H);
-              grad.addColorStop(0,bg1);grad.addColorStop(1,bg2);
-              g.fillStyle=grad;g.fillRect(0,0,W,H);
+              var appOpen=(typeof inApp!=='undefined'&&inApp);
+              var appName='主屏幕';
+              if(appOpen){
+                var nmEl=document.querySelector('.appwin.open .nav h1');
+                appName=(nmEl&&nmEl.textContent)?nmEl.textContent:'应用';
+              }
+              /* 还原当前界面：app 白窗/桌面壁纸 + 状态栏 + 标题 */
+              var wallBg=bg1;
+              if(!appOpen&&typeof WALLS!=='undefined'&&WALLS[P.wall])wallBg=WALLS[P.wall].bg;
+              g.fillStyle=wallBg;g.fillRect(0,0,W,H);
+              if(appOpen){
+                g.fillStyle=(P.dark?'#1a2029':'#f2f4f7');g.fillRect(0,44,W,H-44);
+                g.fillStyle=(P.dark?'#eef2f6':'#1c2330');
+                g.textAlign='center';g.font='600 19px sans-serif';
+                g.fillText(appName,W/2,80);
+              }
+              /* 状态栏时间 */
               var now=new Date();
-              g.fillStyle='rgba(255,255,255,0.9)';
-              g.textAlign='center';
-              g.font='300 64px sans-serif';
-              g.fillText((now.getHours()<10?'0':'')+now.getHours()+':'+(now.getMinutes()<10?'0':'')+now.getMinutes(),W/2,H/2-40);
-              g.font='14px sans-serif';
-              g.fillStyle='rgba(255,255,255,0.55)';
-              g.fillText((now.getMonth()+1)+'月'+now.getDate()+'日 · SkyOS 2.1.5',W/2,H/2+16);
+              g.textAlign='left';
+              g.font='600 13px sans-serif';
+              g.fillStyle=appOpen?(P.dark?'#eef2f6':'#1c2330'):'#fff';
+              g.fillText((now.getHours()<10?'0':'')+now.getHours()+':'+(now.getMinutes()<10?'0':'')+now.getMinutes(),18,26);
+              g.textAlign='right';
+              g.fillText((typeof BATT!=='undefined'?BATT:80)+'%',W-18,26);
               var d2=cv2.toDataURL('image/jpeg',0.85);
               var ph2=getPhotos();
               ph2.unshift({d:d2,t:Date.now(),st:1});
               localStorage.setItem(PHK,JSON.stringify(ph2));
               if(getSound().vib&&navigator.vibrate){try{navigator.vibrate([15,50,15]);}catch(e){}}
-              showBanner('截屏','已截屏，保存到相册','#2e8b57',false);
+              showBanner('截屏','已截屏（兼容模式），保存到相册','#2e8b57',false);
             }catch(e3){
               showBanner('截屏','这台设备暂时不支持截屏','#e0483e',false);
             }
