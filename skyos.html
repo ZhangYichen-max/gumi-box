@@ -562,6 +562,9 @@
     -webkit-box-sizing:border-box;box-sizing:border-box}
   #app_browser.dk .burl{background:#242b36;color:#eef2f6;border-color:#ffffff18}
   .bgo{margin-left:9px;font-size:14.5px;font-weight:600;color:#2e8b57;cursor:pointer;padding:6px 4px}
+  .bhome{margin-left:4px;width:30px;height:30px;cursor:pointer;display:-webkit-flex;display:flex;
+    -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+  .bhome svg{width:21px;height:21px}
   .bframe{position:absolute;top:74px;left:0;right:0;bottom:0;overflow:hidden}
   .bstart{position:absolute;top:0;left:0;right:0;bottom:0;overflow:auto;
     -webkit-overflow-scrolling:touch;background:#f2f4f7;z-index:2;padding-top:30px}
@@ -951,7 +954,7 @@
           <div class="sec">处理器</div>
           <div class="grp">
             <div class="row"><span class="k">型号</span><span class="v">Megpoid 2000S</span></div>
-            <div class="row"><span class="k">核心</span><span class="v">4×2.4GHz + 4×1.8GHz</span></div>
+            <div class="row"><span class="k">核心</span><span class="v" style="font-size:12.5px;line-height:1.6">Cortex-X2@3.4GHz×2 + Cortex-A710@3.0GHz×2 + Cortex-A510@2.2GHz×4（八核）</span></div>
             <div class="row">
               <span class="k">CPU 占用</span>
               <span class="v" id="pfCpu">--%</span>
@@ -965,7 +968,8 @@
           </div>
           <div class="sec">内存</div>
           <div class="grp">
-            <div class="row"><span class="k">总容量</span><span class="v">8GB</span></div>
+            <div class="row"><span class="k">总容量</span><span class="v">16GB</span></div>
+            <div class="row"><span class="k">虚拟内存</span><span class="v">10GB</span></div>
             <div class="row"><span class="k">已用</span><span class="v" id="pfMem">--</span></div>
             <div style="padding:4px 22px 10px">
               <div style="height:12px;border-radius:99px;background:#00000012;overflow:hidden">
@@ -1120,8 +1124,9 @@
     <!-- 应用商店 App -->
     <div class="appwin" id="app_browser">
       <div class="bnav">
-        <input class="burl" id="burl" type="text" placeholder="输入网址，如 bing.com"/>
+        <input class="burl" id="burl" type="text" placeholder="输入网址，如 baidu.com"/>
         <span class="bgo" id="bgo">前往</span>
+        <span class="bhome" id="bhome"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 4l8 7.5" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5V19h11v-8.5" fill="none" stroke="#2e8b57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
       <div class="bframe">
         <iframe id="bwin" style="width:100%;height:100%;border:none;display:none" src="about:blank"></iframe>
@@ -1130,7 +1135,7 @@
           <div class="bhint">输入网址访问真实网页。<br/>部分网站禁止内嵌（会显示空白），换个网址试试。</div>
           <div class="bmk">
             <span class="bmk-t">书签</span>
-            <div class="row navopt" data-url="https://www.bing.com"><span class="k">必应搜索</span><span class="chev"></span></div>
+            <div class="row navopt" data-url="https://www.baidu.com"><span class="k">百度</span><span class="chev"></span></div>
             <div class="row navopt" data-url="https://www.w3school.com.cn"><span class="k">W3school 教程</span><span class="chev"></span></div>
             <div class="row navopt" data-url="https://m.wikipedia.org"><span class="k">维基百科</span><span class="chev"></span></div>
             <div class="row navopt" data-url="https://www.runoob.com"><span class="k">菜鸟教程</span><span class="chev"></span></div>
@@ -2566,17 +2571,17 @@
     if(n===perfBgN&&document.getElementById('pfCpu').innerText.indexOf('%')>0&&Math.random()>0.35)return;
     perfBgN=n;
     var cpu=Math.min(93,9+n*14+Math.round(Math.random()*9));
-    var mem=(2.3+n*0.9+(Math.random()*0.4));
-    var freq=(1.1+cpu*0.014+Math.random()*0.08).toFixed(2);
+    var mem=(4.2+n*1.2+(Math.random()*0.5));
+    var freq=(1.9+cpu*0.016+Math.random()*0.12).toFixed(2);
     var c=document.getElementById('pfCpu');
     if(!c)return;
     c.innerHTML=cpu+'%';
     document.getElementById('pfCpuBar').style.width=cpu+'%';
     document.getElementById('pfCpuBar').style.background=cpu>70?'#e0483e':(cpu>45?'#f2a33c':'#2e8b57');
     document.getElementById('pfFreq').innerHTML=freq+'GHz';
-    document.getElementById('pfMem').innerHTML=mem.toFixed(1)+' GB / 8GB';
-    document.getElementById('pfMemBar').style.width=Math.round(mem/8*100)+'%';
-    document.getElementById('pfBg').innerHTML=n+' 个'+(n?'（内存占用 '+n+'×0.9GB）':'');
+    document.getElementById('pfMem').innerHTML=mem.toFixed(1)+' GB / 16GB';
+    document.getElementById('pfMemBar').style.width=Math.round(mem/16*100)+'%';
+    document.getElementById('pfBg').innerHTML=n+' 个'+(n?'（内存占用 '+n+'×1.2GB）':'');
   },2000);
   document.getElementById('stClean').addEventListener('click',function(){
     this.style.pointerEvents='none';
@@ -3001,6 +3006,10 @@
       setTimeout(function(){ld.style.display='none';},3500);   /* 加载超时隐藏提示（跨域无法探测完成） */
     }
     document.getElementById('bgo').addEventListener('click',function(){go();},false);
+    document.getElementById('bhome').addEventListener('click',function(){
+      inp.value='';win.src='about:blank';win.style.display='none';
+      st.style.display='';ld.style.display='none';
+    },false);
     inp.addEventListener('keyup',function(e){if(e.keyCode===13)go();},false);
     var mks=document.querySelectorAll('#bstart .row[data-url]');
     for(var i=0;i<mks.length;i++)(function(el){
