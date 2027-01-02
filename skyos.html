@@ -750,16 +750,7 @@
     -webkit-box-shadow:0 2px 8px #0000004d;box-shadow:0 2px 8px #0000004d}
   /* 原子通知：时间长滑到右上，白胶囊贴其左 */
   #asbar .clock,#lsbar #clock{display:inline-block;-webkit-transition:-webkit-transform .38s cubic-bezier(.32,.72,.36,1);transition:transform .38s cubic-bezier(.32,.72,.36,1)}
-  #atomBar{position:absolute;top:8px;left:14px;z-index:81;display:none;pointer-events:auto;
-    max-width:0;background:#fff;color:#111;border-radius:99px;padding:4px 0;
-    font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    -webkit-box-shadow:0 2px 10px #00000030;box-shadow:0 2px 10px #00000030;
-    opacity:0;
-    -webkit-transition:max-width .3s cubic-bezier(.34,1.2,.64,1),padding .3s ease,opacity .25s ease;
-    transition:max-width .3s cubic-bezier(.34,1.2,.64,1),padding .3s ease,opacity .25s ease}
-  #atomBar.vis{display:block;opacity:1;max-width:170px;padding:4px 12px}
-  #atomBar.bye{max-width:0;padding:4px 0;opacity:0}
-  /* 悬浮通知展开面板（原子通知/实况窗点击展开） */
+  /* 悬浮通知展开面板（通知点击展开） */
   #ntfPop{position:absolute;top:0;left:0;right:0;z-index:89;padding:10px;display:none}
   #ntfPop.vis{display:block}
   .npBox{background:#f8f9fbf5;border-radius:20px;padding:14px 16px 12px;
@@ -780,15 +771,6 @@
   /* 息屏显示位置样式 */
   #aodClock.aodLeft{text-align:left !important;padding-left:34px;padding-top:330px !important}
   #aodClock.aodLeft #aodT{font-size:52px}
-  /* 实况窗：黑底白字占满状态栏 */
-  #liveWin{position:absolute;top:0;left:0;right:0;height:32px;z-index:88;display:none;
-    background:#0a0d12;color:#fff;font-size:12.5px;font-weight:600;
-    -webkit-align-items:center;align-items:center;padding:0 16px;-webkit-box-sizing:border-box;box-sizing:border-box;
-    pointer-events:auto;overflow:hidden}
-  #liveWin.vis{display:-webkit-flex;display:flex}
-  #liveWin .lwIco{margin-right:8px;-webkit-flex:none;flex:none;display:-webkit-flex;display:flex}
-  #liveWin .lwTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-flex:1;flex:1}
-  #liveWin .lwHint{font-size:10px;color:#ffffff66;-webkit-flex:none;flex:none;margin-left:8px}
   /* 展开岛 */
   #islext{position:absolute;top:6px;left:50%;z-index:82;display:none;
     background:#111418;color:#fff;border-radius:22px;
@@ -1255,7 +1237,7 @@
               <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/><path d="M20.5 3.5v4h-4" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="ct">检查更新</div>
-            <span class="v" style="margin-right:4px">3.0.0</span>
+            <span class="v" style="margin-right:4px">3.0.5</span>
             <div class="chev"></div>
           </div>
           <div class="cell" id="cellLock">
@@ -1277,7 +1259,7 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="1.8"/><path d="M12 10.5v6" class="acc-s" stroke="#2e8b57" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" class="acc-f" fill="#2e8b57"/></svg>
             </div>
             <div class="ct">关于手机</div>
-            <span class="sub2">SkyOS 3.0.0</span>
+            <span class="sub2">SkyOS 3.0.5</span>
             <div class="chev"></div>
           </div>
         </div>
@@ -1579,7 +1561,7 @@
           <div class="uplogo">
             <img src="skyos_logo.png" alt="SkyOS"/>
           </div>
-          <div class="upver">SkyOS 3.0.0</div>
+          <div class="upver">SkyOS 3.0.5</div>
           <div class="upstate" id="upState">已是最新版本</div>
           <div style="padding:26px 40px 8px">
             <span class="getb" id="upGo" style="display:inline-block;padding:12px 46px;font-size:15.5px">检查更新</span>
@@ -1622,7 +1604,7 @@
         <div class="aboutHero">
           <div class="brandRow"><img src="skyos_logo.png" alt="SkyOS"><span>SkyOS</span></div>
           <div class="osSub">轻快 · 纯粹 · 安全</div>
-          <div class="verLbl">VERSION 3.0.0 · 正式版</div>
+          <div class="verLbl">VERSION 3.0.5 · 正式版</div>
         </div>
         <div class="sec">设备信息</div>
         <div class="grp">
@@ -1630,7 +1612,7 @@
           <div class="row"><span class="k">处理器</span><span class="v">Megpoid 2000S</span></div>
           <div class="row navopt" id="rowStorageAbout"><span class="k">存储组合</span><span class="v">16GB+512GB</span><span class="chev"></span></div>
           <div class="row"><span class="k">电池容量</span><span class="v">6000mAh</span></div>
-          <div class="row" id="rowVersion" style="cursor:pointer"><span class="k">版本</span><span class="v">SkyOS 3.0.0</span></div>
+          <div class="row" id="rowVersion" style="cursor:pointer"><span class="k">版本</span><span class="v">SkyOS 3.0.5</span></div>
         </div>
         <div class="hint">设备信息仅供查看。</div>
         </div>
@@ -1653,7 +1635,7 @@
           <div class="avo" style="background:#2f7cf6">S</div>
           <div class="cmain">
             <div class="cname">SkyOS 团队</div>
-            <div class="cprev">欢迎使用 SkyOS 3.0.0！本次更新带来…</div>
+            <div class="cprev">欢迎使用 SkyOS 3.0.5！本次更新带来…</div>
           </div>
           <span class="ctime">昨天</span>
         </div>
@@ -1940,7 +1922,6 @@
     <div id="nbar"></div>
     <div id="statbar"></div>
     <div id="islext"></div>
-    <div id="liveWin"></div>
     <div id="banner">
       <div class="bico" id="bnIco"></div>
       <div class="bmain">
@@ -2016,7 +1997,7 @@
   </div>
 </div>
 <script>
-/* SkyOS 3.0.0 — 纯 ES5，兼容老内核 webview */
+/* SkyOS 3.0.5 — 纯 ES5，兼容老内核 webview */
 (function(){
   var app=document.getElementById('app');
   var launcher=document.getElementById('launcher');
@@ -3465,7 +3446,7 @@
       updBusy=false;
       go.innerHTML='检查更新';
       st.innerHTML='已是最新版本';
-      showBanner('检查更新','当前已是最新版本（SkyOS 3.0.0）','#3478f6',false);
+      showBanner('检查更新','当前已是最新版本（SkyOS 3.0.5）','#3478f6',false);
     },1300);
   }
   document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');renderVm();},false);
@@ -3944,7 +3925,7 @@
       ['out','懂，我回去改。ECHO 的翻配也排上日程了'],
       ['in','来了来了，搞完第一时间给我！']]},
     team:{name:'SkyOS 团队',msgs:[
-      ['in','欢迎使用 SkyOS 3.0.0！本次更新：灵动岛三样式、原子通知与实况窗、打断动画。'],
+      ['in','欢迎使用 SkyOS 3.0.5！本次更新：灵动岛自动隐藏时长可调。'],
       ['in','如需帮助，可在「设置 › 关于手机」检查系统更新。']]},
     note:{name:'Crusher-P',msgs:[
       ['in','The ECHO remix sounds great!'],
@@ -4417,7 +4398,7 @@
     for(var i=0;i<STORE.length;i++)if(STORE[i].id===id)it=STORE[i];
     if(!it||isInst(id))return;
     installing[id]=0;
-    var t0=Date.now(),DUR=4200;
+    var t0=Date.now(),DUR=islHideMs();
     patchRing(id,0);
     if(window.__paintIsland)window.__paintIsland();   /* 下载任务直接上岛 */
     (function tick(){
@@ -5228,12 +5209,6 @@
     },false);
     syncDevCell();
   })();
-  /* atomBar 直挂 body：不受 #phone 内变换/层叠影响，坐标=屏幕坐标 */
-  (function(){
-    var ab=document.getElementById('atomBar');
-    if(!ab){ab=document.createElement('div');ab.id='atomBar';}
-    if(ab.parentNode!==document.body)document.body.appendChild(ab);
-  })();
   /* 息屏显示渲染（熄屏黑态时以低亮度显示时间） */
   function applyAod(){
     var lk=document.getElementById('lockscreen');
@@ -5293,22 +5268,13 @@
   },false);
   /* ===== 灵动岛设置 ===== */
   function islNoti(){return getCookie('skyos_isl_noti')!=='0';}
-  function islStyle(){var v=getCookie('skyos_isl_style');return (v==='atomic'||v==='live')?v:'island';}
+  function islHideMs(){var v=parseFloat(getCookie('skyos_isl_hide')||'3');return (v>0?v:3)*1000;}
+  function islStyle(){return 'island';}
   /* 样式切换：清场后重渲 */
   function applyIslandStyle(){
-    var st=islStyle();
-    var ab=document.getElementById('atomBar'),lw=document.getElementById('liveWin');
-    var sb=document.getElementById('statbar'),ext=document.getElementById('islext');
-    if(st==='island'){
-      if(ab)ab.className='';
-      if(lw)lw.className='';
-      if(sb){sb.className='show';}
-      window.__paintIsland&&window.__paintIsland();
-    }else{
-      if(sb){sb.className='';sb.innerHTML='';}
-      if(ext){ext.className='';}
-      window.__paintIsland&&window.__paintIsland();
-    }
+    var sb=document.getElementById('statbar');
+    if(sb){sb.className='show';}
+    window.__paintIsland&&window.__paintIsland();
   }
   window.__applyIslandStyle=applyIslandStyle;
   function renderIslandSet(){
@@ -5318,10 +5284,18 @@
     function styleRow(v,name,desc){
       return '<div class="row navopt" data-sv="'+v+'" style="cursor:pointer"><span class="k">'+name+'<small style="display:block;font-size:11px;color:#8a93a3">'+desc+'</small></span><span class="chk'+(isv===v?' on':'')+'">✓</span></div>';
     }
+    function hideRows(){
+      var cur=String(parseFloat(getCookie('skyos_isl_hide')||'3'));
+      var vs=['1','1.5','2','2.5','3','5','8'];
+      var out='';
+      for(var i=0;i<vs.length;i++){
+        out+='<div class="row navopt" data-hv="'+vs[i]+'" style="cursor:pointer"><span class="k">'+(vs[i]==='1.5'?'1.5s':vs[i]+'s')+'</span><span class="chk'+(cur===vs[i]?' on':'')+'">✓</span></div>';
+      }
+      return out;
+    }
     box.innerHTML='<div class="sec">灵动岛</div><div class="grp">'+
       styleRow('island','灵动岛','居中黑胶囊，点按展开控件')+
-      styleRow('atomic','原子通知','时间左侧白胶囊黑字，缩句最多 6 字')+
-      styleRow('live','实况窗','黑底白字占满状态栏，右滑关闭')+
+      '</div><div class="sec">无活动时自动隐藏</div><div class="grp">'+hideRows()+
       '</div><div class="sec">通知</div><div class="grp">'+
       '<div class="row"><span class="k">通知上岛<small style="display:block;font-size:11px;color:#8a93a3">通知通过灵动岛展示，不再弹悬浮横幅</small></span><span class="sw'+(islNoti()?' on':'')+'" id="swIslN"><b></b></span></div></div>'+
       '<div class="hint">计时器和秒表可以同时运行，各自独立上岛。</div>';
@@ -5333,6 +5307,13 @@
         renderIslandSet();applyAccent();vib(6);
       },false);
     })(opts[oi]);
+    var hopts=box.querySelectorAll('.navopt[data-hv]');
+    for(var hi=0;hi<hopts.length;hi++)(function(el){
+      el.addEventListener('click',function(){
+        setCookie('skyos_isl_hide',el.getAttribute('data-hv'),3650);
+        renderIslandSet();applyAccent();vib(6);
+      },false);
+    })(hopts[hi]);
     var n=document.getElementById('swIslN');
     n&&n.addEventListener('click',function(){
       setCookie('skyos_isl_noti',islNoti()?'0':'1',3650);
@@ -5512,94 +5493,13 @@
     function paintIsland(){
       var lkEl=document.getElementById('lockscreen');
       var screenOff=lkEl&&lkEl.className.indexOf('show')>=0&&lkEl.className.indexOf('awake')<0;
-      var st=islStyle();
-      var ab=document.getElementById('atomBar');
-      var lw=document.getElementById('liveWin');
       var l=screenOff?[]:islandList();
       /* 熄屏：全隐 */
       if(screenOff){
         if(sb.className!=='')sb.className='';
         closeExt();
-        if(ab)ab.className='';
-        if(lw)lw.className='';
         return;
       }
-      /* 原子通知模式 */
-      if(st==='atomic'){
-        if(sb.className!==''){sb.className='';sb.innerHTML='';}
-        if(ext.className!==''){ext.className='';}
-        if(lw)lw.className='';
-        if(ab){
-          if(!l.length){
-            /* 出场：胶囊向左滑出 + 时间回位 */
-            if(ab.className==='vis'){
-              ab.className='bye';
-              setTimeout(function(){if(ab.className==='bye'){ab.className='';ab.innerHTML='';}},340);
-            }else if(ab.className==='bye'){/* 动画中 */}
-            else{ab.className='';ab.innerHTML='';ab.style.right='';}
-            clockReset();
-          }else{
-            var txt='';
-            if(l[0]==='call')txt='通话'+fmtT(callSec).slice(0,4);
-            else if(l[0]==='music')txt=SONGS[mIdx]?SONGS[mIdx].t:'音乐';
-            else if(l[0]==='timer')txt='计时 '+fmtT(tmrLeft);
-            else if(l[0]==='stop')txt='秒表 '+fmtMS(swMs).slice(0,5);
-            else if(l[0]==='noti'){var n2=islNotiItem();if(n2){var c2=codeOf(n2.x);txt=c2||n2.x;}else txt='';}
-            else txt='下载中';
-            if(txt){
-              ab.innerHTML=shrink6(txt);
-              ab.className='vis';
-              /* 胶囊占最左；时间被推到胶囊右侧 */
-              ab.style.left='14px';
-              ab.style.right='';
-              var pw3=(ab.offsetWidth||80)+16;
-              var cks2=clockEls();
-              for(var cji=0;cji<cks2.length;cji++)if(cks2[cji])cks2[cji].style.transform='translateX('+pw3+'px)';
-            }
-          }
-        }
-        return;
-      }
-      /* 实况窗模式 */
-      if(st==='live'){
-        if(sb.className!==''){sb.className='';sb.innerHTML='';}
-        if(ext.className!==''){ext.className='';}
-        if(ab){ab.className='';}
-        clockReset();
-        if(lw){
-          var key=l.length?l[0]:'';
-          var msg='';
-          var ico2='';
-          if(key==='call'){msg='通话中 '+fmtT(callSec);ico2=ICALL;}
-          else if(key==='music'){msg='正在播放 '+(SONGS[mIdx]?SONGS[mIdx].t:'音乐');ico2=IMUS;}
-          else if(key==='timer'){msg='计时器 '+fmtT(tmrLeft);ico2=ISECT;}
-          else if(key==='stop'){msg='秒表 '+fmtMS(swMs);ico2=ISECT;}
-          else if(key&&key.indexOf('dl:')===0){var dq=key.slice(3);msg='正在安装 '+(STORE.filter(function(q2){return q2.id===dq})[0]||{name:''}).name+' '+Math.round(installing[dq]||0)+'%';ico2=IDLD;}
-          else if(key==='noti'){var n3=islNotiItem();msg=n3?(codeOf(n3.x)||n3.x):'';ico2=IDLD;}
-          if(!msg||(liveOff[key]&&Date.now()-liveOff[key]<5000)){
-            if(lw.className==='vis'){
-              lw.className='vis byeU';   /* 到点/失效：向上滑出 */
-              setTimeout(function(){if(lw.className==='vis byeU')lw.className='';},330);
-            }
-          }else{
-            lw.innerHTML='<span class="lwIco">'+ico2+'</span><span class="lwTxt">'+esc(msg)+'</span>';
-            if(lw.className!=='vis'){
-              lw.className='vis';   /* 从上往下掉 */
-              liveOff={};
-              liveShowAt=Date.now();
-            }else if(Date.now()-liveShowAt>6000&&lw.className==='vis'){
-              /* 状态持续超 6 秒：向上滑出，让位 */
-              lw.className='vis byeU';
-              liveOff[key]=Date.now();
-              setTimeout(function(){if(lw.className==='vis byeU')lw.className='';},330);
-            }
-          }
-        }
-        return;
-      }
-      /* 灵动岛模式（原逻辑） */
-      if(ab)ab.className='';
-      if(lw)lw.className='';
       var html=statCaps();
       if(sb.innerHTML!==html)sb.innerHTML=html;
       if(l.length){
@@ -5614,53 +5514,6 @@
       if(expanded&&l.length){renderExt();}
       else if(expanded&&!l.length){closeExt();}
     }
-    var liveShowAt=0;
-    /* 实况窗右滑关闭 + 原子通知左滑关闭 */
-    var liveOff={};
-    var atomOff=false;
-    (function(){
-      var lw=document.getElementById('liveWin');
-      var ab=document.getElementById('atomBar');
-      var ckx=function(){return document.querySelector('#asbar .clock');};
-      var x0=null,y0=null;
-      function reset(){x0=y0=null;}
-      lw.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},false);
-      lw.addEventListener('touchmove',function(e){
-        if(x0===null)return;
-        e.preventDefault&&e.preventDefault();
-        var x=e.touches[0].clientX;
-        if(x-x0>44){   /* 右滑：滑出状态栏 */
-          var l2=islandList();
-          if(l2.length)liveOff[l2[0]]=Date.now();
-          x0=null;
-          lw.className='vis byeR';
-          setTimeout(function(){if(lw.className==='vis byeR')lw.className='';paintIsland();},320);
-          vib(8);
-        }
-      },false);
-      lw.addEventListener('touchend',reset,false);
-      ab.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},false);
-      ab.addEventListener('touchmove',function(e){
-        if(x0===null)return;
-        e.preventDefault&&e.preventDefault();
-        var x=e.touches[0].clientX;
-        if(x0-x>44){   /* 左滑：胶囊+时间一起向左走 */
-          atomOff=true;
-          x0=null;
-          ab.className='bye';
-          var cks=clockEls();
-          for(var ci=0;ci<cks.length;ci++)if(cks[ci])cks[ci].style.transform='translateX(-460px)';
-          setTimeout(function(){
-            if(ab.className==='bye'){ab.className='';ab.innerHTML='';ab.style.right='';}
-            clockReset();
-            atomOff=false;
-            paintIsland();
-          },360);
-          vib(8);
-        }
-      },false);
-      ab.addEventListener('touchend',reset,false);
-    })();
     /* 状态刷新钩子：秒脉冲里已调 renderNcenter——让 paintIsland 一起跑 */
     var _rn2=renderNcenter;
     renderNcenter=function(){_rn2();paintIsland();};
@@ -5977,17 +5830,16 @@
   function clockEls(){
     return [document.querySelector('#asbar .clock'),document.getElementById('clock')];
   }
-  function clockSetAtomic(){/* 内联 transform 由调用处设置 */}
   function clockReset(){
     var cs=clockEls();
-    for(var i=0;i<cs.length;i++)if(cs[i]){cs[i].className=cs[i].id?'':'clock';cs[i].style.transform='';cs[i].style.visibility='';cs[i].classList&&cs[i].classList.remove&&cs[i].classList.remove('atomicR');}
+    for(var i=0;i<cs.length;i++)if(cs[i]){cs[i].className=cs[i].id?'':'clock';cs[i].style.transform='';cs[i].style.visibility='';}
   }
   function shrink6(x){
     x=(x||'').replace(/\s+/g,' ');
     if(x.length>6)x=x.slice(0,5)+'…';
     return x;
   }
-  function islNotiItem(){return getCookie('skyos_isl_noti')==='1'?(function(){var n=getNotes();return (n&&n.length&&(Date.now()-(n[0].tm||0)<4200))?n[0]:null;})():null;}
+  function islNotiItem(){return getCookie('skyos_isl_noti')==='1'?(function(){var n=getNotes();return (n&&n.length&&(Date.now()-(n[0].tm||0)<islHideMs()))?n[0]:null;})():null;}
   function islandState(){var l=islandList();return l.length?{k:l[0]}:null;}
   var musicLastStop=0;
   function musicFresh(){return Date.now()-musicLastStop<8000;}   /* 暂停后 8 秒内岛仍显示媒体 */
@@ -7291,12 +7143,12 @@
 
   /* 首次使用：欢迎通知 */
   if(getNotes()===null){
-    pushNote('SkyOS 团队','欢迎使用 SkyOS 3.0.0！灵动岛三样式、原子通知、实况窗与打断动画已就绪。');
+    pushNote('SkyOS 团队','欢迎使用 SkyOS 3.0.5！灵动岛与打断动画已就绪。');
     pushNote('音乐','《散步》已加入播放列表，去听听吧。');
   }
   /* 版本 cookie：版本变更时推送"已更新到最新版本"（boot 尾，通知系统已就绪） */
   (function(){
-    var cv='3.0.0';
+    var cv='3.0.5';
     var m=document.cookie.match(/(?:^|; )skyos_ver=([^;]*)/);
     var old='';try{old=m?JSON.parse(decodeURIComponent(m[1])).v:'';}catch(e){old='';}
     if(old!==cv){
