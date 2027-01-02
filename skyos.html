@@ -256,6 +256,7 @@
   .grp{background:#fff;border-radius:14px;margin:0 14px 10px;overflow:hidden;
     -webkit-box-shadow:0 1px 2px #0000000a;box-shadow:0 1px 2px #0000000a;
     -webkit-transition:background-color .25s ease;transition:background-color .25s ease}
+  .row>.sw{margin-left:auto}   /* 所有开关统一贴行最右 */
   .row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
     padding:14px 16px;border-top:1px solid #eef1f5;font-size:14.5px}
   .row:first-child{border-top:none}
@@ -776,7 +777,7 @@
               <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/><path d="M20.5 3.5v4h-4" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="ct">检查更新</div>
-            <span class="v" style="margin-right:4px">1.1.0</span>
+            <span class="v" style="margin-right:4px">2.0.0</span>
             <div class="chev"></div>
           </div>
           <div class="cell" id="cellLock">
@@ -798,7 +799,7 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="1.8"/><path d="M12 10.5v6" class="acc-s" stroke="#2e8b57" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" class="acc-f" fill="#2e8b57"/></svg>
             </div>
             <div class="ct">关于手机</div>
-            <span class="sub2">SkyOS 1.1.0</span>
+            <span class="sub2">SkyOS 2.0.0</span>
             <div class="chev"></div>
           </div>
         </div>
@@ -983,7 +984,7 @@
           <div class="sec">内存</div>
           <div class="grp">
             <div class="row"><span class="k">总容量</span><span class="v">16GB</span></div>
-            <div class="row"><span class="k">虚拟内存 <span class="v" id="pfVmV" style="font-size:13px;margin-left:4px">10GB</span></span><span class="sw on" id="swVm" style="display:inline-block;vertical-align:middle"></span></div>
+            <div class="row"><span class="k">虚拟内存 <span class="v" id="pfVmV" style="font-size:13px;margin-left:4px">10GB</span></span><span class="sw on" id="swVm"><b></b></span></div>
             <div class="row"><span class="k">已用</span><span class="v" id="pfMem">--</span></div>
             <div style="padding:4px 22px 10px">
               <div style="height:12px;border-radius:99px;background:#00000012;overflow:hidden">
@@ -1005,7 +1006,7 @@
           <div class="uplogo">
             <img src="skyos_logo.png" alt="SkyOS"/>
           </div>
-          <div class="upver">SkyOS 1.1.0</div>
+          <div class="upver">SkyOS 2.0.0</div>
           <div class="upstate" id="upState">已是最新版本</div>
           <div style="padding:26px 40px 8px">
             <span class="getb" id="upGo" style="display:inline-block;padding:12px 46px;font-size:15.5px">检查更新</span>
@@ -1049,7 +1050,7 @@
           <div class="brandRow"><img src="skyos_logo.png" alt="SkyOS"><span>SkyOS</span></div>
           <div class="osSub">轻快 · 纯粹 · 安全</div>
           <div class="verBig">1.1<i>.0</i></div>
-          <div class="verLbl">VERSION 1.1.0 · 正式版</div>
+          <div class="verLbl">VERSION 2.0.0 · 正式版</div>
         </div>
         <div class="sec">设备信息</div>
         <div class="grp">
@@ -1057,7 +1058,7 @@
           <div class="row"><span class="k">处理器</span><span class="v">Megpoid 2000S</span></div>
           <div class="row"><span class="k">存储组合</span><span class="v">16GB+512GB</span></div>
           <div class="row"><span class="k">电池容量</span><span class="v">6000mAh</span></div>
-          <div class="row"><span class="k">版本</span><span class="v">SkyOS 1.1.0</span></div>
+          <div class="row"><span class="k">版本</span><span class="v">SkyOS 2.0.0</span></div>
         </div>
         <div class="grp">
           <div class="row navopt" id="cellStorage">
@@ -1085,7 +1086,7 @@
           <div class="avo" style="background:#2f7cf6">S</div>
           <div class="cmain">
             <div class="cname">SkyOS 团队</div>
-            <div class="cprev">欢迎使用 SkyOS 1.1.0！本次更新带来…</div>
+            <div class="cprev">欢迎使用 SkyOS 2.0.0！本次更新带来…</div>
           </div>
           <span class="ctime">昨天</span>
         </div>
@@ -1282,7 +1283,7 @@
   </div>
 </div>
 <script>
-/* SkyOS 1.1.0 — 纯 ES5，兼容老内核 webview */
+/* SkyOS 2.0.0 — 纯 ES5，兼容老内核 webview */
 (function(){
   var app=document.getElementById('app');
   var launcher=document.getElementById('launcher');
@@ -2587,7 +2588,7 @@
       updBusy=false;
       go.innerHTML='检查更新';
       st.innerHTML='已是最新版本';
-      showBanner('检查更新','当前已是最新版本（SkyOS 1.1.0）','#3478f6',false);
+      showBanner('检查更新','当前已是最新版本（SkyOS 2.0.0）','#3478f6',false);
     },1300);
   }
   document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');renderVm();},false);
@@ -2675,7 +2676,7 @@
       ['out','懂，我回去改。ECHO 的翻配也排上日程了'],
       ['in','来了来了，搞完第一时间给我！']]},
     team:{name:'SkyOS 团队',msgs:[
-      ['in','欢迎使用 SkyOS 1.1.0！本次更新：全新桌面翻页、信息与音乐应用、更流畅的开合动画。'],
+      ['in','欢迎使用 SkyOS 2.0.0！本次更新：全新桌面翻页、信息与音乐应用、更流畅的开合动画。'],
       ['in','如需帮助，可在「设置 › 关于手机」检查系统更新。']]},
     note:{name:'Crusher-P',msgs:[
       ['in','The ECHO remix sounds great!'],
@@ -3682,7 +3683,7 @@
 
   /* 首次使用：欢迎通知 */
   if(getNotes()===null){
-    pushNote('SkyOS 团队','欢迎使用 SkyOS 1.1.0！桌面翻页、通知中心与多任务已就绪。');
+    pushNote('SkyOS 团队','欢迎使用 SkyOS 2.0.0！桌面翻页、通知中心与多任务已就绪。');
     pushNote('音乐','《散步》已加入播放列表，去听听吧。');
   }
   /* 打开即锁屏（亮起态：直接可上滑，不是黑屏也不是桌面） */
