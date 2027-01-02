@@ -182,8 +182,8 @@
   #pgSettings{z-index:1;pointer-events:auto}
   /* 被推页压住时（under 视差）不拦截点击：推页滑入动画期间也可交互 */
   #pgSettings.under{pointer-events:none}
-  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage,#pgPerf,#pgScut,#pgScutPick,#pgAcct{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show,#pgPerf.show,#pgScut.show,#pgScutPick.show,#pgAcct.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage,#pgPerf,#pgScut,#pgScutPick,#pgAcct,#pgLsCust{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show,#pgPerf.show,#pgScut.show,#pgScutPick.show,#pgAcct.show,#pgLsCust.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -552,6 +552,11 @@
   .upver{font-size:20px;font-weight:700;color:#1c2330;margin-top:14px}
   .upstate{font-size:13px;color:#8a93a3;margin-top:6px}
   .uplog{font-size:13.5px;line-height:2;color:#5b6675;padding:2px 22px 10px}
+  .lswalls{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:4px 16px 6px}
+  .lswall{width:56px;height:56px;border-radius:14px;margin:7px;cursor:pointer;position:relative;
+    -webkit-box-shadow:0 2px 8px #00000018;box-shadow:0 2px 8px #00000018}
+  .lswall.on::after{content:'';position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;
+    background:#2e8b57;border:2.5px solid #fff}
   .acct{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
     margin:6px 16px 14px;padding:14px;border-radius:16px;background:#fff;cursor:pointer;
     -webkit-box-shadow:0 2px 10px #0000000d;box-shadow:0 2px 10px #0000000d}
@@ -588,9 +593,9 @@
   .bfxword{position:absolute;top:50%;left:0;right:0;margin-top:-38px;text-align:center;
     font-size:58px;font-weight:700;letter-spacing:4px;white-space:nowrap}
   .bfxword span{display:inline-block;opacity:0;
-    background:-webkit-linear-gradient(120deg,#2e8b57,#57d99a,#2e8b57);
+    background:-webkit-linear-gradient(120deg,#ffffff,#cfe0ec,#ffffff);
     -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    color:#2e8b57;   /* 不支持 clip:text 的老内核降级纯绿 */
+    color:#ffffff;   /* 不支持 clip:text 的老内核降级纯白 */
     -webkit-transform:translateY(16px) scale(1.2);transform:translateY(16px) scale(1.2);
     -webkit-animation:bfxpop .62s cubic-bezier(.22,1.4,.36,1) forwards;
     animation:bfxpop .62s cubic-bezier(.22,1.4,.36,1) forwards}
@@ -601,14 +606,10 @@
   .bfxword span:nth-child(5){-webkit-animation-delay:.50s;animation-delay:.50s}
   @-webkit-keyframes bfxpop{to{opacity:1;-webkit-transform:none;transform:none}}
   @keyframes bfxpop{to{opacity:1;transform:none}}
-  /* 字母落位后的整词流光呼吸 */
-  .bfxword{-webkit-animation:bfxshine 2.2s ease .9s infinite;animation:bfxshine 2.2s ease .9s infinite}
-  @-webkit-keyframes bfxshine{0%,100%{-webkit-filter:brightness(1);filter:brightness(1)}
-    50%{-webkit-filter:brightness(1.55);filter:brightness(1.55)}}
   /* 斜向光波扫过 */
   .bfxglow{position:absolute;top:50%;left:0;right:0;height:120px;margin-top:-60px;opacity:0;
-    background:-webkit-linear-gradient(100deg,transparent 30%,#2e8b5733 46%,#ffffff42 50%,#2e8b5733 54%,transparent 70%);
-    background:linear-gradient(100deg,transparent 30%,#2e8b5733 46%,#ffffff42 50%,#2e8b5733 54%,transparent 70%);
+    background:-webkit-linear-gradient(100deg,transparent 30%,#ffffff1f 46%,#ffffff73 50%,#ffffff1f 54%,transparent 70%);
+    background:linear-gradient(100deg,transparent 30%,#ffffff1f 46%,#ffffff73 50%,#ffffff1f 54%,transparent 70%);
     background-size:280% 100%;background-repeat:no-repeat;background-position:120% 0;
     -webkit-animation:bfxsweep 1s ease .75s forwards;animation:bfxsweep 1s ease .75s forwards}
   @-webkit-keyframes bfxsweep{0%{opacity:0;background-position:120% 0}25%{opacity:1}
@@ -710,6 +711,9 @@
   .lsclock{margin-top:110px;text-align:center;font-size:64px;font-weight:200;color:#f2f5f9;
     letter-spacing:2px}
   .lsdate{text-align:center;font-size:14px;color:#aab3bf;margin-top:6px}
+  .lstext{text-align:center;font-size:13px;color:#ffffffb0;margin-top:26px;padding:0 30px;
+    text-shadow:0 1px 4px #00000033}
+  .lsclock.big{font-size:74px;font-weight:200;letter-spacing:2px}
   .lshint{position:absolute;left:0;right:0;bottom:56px;text-align:center;font-size:12.5px;
     color:#8a93a3;-webkit-animation:lspulse 2.4s ease-in-out infinite;animation:lspulse 2.4s ease-in-out infinite}
   @-webkit-keyframes lspulse{0%,100%{opacity:.5}50%{opacity:1}}
@@ -852,6 +856,13 @@
               <svg viewBox="0 0 24 24"><rect x="4" y="14" width="3" height="6" rx="1" fill="#7c5cff"/><rect x="10.5" y="9" width="3" height="11" rx="1" fill="#7c5cff"/><rect x="17" y="4" width="3" height="16" rx="1" fill="#7c5cff"/></svg>
             </div>
             <div class="ct">移动网络</div>
+            <div class="chev"></div>
+          </div>
+          <div class="cell navopt" id="cellLsCust">
+            <div class="cico" style="background:#7c5cff1a">
+              <svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="2.5" stroke="#7c5cff" stroke-width="1.7" fill="none"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="#7c5cff" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <div class="ct">锁屏自定义</div>
             <div class="chev"></div>
           </div>
           <div class="cell navopt" id="cellScut">
@@ -1070,6 +1081,28 @@
           <div class="row" id="stClean" style="cursor:pointer"><span class="k">清理缓存</span><span class="v" id="stCleanV">可释放 1.8GB</span></div>
         </div>
         <div class="hint">缓存清理会移除临时文件，不影响应用数据。</div>
+        </div>
+      </div>
+
+      <div class="pg" id="pgLsCust">
+        <div class="nav">
+          <span class="back" data-back="pgLsCust"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>锁屏自定义</h1>
+        </div>
+        <div class="pbody">
+          <div class="sec">壁纸渐变</div>
+          <div class="lswalls" id="lsWalls"></div>
+          <div class="sec">时钟风格</div>
+          <div class="grp">
+            <div class="row navopt lsclockopt" data-c="std"><span class="k">标准</span><span class="v" id="vLsStd"></span><span class="chev"></span></div>
+            <div class="row navopt lsclockopt" data-c="big"><span class="k">极简大字</span><span class="v" id="vLsBig"></span><span class="chev"></span></div>
+          </div>
+          <div class="sec">锁屏文字</div>
+          <div class="grp">
+            <div class="row"><span class="k">显示文字</span><input id="lsTextIn" type="text" placeholder="留空则不显示" maxlength="24" class="acin" style="width:150px"/></div>
+          </div>
+          <div class="hint" style="padding:2px 22px 10px">也可以在锁屏界面长按空白处进入这里。提示：锁屏长按后需先解锁。</div>
+          <div style="padding:16px 40px;text-align:center"><span class="getb" id="lsPrevBtn" style="display:inline-block;padding:11px 52px;font-size:15px">立即锁定查看</span></div>
         </div>
       </div>
 
@@ -1415,6 +1448,7 @@
       <div class="lsface">
         <div class="lsclock" id="lsClock">--:--</div>
         <div class="lsdate" id="lsDate"></div>
+        <div class="lstext" id="lsText"></div>
         <div class="lshint" id="lsHint">上滑解锁</div>
       </div>
       <div class="lspad">
@@ -1805,7 +1839,7 @@
     /* 不重置页面：后台保留界面，点图标恢复原本停留的页 */
     /* curPage 与 DOM 实际 show 的页对齐（多级推页后变量可能失同步） */
     (function(){
-      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage','pgPerf','pgScut','pgScutPick','pgAcct'];
+      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage','pgPerf','pgScut','pgScutPick','pgAcct','pgLsCust'];
       pageStack=[];
       for(var i=0;i<ids.length;i++){
         var el=document.getElementById(ids[i]);
@@ -1887,7 +1921,7 @@
     pgSettings.className='pg';
     pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
     pgApps.className='pg'; pgLock.className='pg'; pgHealth.className='pg';
-    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg'; pgPerf.className='pg'; pgScut.className='pg'; pgScutPick.className='pg'; pgAcct.className='pg';
+    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg'; pgPerf.className='pg'; pgScut.className='pg'; pgScutPick.className='pg'; pgAcct.className='pg'; pgLsCust.className='pg';
     curPage='pgSettings'; pageStack=[];
   }
   /* ===== 多任务：多卡后台模式 ===== */
@@ -2030,7 +2064,7 @@
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   var pageStack=[];
   function showPage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct,pgLsCust:pgLsCust};
     if(!map[id])return;
     if(pageStack[pageStack.length-1]===id)return;
     pageStack.push(id);
@@ -2039,7 +2073,7 @@
     map[id].className='pg show';pgSettings.className='pg under';
   }
   function hidePage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct,pgLsCust:pgLsCust};
     if(pageStack[pageStack.length-1]!==id)return;
     map[id].className='pg';
     map[id].style.zIndex='';
@@ -2880,6 +2914,99 @@
       }
     },5000);
   })();
+  /* ===== 锁屏自定义 ===== */
+  var LSWALLS=[
+    {n:'原装深蓝',g:'linear-gradient(180deg,#1a2030,#0c0f16)'},
+    {n:'GUMI 绿',g:'linear-gradient(160deg,#1f5c3d,#2e8b57 55%,#57c98a)'},
+    {n:'夜幕蓝',g:'linear-gradient(160deg,#0e1a2e,#1c3a5e 55%,#2d5f8a)'},
+    {n:'暗夜紫',g:'linear-gradient(160deg,#241a3d,#3c2a66 55%,#5a4391)'},
+    {n:'暮色橙',g:'linear-gradient(160deg,#4a2410,#8a4a1d 55%,#c97a35)'},
+    {n:'玫瑰粉',g:'linear-gradient(160deg,#4a1a2e,#7c3352 55%,#a85a78)'},
+    {n:'墨石黑',g:'linear-gradient(160deg,#101418,#1c232a 55%,#2a333d)'}
+  ];
+  function getLsCust(){return getJson('skyos_lscust',{w:0,c:'std',t:''});}
+  function applyLsCust(){
+    var C=getLsCust();
+    var ls=document.getElementById('lockscreen');
+    if(LSWALLS[C.w])ls.style.background=LSWALLS[C.w].g;
+    var ck=document.getElementById('lsClock');
+    ck.className='lsclock'+(C.c==='big'?' big':'');
+    var tx=document.getElementById('lsText');
+    if(C.t){tx.style.display='';tx.innerHTML=esc(C.t);}
+    else tx.style.display='none';
+  }
+  function renderLsCust(){
+    var C=getLsCust(),h='',i;
+    for(i=0;i<LSWALLS.length;i++)h+='<div class="lswall'+(C.w===i?' on':'')+'" data-i="'+i+'" style="background:'+LSWALLS[i].g+'" title="'+LSWALLS[i].n+'"></div>';
+    document.getElementById('lsWalls').innerHTML=h;
+    var wl=document.querySelectorAll('.lswall');
+    for(i=0;i<wl.length;i++)(function(el){
+      el.addEventListener('click',function(){
+        var A=getLsCust();A.w=parseInt(el.getAttribute('data-i'),10);setJson('skyos_lscust',A);
+        renderLsCust();applyLsCust();
+      },false);
+    })(wl[i]);
+    document.getElementById('vLsStd').innerHTML=C.c==='std'?'✓':'';
+    document.getElementById('vLsBig').innerHTML=C.c==='big'?'✓':'';
+    var tin=document.getElementById('lsTextIn');
+    if(document.activeElement!==tin)tin.value=C.t;
+    tin.style.background='transparent';
+  }
+  document.getElementById('cellLsCust').addEventListener('click',function(){
+    showPage('pgLsCust');renderLsCust();
+  },false);
+  var copts=document.querySelectorAll('.lsclockopt');
+  for(var ci2=0;ci2<copts.length;ci2++)(function(el){
+    el.addEventListener('click',function(){
+      var A=getLsCust();A.c=el.getAttribute('data-c');setJson('skyos_lscust',A);
+      renderLsCust();applyLsCust();
+    },false);
+  })(copts[ci2]);
+  function saveLsText(){
+    var A=getLsCust();A.t=document.getElementById('lsTextIn').value.slice(0,24);
+    setJson('skyos_lscust',A);applyLsCust();
+  }
+  document.getElementById('lsTextIn').addEventListener('input',saveLsText,false);
+  document.getElementById('lsTextIn').addEventListener('keyup',saveLsText,false);
+  document.getElementById('lsPrevBtn').addEventListener('click',function(){
+    if(typeof pageStack!=='undefined'&&pageStack.length){while(pageStack.length)hidePage(pageStack[pageStack.length-1]);}
+    if(typeof inApp!=='undefined'&&inApp)goHome();
+    setTimeout(function(){if(typeof lockNow==='function')lockNow();},250);
+  },false);
+  applyLsCust();
+  /* 锁屏长按空白 → 进入锁屏自定义（需解锁） */
+  (function(){
+    var lpT=null,fired=false;
+    var ls=document.getElementById('lockscreen');
+    ls.addEventListener('touchstart',function(e){
+      if(!locked)return;
+      var t=e.target;
+      var cls=''+(t.className||'');
+      if(cls.indexOf('lskeys')>=0||cls.indexOf('lskey')>=0||cls.indexOf('lspad')>=0||t.id==='lsBack'||cls.indexOf('lsdots')>=0)return;
+      fired=false;
+      lpT=setTimeout(function(){fired=true;},650);
+    },false);
+    ls.addEventListener('touchmove',function(){if(lpT){clearTimeout(lpT);lpT=null;}},false);
+    ls.addEventListener('touchend',function(){
+      if(lpT){clearTimeout(lpT);lpT=null;}
+      if(fired){
+        fired=false;
+        if(getPwd()){
+          showBanner('锁屏','长按自定义需先解锁','#8a93a3',false);
+          return;
+        }
+        showBanner('锁屏','长按检测成功，进入锁屏自定义','#7c5cff',false);
+        setTimeout(function(){
+          if(typeof unlock==='function')unlock();
+          setTimeout(function(){
+            if(typeof openSettings==='function')openSettings();
+            setTimeout(function(){showPage('pgLsCust');renderLsCust();},450);
+          },500);
+        },250);
+      }
+    },false);
+  })();
+
   /* ===== MegAccount ===== */
   var pendCode=null,pendPhone='';
   function getAcct(){return getJson('skyos_acct',{u:'',phone:'',find:1});}
@@ -3840,6 +3967,12 @@
     return '#'+ch((n>>16)&255)+ch((n>>8)&255)+ch(n&255);
   }
   function paintLockBg(){
+    /* 锁屏自定义壁纸优先于主题色渐变 */
+    if(typeof LSWALLS!=='undefined'&&getCookie('skyos_lscust')){
+      var C=null;
+      try{C=JSON.parse(decodeURIComponent(getCookie('skyos_lscust')));}catch(e){C=null;}
+      if(C&&LSWALLS[C.w]){LSEL.style.background=LSWALLS[C.w].g;return;}
+    }
     var h=P.accent||'#2e8b57';
     LSEL.style.background='linear-gradient(180deg,'+shade(h,-0.35)+','+shade(h,-0.68)+')';
   }
@@ -4274,7 +4407,7 @@
     var bf=document.getElementById('bootfx');
     bf.className='';
     rebfx(bf);
-    setTimeout(function(){bf.className='hide';},2400);
+    setTimeout(function(){bf.className='hide';},2750);
     if(cb)cb();
   }
   function rebfx(bf){   /* 重启动画：字母逐字重弹 */
