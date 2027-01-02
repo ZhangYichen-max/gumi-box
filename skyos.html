@@ -717,7 +717,7 @@
   .volrow .vl{font-size:13.5px;color:#5a6572;margin-bottom:8px}
   .volrow input[type=range]{width:100%}
   .tonerow{padding:4px 0}
-  #statbar{position:absolute;top:10px;left:50%;z-index:46;pointer-events:auto;display:none;
+  #statbar{position:absolute;top:10px;left:50%;z-index:63;pointer-events:auto;display:none;
     -webkit-transform:translateX(-50%);transform:translateX(-50%);text-align:center;white-space:nowrap}
   #statbar .statcap + .statcap{margin-left:5px}
   #statbar.show{display:block;-webkit-animation:isleIn .34s cubic-bezier(.34,1.5,.64,1) both;animation:isleIn .34s cubic-bezier(.34,1.5,.64,1) both}
@@ -737,7 +737,7 @@
     text-align:center;line-height:16px;
     -webkit-box-shadow:0 2px 8px #0000004d;box-shadow:0 2px 8px #0000004d}
   /* 展开岛 */
-  #islext{position:absolute;top:6px;left:50%;z-index:47;display:none;
+  #islext{position:absolute;top:6px;left:50%;z-index:64;display:none;
     background:#111418;color:#fff;border-radius:22px;
     padding:10px 16px 12px;width:262px;-webkit-box-sizing:border-box;box-sizing:border-box;
     -webkit-box-shadow:0 8px 30px #00000066;box-shadow:0 8px 30px #00000066;
@@ -1849,7 +1849,7 @@
     </div>
     <div id="nbar"></div>
     <div id="statbar"></div>
-    <div id="islext" style="display:none"></div>
+    <div id="islext"></div>
     <div id="banner">
       <div class="bico" id="bnIco"></div>
       <div class="bmain">
@@ -5076,17 +5076,14 @@
     var extT1=null;
     function openExt(){
       renderExt();
-      if(ext.style.display==='none'||ext.className.indexOf('vis')<0){
-        ext.className='vis';
-        void ext.offsetWidth;
-        ext.className='vis show';
-      }else{
-        ext.className='vis show';
-      }
+      ext.style.display='';
+      ext.className='vis';
+      void ext.offsetWidth;
+      ext.className='vis show';
       expanded=true;
     }
     function closeExt(){
-      if(!expanded&&ext.style.display==='none')return;
+      if(!expanded)return;
       expanded=false;
       ext.className='vis';
       setTimeout(function(){
@@ -5367,18 +5364,34 @@
   var musicLastStop=0;
   function musicFresh(){return Date.now()-musicLastStop<8000;}   /* 暂停后 8 秒内岛仍显示媒体 */
   function statCaps(){
-    var l=islandList(),h='',i;
-    for(i=0;i<l.length;i++){
-      if(l[i]==='music')h+='<span class="statcap">'+IMUS+'<b style="font-weight:600">'+(SONGS[mIdx]?SONGS[mIdx].t:'音乐')+'</b></span>';
-      else if(l[i]==='timer')h+='<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtT(tmrLeft)+'</b>'+(tmrRun?'':'<i style="font-style:normal;font-size:9px;margin-left:4px;opacity:.7">⏸</i>')+'</span>';
-      else if(l[i]==='stop')h+='<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtMS(swMs)+'</b></span>';
-      else{
-        var did=l[i].slice(3),dit=null,q;
-        for(q=0;q<STORE.length;q++)if(STORE[q].id===did)dit=STORE[q];
-        h+='<span class="statcap">'+IDLD+'<b style="font-weight:600">'+(dit?dit.name:'下载')+' '+Math.round(installing[did]||0)+'%</b></span>';
-      }
+    var l=islandList();
+    if(!l.length)return '';
+    if(l.length===1){
+      var k=l[0];
+      if(k==='music')return '<span class="statcap">'+IMUS+'<b style="font-weight:600">'+(SONGS[mIdx]?SONGS[mIdx].t:'音乐')+'</b></span>';
+      if(k==='timer')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtT(tmrLeft)+'</b>'+(tmrRun?'':'<i style="font-style:normal;font-size:9px;margin-left:4px;opacity:.7">⏸</i>')+'</span>';
+      if(k==='stop')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtMS(swMs)+'</b></span>';
+      var did=k.slice(3),dit=null,q;
+      for(q=0;q<STORE.length;q++)if(STORE[q].id===did)dit=STORE[q];
+      return '<span class="statcap">'+IDLD+'<b style="font-weight:600">'+(dit?dit.name:'下载')+' '+Math.round(installing[did]||0)+'%</b></span>';
     }
-    return h;
+    /* 多任务：一颗岛，图标并排 + 计数 + 主任务摘要 */
+    var ico='',i,mainTxt='';
+    for(i=0;i<l.length;i++){
+      if(l[i]==='music'){ico+=IMUS;if(!mainTxt)mainTxt=(SONGS[mIdx]?SONGS[mIdx].t:'音乐');}
+      else if(l[i]==='timer'){ico+=ISECT;if(!mainTxt)mainTxt=fmtT(tmrLeft)+(tmrRun?'':' ⏸');}
+      else if(l[i]==='stop'){ico+=ISECT;if(!mainTxt)mainTxt=fmtMS(swMs);}
+      else{ico+=IDLD;if(!mainTxt)mainTxt='下载 '+Math.round(installing[l[i].slice(3)]||0)+'%';}
+    }
+    var sp='<i style="font-style:normal;opacity:.45;margin:0 5px;display:inline-block">|</i>';
+    var icoHtml='';
+    for(i=0;i<l.length;i++){
+      var one=(l[i]==='music')?IMUS:((l[i]==='timer'||l[i]==='stop')?ISECT:IDLD);
+      if(i>0)icoHtml+=sp;
+      icoHtml+=one;
+    }
+    return '<span class="statcap">'+icoHtml+
+      '<b style="font-weight:600">'+mainTxt+'</b><i style="font-style:normal;background:#ffffff26;border-radius:99px;padding:1px 6px;font-size:9.5px;margin-left:6px;vertical-align:1px">+'+(l.length-1)+'</i></span>';
   }
   /* 通知中心渲染挂钩：列表头部插状态行 */
   var _renderNcenter0=renderNcenter;
