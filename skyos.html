@@ -581,6 +581,25 @@
   .appwin.dk .creply input{background:#242b36;color:#eef2f6;border-color:#ffffff1a}
   .creply span{margin-left:9px;font-size:14.5px;font-weight:600;color:#2e8b57;cursor:pointer;padding:6px 4px}
   #convPage .bubbles{bottom:52px}
+  /* 开机动画 */
+  #bootfx{position:absolute;inset:0;z-index:9999;background:#000;
+    display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
+    -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+    opacity:1;-webkit-transition:opacity .45s ease;transition:opacity .45s ease}
+  #bootfx.hide{opacity:0;pointer-events:none}
+  #bootfx img{width:88px;height:88px;-webkit-border-radius:24px;border-radius:24px;
+    -webkit-animation:bfxin 1.1s ease both;animation:bfxin 1.1s ease both}
+  .bfxname{margin-top:16px;font-size:27px;font-weight:600;color:#eef2f6;letter-spacing:2px;
+    -webkit-animation:bfxin 1.3s ease both;animation:bfxin 1.3s ease both}
+  .bfxk{margin-top:7px;font-size:11.5px;color:#8a93a3;letter-spacing:1px;
+    -webkit-animation:bfxin 1.5s ease both;animation:bfxin 1.5s ease both}
+  .bfxbar{width:150px;height:3px;border-radius:99px;background:#ffffff1c;margin-top:26px;overflow:hidden}
+  .bfxbar i{display:block;height:100%;width:0;background:#2e8b57;border-radius:99px;
+    -webkit-animation:bfxbar 2s ease .3s forwards;animation:bfxbar 2s ease .3s forwards}
+  @-webkit-keyframes bfxin{from{opacity:0;-webkit-transform:scale(.82) translateY(8px);transform:scale(.82) translateY(8px)}to{opacity:1;-webkit-transform:none;transform:none}}
+  @keyframes bfxin{from{opacity:0;transform:scale(.82) translateY(8px)}to{opacity:1;transform:none}}
+  @-webkit-keyframes bfxbar{to{width:100%}}
+  @keyframes bfxbar{to{width:100%}}
   /* 计算器 */
   .cwrap{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;
     -webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:flex-end;justify-content:flex-end;
@@ -890,6 +909,20 @@
         </div>
         <div class="pbody">
         <div class="list">
+          <div class="cell" id="cellReboot">
+            <div class="cico" style="background:#3478f61a">
+              <svg viewBox="0 0 24 24"><path d="M12 4v8" stroke="#3478f6" stroke-width="2" stroke-linecap="round"/><path d="M6.2 8.2a8 8 0 1 1-1.5 4.6" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </div>
+            <div class="ct">重新启动</div>
+            <div class="chev"></div>
+          </div>
+          <div class="cell" id="cellPower">
+            <div class="cico" style="background:#8a93a31a">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="none" stroke="#8a93a3" stroke-width="1.9"/><path d="M12 3.6v6" stroke="#8a93a3" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="ct red">关机</div>
+            <div class="chev"></div>
+          </div>
           <div class="cell" id="cellReset">
             <div class="cico" style="background:#e0483e1a">
               <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-6.7 3" fill="none" stroke="#e0483e" stroke-width="1.9" stroke-linecap="round"/><path d="M5 3v4h4" fill="none" stroke="#e0483e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1397,6 +1430,12 @@
       <div class="navbtn" id="nbMt"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4"/></svg></div>
     </div>
 
+    <div id="bootfx">
+      <img src="skyos_logo.png" alt=""/>
+      <div class="bfxname">SkyOS</div>
+      <div class="bfxk">MegpoidKernel 2.0</div>
+      <div class="bfxbar"><i></i></div>
+    </div>
   </div>
 </div>
 <script>
@@ -1586,7 +1625,7 @@
   }
   renderBatt();
   setInterval(function(){
-    BATT=(BATT<=1)?100:(BATT-1);
+    if(BATT>0)BATT=BATT-1;   /* 电量耗尽停在 0，由重启轮询接管 */
     setCookie('skyos_batt',''+BATT);
     renderBatt();
     if(BATT===20)pushNote('电池','电量已低于 20%，请及时充电。');
@@ -1733,6 +1772,7 @@
     ]);
   }
   desk.addEventListener('touchstart',function(e){
+    if(locked)return;
     if(!deskIsBlank(e.target))return;
     dpT=setTimeout(deskMenu,500);
   },false);
@@ -2592,6 +2632,7 @@
   /* 桌面空白横滑翻页 */
   var swX=0,swY=0,swiping=false;
   desk.addEventListener('touchstart',function(e){
+    if(locked)return;   /* 锁屏上滑不解锁到桌面翻页 */
     if(!deskIsBlank(e.target))return;
     if(!e.touches||!e.touches[0])return;
     swX=e.touches[0].clientX; swY=e.touches[0].clientY; swiping=true;
@@ -2790,6 +2831,43 @@
   bindNavLP(document.getElementById('nbMt'),'mt');
   bindNavLP(document.getElementById('nbBack'),'bk');
 
+  /* ===== 重启 / 关机 ===== */
+  document.getElementById('cellReboot').addEventListener('click',function(){
+    if(typeof inApp!=='undefined'&&inApp)goHome();
+    document.getElementById('bootfx').className='';
+    var bar=document.querySelector('#bootfx .bfxbar i');
+    if(bar){bar.style.webkitAnimation='none';bar.style.animation='none';void bar.offsetWidth;bar.style.webkitAnimation='';bar.style.animation='';}
+    setTimeout(function(){location.reload();},2300);
+  },false);
+  document.getElementById('cellPower').addEventListener('click',function(){
+    verifyPwd('输入锁屏密码以关机',function(){
+      var bf=document.getElementById('bootfx');
+      bf.className='';
+      bf.querySelector('.bfxname').innerHTML='正在关机…';
+      bf.querySelector('.bfxk').innerHTML='SkyOS 2.0.0';
+      var im=bf.querySelector('img');
+      im.style.webkitAnimation='none';im.style.animation='none';im.style.opacity='.55';
+      bf.querySelector('.bfxbar').style.display='none';
+      if(typeof pageStack!=='undefined'&&pageStack.length)goHome();
+      setTimeout(function(){
+        document.getElementById('phone').style.opacity='0';
+        setTimeout(function(){location.href='https://zhangyichen.asia/';},600);
+      },1500);
+    });
+  },false);
+  /* 电量耗尽自动重启 */
+  (function(){
+    var t=setInterval(function(){
+      if(BATT<=1){
+        clearInterval(t);
+        setCookie('skyos_batt','100');
+        var bf=document.getElementById('bootfx');
+        bf.className='';
+        bf.querySelector('.bfxname').innerHTML='电量耗尽，正在重启…';
+        setTimeout(function(){location.reload();},2400);
+      }
+    },5000);
+  })();
   /* ===== MegAccount ===== */
   var pendCode=null,pendPhone='';
   function getAcct(){return getJson('skyos_acct',{u:'',phone:'',find:1});}
@@ -3863,6 +3941,7 @@
   /* ===== 密码验证弹层（修改/关闭密码、恢复出厂） ===== */
   var vLayer=null,vCb=null,vBuf='';
   function verifyPwd(title,cb){
+    if(!getPwd()){cb();return;}   /* 未设密码：直接放行 */
     vCb=cb;vBuf='';
     if(!vLayer){
       vLayer=document.createElement('div');
@@ -4178,6 +4257,19 @@
       document.cookie='skyos_ver='+encodeURIComponent(JSON.stringify({v:cv}))+';expires='+d.toGMTString()+';path=/';
     }
   })();
+  /* ===== 开机动画 ===== */
+  function playBoot(cb){
+    var bf=document.getElementById('bootfx');
+    bf.className='';
+    var bar=bf.querySelector('.bfxbar i');
+    if(bar){bar.style.webkitAnimation='none';bar.style.animation='none';
+      void bar.offsetWidth;bar.style.webkitAnimation='';bar.style.animation='';}
+    setTimeout(function(){bf.className='hide';},2400);
+    if(cb)cb();
+  }
+  playBoot();
+  /* 电量耗尽：自动重启回到 100% */
+  var oldBattTick=null;   /* 占位说明，实际拦截在电量 interval 内 */
   /* 打开即锁屏（亮起态：直接可上滑，不是黑屏也不是桌面） */
   locked=true; lsAwake=true; lsBuf='';
   LSEL.className='show awake';
