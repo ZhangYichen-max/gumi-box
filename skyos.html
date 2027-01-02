@@ -766,7 +766,9 @@
   .galdel{position:absolute;top:14px;right:14px;padding:8px 16px;border-radius:99px;background:#e0483ecc;
     color:#fff;font-size:13.5px;cursor:pointer}
   /* 电话 */
-  .getb{color:#fff}
+  .getb.solid{background:#2e9d5f;color:#fff}
+  .getb.solid:active{background:#25824e}
+  #app.dk .getb.solid{background:#2e9d5f}
   #ctDel{color:#e0483e}
   .navact{position:absolute;right:18px;top:14px;font-size:14.5px;color:#2e8b57;cursor:pointer}
   .phdial{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;
@@ -1331,7 +1333,7 @@
             <div class="row"><span class="k">显示文字</span><input id="lsTextIn" type="text" placeholder="留空则不显示" maxlength="24" class="acin" style="width:150px"/></div>
           </div>
           <div class="hint" style="padding:2px 22px 10px">也可以在锁屏界面长按空白处进入这里。提示：锁屏长按后需先解锁。</div>
-          <div style="padding:16px 40px;text-align:center"><span class="getb" id="lsPrevBtn" style="display:inline-block;padding:11px 52px;font-size:15px">立即锁定查看</span></div>
+          <div style="padding:16px 40px;text-align:center"><span class="getb solid" id="lsPrevBtn" style="display:inline-block;padding:11px 52px;font-size:15px">立即锁定查看</span></div>
         </div>
       </div>
 
@@ -1577,7 +1579,7 @@
       </div>
       <div class="alpanel" id="alP_alarm" style="display:none">
         <div id="alList"></div>
-        <div style="padding:14px 40px 10px;text-align:center;position:relative;z-index:2"><span class="getb" id="alAdd" style="display:inline-block;padding:10px 44px;font-size:14px">＋ 新建闹钟</span></div>
+        <div style="padding:14px 40px 10px;text-align:center;position:relative;z-index:2"><span class="getb solid" id="alAdd" style="display:inline-block;padding:10px 44px;font-size:14px">＋ 新建闹钟</span></div>
         <div id="alEdit" style="display:none;padding:6px 22px 14px;position:relative;z-index:2">
           <div class="grp">
             <div class="row"><span class="k">时间</span>
@@ -1587,7 +1589,7 @@
             <div class="row"><span class="k">标签</span><input id="alLbl" type="text" class="acin" placeholder="闹钟" maxlength="10" style="width:130px"/></div>
           </div>
           <div style="padding:12px 0 4px;text-align:center">
-            <span class="getb" id="alSave" style="display:inline-block;padding:10px 40px;font-size:14px">保存</span>
+            <span class="getb solid" id="alSave" style="display:inline-block;padding:10px 40px;font-size:14px">保存</span>
             <span id="alCancel" style="color:#8a93a3;font-size:13.5px;margin-left:22px;cursor:pointer">取消</span>
           </div>
         </div>
@@ -1653,7 +1655,7 @@
             <div class="row"><span class="k">姓名</span><input id="ctName" type="text" placeholder="联系人姓名" class="acin" maxlength="12" style="width:150px"/></div>
             <div class="row"><span class="k">号码</span><input id="ctTel" type="tel" placeholder="11 位手机号" class="acin" maxlength="12" style="width:150px"/></div>
           </div>
-          <div style="padding:18px 40px 8px;text-align:center"><span class="getb" id="ctSave" style="display:inline-block;padding:11px 52px;font-size:15px">保存</span></div>
+          <div style="padding:18px 40px 8px;text-align:center"><span class="getb solid" id="ctSave" style="display:inline-block;padding:11px 52px;font-size:15px">保存</span></div>
           <div style="padding:0 40px;text-align:center"><span id="ctDel" style="color:#e0483e;font-size:13.5px;cursor:pointer">删除联系人</span></div>
         </div>
       </div>
@@ -4679,7 +4681,7 @@
           var ch='';for(var ci=0;ci<SIDECOLORS.length;ci++)ch+='<span class="sdcol'+(sidePickColor===SIDECOLORS[ci]?' on':'')+'" data-c="'+SIDECOLORS[ci]+'" style="background:'+SIDECOLORS[ci]+'"></span>';
           return ch;})()+'</span></div>'+
         '</div>'+
-        '<div style="padding:14px 40px 8px;text-align:center"><span class="getb" id="sdInstall" style="display:inline-block;padding:11px 48px;font-size:14.5px">安装到主屏幕</span></div>'+
+        '<div style="padding:14px 40px 8px;text-align:center"><span class="getb solid" id="sdInstall" style="display:inline-block;padding:11px 48px;font-size:14.5px">安装到主屏幕</span></div>'+
         '<div style="padding:0 40px;text-align:center"><span id="sdCancelPick" style="color:#8a93a3;font-size:13px;cursor:pointer">取消</span></div>';
     }
     h+='<div class="sec">已侧载（'+a.length+'）</div>';
@@ -5411,7 +5413,7 @@
   (function(){
     var cv=document.createElement('div');
     cv.style.cssText='padding:14px 40px;text-align:center';
-    cv.innerHTML='<span class="getb" id="ctCall2" style="display:inline-block;padding:11px 52px;font-size:15px;background:#2e9d5f">呼叫</span>';
+    cv.innerHTML='<span class="getb solid" id="ctCall2" style="display:inline-block;padding:11px 52px;font-size:15px;background:#2e9d5f">呼叫</span>';
     var del=document.getElementById('ctDel');
     del.parentNode.insertBefore(cv,del);
     document.getElementById('ctCall2').addEventListener('click',function(){
@@ -6163,7 +6165,7 @@
     var bf=document.getElementById('bootfx');
     bf.className='';
     rebfx(bf);
-    setTimeout(function(){bf.className='hide';},2750);
+    setTimeout(function(){bf.className='hide';},1750);
     if(cb)cb();
   }
   function rebfx(bf){   /* 重启动画：字母逐字重弹 */
