@@ -718,17 +718,25 @@
   .volrow input[type=range]{width:100%}
   .tonerow{padding:4px 0}
   #statbar{position:absolute;top:10px;left:50%;z-index:46;pointer-events:auto;display:none;
-    -webkit-transform:translateX(-50%);transform:translateX(-50%);text-align:center}
+    -webkit-transform:translateX(-50%);transform:translateX(-50%);text-align:center;white-space:nowrap}
+  #statbar .statcap + .statcap{margin-left:5px}
   #statbar.show{display:block}
   #statbar .statcap{display:inline-block;background:#111418;color:#fff;font-size:11.5px;
     padding:5px 18px 5px 14px;border-radius:99px;margin:0;letter-spacing:.5px;
     text-align:center;line-height:16px;
     -webkit-box-shadow:0 2px 8px #0000004d;box-shadow:0 2px 8px #0000004d}
   /* 展开岛 */
-  #islext{position:absolute;top:6px;left:50%;z-index:47;-webkit-transform:translateX(-50%);
-    transform:translateX(-50%);background:#111418;color:#fff;border-radius:22px;
-    padding:10px 16px 12px;width:250px;-webkit-box-sizing:border-box;box-sizing:border-box;
-    -webkit-box-shadow:0 8px 30px #00000066;box-shadow:0 8px 30px #00000066}
+  #islext{position:absolute;top:6px;left:50%;z-index:47;display:none;
+    background:#111418;color:#fff;border-radius:22px;
+    padding:10px 16px 12px;width:262px;-webkit-box-sizing:border-box;box-sizing:border-box;
+    -webkit-box-shadow:0 8px 30px #00000066;box-shadow:0 8px 30px #00000066;
+    -webkit-transform:translateX(-50%) scale(.55);transform:translateX(-50%) scale(.55);
+    opacity:0;-webkit-transform-origin:50% 0;transform-origin:50% 0;
+    -webkit-transition:opacity .2s ease,-webkit-transform .22s cubic-bezier(.34,1.4,.64,1);
+    transition:opacity .2s ease,transform .22s cubic-bezier(.34,1.4,.64,1)}
+  #islext.vis{display:block}
+  #islext.show{opacity:1;-webkit-transform:translateX(-50%) scale(1);transform:translateX(-50%) scale(1)}
+  #islext .ixcard + .ixcard{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff1a}
   #islext .ixname{font-size:12px;color:#cfd6dd;text-align:center;margin-bottom:6px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #islext .ixprog{height:3px;border-radius:99px;background:#ffffff22;margin:6px 4px 10px;overflow:hidden}
@@ -4980,59 +4988,100 @@
       },620);
     }
     function renderExt(){
-      var st=islandState();
-      if(!st){expanded=false;ext.style.display='none';return;}
+      var list=islandList();
+      if(!list.length){closeExt();return;}
       var h='',i;
-      if(st.k==='music'){
-        var song=SONGS[mIdx]||{t:'音乐',a:'',d:1};
-        h+='<div class="ixname">'+esc(song.t)+' — '+esc(song.a||'')+'</div>'+
-          '<div class="ixprog"><i id="ixp" style="width:'+Math.min(100,mPos/song.d*100)+'%"></i></div>'+
-          '<div class="ixbtns">'+
-          '<span class="ixb" id="ixPrev">'+svgPrev()+'</span>'+
-          '<span class="ixb main" id="ixPlay">'+(mPlaying?svgPause():svgPlay())+'</span>'+
-          '<span class="ixb" id="ixNext">'+svgNext()+'</span></div>';
-      }else if(st.k==='timer'){
-        h+='<div class="ixname">计时器 '+fmtT(tmrLeft)+'</div>'+
-          '<div class="ixbtns">'+
-          '<span class="ixb main" id="ixTP">'+(tmrRun?svgPause():svgPlay())+'</span>'+
-          '<span class="ixb" id="ixTE">'+svgStop()+'</span></div>';
-      }else{
-        h+='<div class="ixname">秒表 '+fmtMS(swMs)+'</div>'+
-          '<div class="ixprog"><i style="width:'+Math.min(100,(swMs%60000)/600)+'%"></i></div>'+
-          '<div class="ixbtns">'+
-          '<span class="ixb main" id="ixSG">'+(swRun?svgStop():svgPlay())+'</span>'+
-          '<span class="ixb" id="ixSL">'+svgLap()+'</span>'+
-          '<span class="ixb" id="ixSR">'+svgStop()+'</span></div>';
+      function cardHead(k,label){
+        return '<div class="ixname" data-app="'+k+'" style="cursor:pointer">'+label+'</div>';
+      }
+      for(i=0;i<list.length;i++){
+        var k=list[i];
+        h+='<div class="ixcard" data-k="'+k+'">';
+        if(k==='music'){
+          var song=SONGS[mIdx]||{t:'音乐',a:'',d:1};
+          h+=cardHead('music',esc(song.t)+' — '+esc(song.a||''))+
+            '<div class="ixprog"><i style="width:'+Math.min(100,mPos/song.d*100)+'%"></i></div>'+
+            '<div class="ixbtns">'+
+            '<span class="ixb" data-act="prev">'+svgPrev()+'</span>'+
+            '<span class="ixb main" data-act="play">'+(mPlaying?svgPause():svgPlay())+'</span>'+
+            '<span class="ixb" data-act="next">'+svgNext()+'</span></div>';
+        }else if(k==='timer'){
+          h+=cardHead('timer','计时器 '+fmtT(tmrLeft))+
+            '<div class="ixbtns">'+
+            '<span class="ixb main" data-act="tp">'+(tmrRun?svgPause():svgPlay())+'</span>'+
+            '<span class="ixb" data-act="te">'+svgStop()+'</span></div>';
+        }else{
+          h+=cardHead('stop','秒表 '+fmtMS(swMs))+
+            '<div class="ixbtns">'+
+            '<span class="ixb main" data-act="sg">'+(swRun?svgStop():svgPlay())+'</span>'+
+            '<span class="ixb" data-act="sl">'+svgLap()+'</span>'+
+            '<span class="ixb" data-act="sr">'+svgStop()+'</span></div>';
+        }
+        h+='</div>';
       }
       ext.innerHTML=h;
-      /* 绑定 */
-      if(st.k==='music'){
-        var pv=document.getElementById('ixPrev'),pl=document.getElementById('ixPlay'),nx=document.getElementById('ixNext');
-        pv&&(pv.addEventListener('click',function(e){e.stopPropagation();setSong((mIdx+SONGS.length-1)%SONGS.length,mPlaying);paintIsland();}),false);
-        nx&&(nx.addEventListener('click',function(e){e.stopPropagation();setSong((mIdx+1)%SONGS.length,mPlaying);paintIsland();}),false);
-        pl&&pl.addEventListener('click',function(e){
+      /* 标题 → 进对应 App */
+      var heads=ext.querySelectorAll('.ixname[data-app]');
+      for(i=0;i<heads.length;i++)(function(el){
+        el.addEventListener('click',function(e){
           e.stopPropagation();
-          var b=document.getElementById('mPlay');
-          b&&b.click();
+          openAppFor(el.getAttribute('data-app'));
+        },false);
+      })(heads[i]);
+      /* 控件（事件委托到卡） */
+      var cards=ext.querySelectorAll('.ixcard');
+      for(i=0;i<cards.length;i++)(function(cd){
+        cd.addEventListener('click',function(e){
+          var t=e.target;
+          while(t&&t!==cd&&(!t.getAttribute||!t.getAttribute('data-act')))t=t.parentNode;
+          if(!t||!t.getAttribute)return;
+          var act=t.getAttribute('data-act');
+          if(!act)return;
+          e.stopPropagation();
+          var k=cd.getAttribute('data-k');
+          if(k==='music'){
+            if(act==='prev')setSong((mIdx+SONGS.length-1)%SONGS.length,mPlaying);
+            else if(act==='next')setSong((mIdx+1)%SONGS.length,mPlaying);
+            else if(act==='play'){document.getElementById('mPlay').click();}
+          }else if(k==='timer'){
+            if(act==='tp')document.getElementById('tmrGo').click();
+            else if(act==='te'){document.getElementById('tmrCancel').click();}
+          }else{
+            if(act==='sg')document.getElementById('swGo').click();
+            else if(act==='sl'){if(swRun)document.getElementById('swLap').click();}
+            else if(act==='sr'){document.getElementById('swReset').click();}
+          }
           setTimeout(paintIsland,60);
         },false);
-      }else if(st.k==='timer'){
-        var tp=document.getElementById('ixTP'),te=document.getElementById('ixTE');
-        tp&&tp.addEventListener('click',function(e){e.stopPropagation();document.getElementById('tmrGo').click();setTimeout(paintIsland,60);},false);
-        te&&te.addEventListener('click',function(e){e.stopPropagation();document.getElementById('tmrCancel').click();expanded=false;ext.style.display='none';paintIsland();},false);
+      })(cards[i]);
+    }
+    /* 展开动画：两段式（老内核兼容），收回反向 */
+    var extT1=null;
+    function openExt(){
+      renderExt();
+      if(ext.style.display==='none'||ext.className.indexOf('vis')<0){
+        ext.className='vis';
+        void ext.offsetWidth;
+        ext.className='vis show';
       }else{
-        var sg=document.getElementById('ixSG'),sl=document.getElementById('ixSL'),sr=document.getElementById('ixSR');
-        sg&&sg.addEventListener('click',function(e){e.stopPropagation();document.getElementById('swGo').click();setTimeout(paintIsland,60);},false);
-        sl&&sl.addEventListener('click',function(e){e.stopPropagation();if(swRun)document.getElementById('swLap').click();},false);
-        sr&&sr.addEventListener('click',function(e){e.stopPropagation();document.getElementById('swReset').click();expanded=false;ext.style.display='none';paintIsland();},false);
+        ext.className='vis show';
       }
+      expanded=true;
+    }
+    function closeExt(){
+      if(!expanded&&ext.style.display==='none')return;
+      expanded=false;
+      ext.className='vis';
+      setTimeout(function(){
+        if(!expanded)ext.className='';
+      },230);
     }
     function paintIsland(){
-      var st=islandState();
-      sb.className=st?'show':'';
+      var l=islandList();
+      sb.className=l.length?'show':'';
       sb.innerHTML=statCaps();
-      if(expanded&&st){renderExt();ext.style.display='';}
-      else{expanded=false;ext.style.display='none';}
+      if(expanded&&l.length){renderExt();}
+      else if(expanded&&!l.length){closeExt();}
     }
     /* 状态刷新钩子：秒脉冲里已调 renderNcenter——让 paintIsland 一起跑 */
     var _rn2=renderNcenter;
@@ -5040,9 +5089,8 @@
     sb.addEventListener('click',function(e){
       e.stopPropagation();
       if(Date.now()<armUntil)return;
-      expanded=!expanded;
-      if(expanded){paintIsland();ext.style.display='';}
-      else{ext.style.display='none';}
+      if(!expanded){openExt();paintIsland();}
+      else closeExt();
     },false);
     sb.addEventListener('touchstart',function(){
       fired=false;
@@ -5055,20 +5103,20 @@
     var armUntil=0;
     sb.addEventListener('touchend',function(){
       if(lpT){clearTimeout(lpT);lpT=null;}
-      if(fired){fired=false;armUntil=Date.now()+500;expanded=false;ext.style.display='none';paintIsland();}
+      if(fired){fired=false;armUntil=Date.now()+500;closeExt();paintIsland();}
     },false);
     /* 别处点击关闭展开 */
     document.addEventListener('touchstart',function(e){
       if(!expanded)return;
       var t=e.target;
       while(t){if(t===ext||t===sb)return;t=t.parentNode;}
-      expanded=false;ext.style.display='none';
+      closeExt();
     },false);
     document.addEventListener('click',function(e){
       if(!expanded)return;
       var t=e.target;
       while(t){if(t===ext||t===sb)return;t=t.parentNode;}
-      expanded=false;ext.style.display='none';
+      closeExt();
     },false);
     paintIsland();
     window.__paintIsland=paintIsland;
@@ -5279,20 +5327,24 @@
   var IMUS='<svg viewBox="0 0 24 24" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px;display:inline-block"><path d="M9 17.5V6.8l8-2v9.4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="17.6" r="2.4" fill="#fff"/><circle cx="15" cy="14.4" r="2.4" fill="#fff"/></svg>';
   var ISECT='<svg viewBox="0 0 24 24" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px;display:inline-block"><circle cx="12" cy="13" r="7.2" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 9.5v3.8l2.6 1.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
   /* 岛状态：媒体 > 计时器 > 秒表 */
-  function islandState(){
-    if(mPlaying||musicFresh())return {k:'music'};
-    if(tmrRun&&tmrLeft>0)return {k:'timer'};
-    if(swRun)return {k:'stop'};
-    return null;
+  function islandList(){
+    var out=[];
+    if(mPlaying||musicFresh())out.push('music');
+    if(tmrRun&&tmrLeft>0)out.push('timer');
+    if(swRun)out.push('stop');
+    return out;
   }
+  function islandState(){var l=islandList();return l.length?{k:l[0]}:null;}
   var musicLastStop=0;
   function musicFresh(){return Date.now()-musicLastStop<8000;}   /* 暂停后 8 秒内岛仍显示媒体 */
   function statCaps(){
-    var st=islandState();
-    if(!st)return '';
-    if(st.k==='music')return '<span class="statcap">'+IMUS+'<b style="font-weight:600">'+(SONGS[mIdx]?SONGS[mIdx].t:'音乐')+'</b></span>';
-    if(st.k==='timer')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtT(tmrLeft)+'</b></span>';
-    return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtMS(swMs)+'</b></span>';
+    var l=islandList(),h='',i;
+    for(i=0;i<l.length;i++){
+      if(l[i]==='music')h+='<span class="statcap">'+IMUS+'<b style="font-weight:600">'+(SONGS[mIdx]?SONGS[mIdx].t:'音乐')+'</b></span>';
+      else if(l[i]==='timer')h+='<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtT(tmrLeft)+'</b></span>';
+      else h+='<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtMS(swMs)+'</b></span>';
+    }
+    return h;
   }
   /* 通知中心渲染挂钩：列表头部插状态行 */
   var _renderNcenter0=renderNcenter;
