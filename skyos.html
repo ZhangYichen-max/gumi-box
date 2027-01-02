@@ -717,13 +717,30 @@
   .volrow .vl{font-size:13.5px;color:#5a6572;margin-bottom:8px}
   .volrow input[type=range]{width:100%}
   .tonerow{padding:4px 0}
-  #statbar{position:absolute;top:10px;left:50%;z-index:46;pointer-events:none;display:none;
+  #statbar{position:absolute;top:10px;left:50%;z-index:46;pointer-events:auto;display:none;
     -webkit-transform:translateX(-50%);transform:translateX(-50%);text-align:center}
   #statbar.show{display:block}
   #statbar .statcap{display:inline-block;background:#111418;color:#fff;font-size:11.5px;
     padding:5px 18px 5px 14px;border-radius:99px;margin:0;letter-spacing:.5px;
     text-align:center;line-height:16px;
     -webkit-box-shadow:0 2px 8px #0000004d;box-shadow:0 2px 8px #0000004d}
+  /* 展开岛 */
+  #islext{position:absolute;top:6px;left:50%;z-index:47;-webkit-transform:translateX(-50%);
+    transform:translateX(-50%);background:#111418;color:#fff;border-radius:22px;
+    padding:10px 16px 12px;width:250px;-webkit-box-sizing:border-box;box-sizing:border-box;
+    -webkit-box-shadow:0 8px 30px #00000066;box-shadow:0 8px 30px #00000066}
+  #islext .ixname{font-size:12px;color:#cfd6dd;text-align:center;margin-bottom:6px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #islext .ixprog{height:3px;border-radius:99px;background:#ffffff22;margin:6px 4px 10px;overflow:hidden}
+  #islext .ixprog i{display:block;height:100%;background:#fff;border-radius:99px}
+  #islext .ixbtns{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center}
+  #islext .ixb{width:44px;height:44px;border-radius:50%;background:#ffffff1c;margin:0 8px;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;cursor:pointer;color:#fff}
+  #islext .ixb:active{background:#ffffff30}
+  #islext .ixb.main{background:#2e9d5f;width:52px;height:52px}
+  #islext .ixb svg{width:20px;height:20px}
+  #islext .ixb.main svg{width:24px;height:24px}
   /* 状态胶囊（计时/秒表跑动时，通知中心+悬浮横幅共用） */
   .statcap{display:inline-block;background:#3478f61a;color:#3478f6;font-size:11.5px;padding:2px 9px;border-radius:99px;margin-left:6px}
   /* 相机 */
@@ -1813,6 +1830,7 @@
     </div>
     <div id="nbar"></div>
     <div id="statbar"></div>
+    <div id="islext" style="display:none"></div>
     <div id="banner">
       <div class="bico" id="bnIco"></div>
       <div class="bmain">
@@ -4944,6 +4962,118 @@
   /* 启动时把已侧载应用并回应用表 */
   (function(){var sd=getSides();if(sd.length){rebuildApps();}})();
 
+  /* ===== 灵动岛交互：单击展开 / 长按进 App / 别处关闭 ===== */
+  (function(){
+    var sb=document.getElementById('statbar'),ext=document.getElementById('islext');
+    var expanded=false,lpT=null,fired=false;
+    function svgPlay(){return '<svg viewBox="0 0 24 24"><path d="M8.5 5.5v13l10-6.5z" fill="#fff"/></svg>';}
+    function svgPause(){return '<svg viewBox="0 0 24 24"><path d="M7.5 5h3.4v14H7.5zM13.1 5h3.4v14h-3.4z" fill="#fff"/></svg>';}
+    function svgPrev(){return '<svg viewBox="0 0 24 24"><path d="M17.5 5.5v13l-8.5-6.5zM7 5.5h2.4v13H7z" fill="#fff"/></svg>';}
+    function svgNext(){return '<svg viewBox="0 0 24 24"><path d="M6.5 5.5v13L15 12zM14.6 5.5H17v13h-2.4z" fill="#fff"/></svg>';}
+    function svgStop(){return '<svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="#fff"/></svg>';}
+    function svgLap(){return '<svg viewBox="0 0 24 24"><path d="M12 3.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 9v4.2l2.5 1.7" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';}
+    function openAppFor(k){
+      vib(10);
+      if(typeof goHome==='function')goHome();
+      setTimeout(function(){
+        if(typeof openExtra==='function')openExtra(k==='music'?'music':'alarm');
+      },620);
+    }
+    function renderExt(){
+      var st=islandState();
+      if(!st){expanded=false;ext.style.display='none';return;}
+      var h='',i;
+      if(st.k==='music'){
+        var song=SONGS[mIdx]||{t:'音乐',a:'',d:1};
+        h+='<div class="ixname">'+esc(song.t)+' — '+esc(song.a||'')+'</div>'+
+          '<div class="ixprog"><i id="ixp" style="width:'+Math.min(100,mPos/song.d*100)+'%"></i></div>'+
+          '<div class="ixbtns">'+
+          '<span class="ixb" id="ixPrev">'+svgPrev()+'</span>'+
+          '<span class="ixb main" id="ixPlay">'+(mPlaying?svgPause():svgPlay())+'</span>'+
+          '<span class="ixb" id="ixNext">'+svgNext()+'</span></div>';
+      }else if(st.k==='timer'){
+        h+='<div class="ixname">计时器 '+fmtT(tmrLeft)+'</div>'+
+          '<div class="ixbtns">'+
+          '<span class="ixb main" id="ixTP">'+(tmrRun?svgPause():svgPlay())+'</span>'+
+          '<span class="ixb" id="ixTE">'+svgStop()+'</span></div>';
+      }else{
+        h+='<div class="ixname">秒表 '+fmtMS(swMs)+'</div>'+
+          '<div class="ixprog"><i style="width:'+Math.min(100,(swMs%60000)/600)+'%"></i></div>'+
+          '<div class="ixbtns">'+
+          '<span class="ixb main" id="ixSG">'+(swRun?svgStop():svgPlay())+'</span>'+
+          '<span class="ixb" id="ixSL">'+svgLap()+'</span>'+
+          '<span class="ixb" id="ixSR">'+svgStop()+'</span></div>';
+      }
+      ext.innerHTML=h;
+      /* 绑定 */
+      if(st.k==='music'){
+        var pv=document.getElementById('ixPrev'),pl=document.getElementById('ixPlay'),nx=document.getElementById('ixNext');
+        pv&&(pv.addEventListener('click',function(e){e.stopPropagation();setSong((mIdx+SONGS.length-1)%SONGS.length,mPlaying);paintIsland();}),false);
+        nx&&(nx.addEventListener('click',function(e){e.stopPropagation();setSong((mIdx+1)%SONGS.length,mPlaying);paintIsland();}),false);
+        pl&&pl.addEventListener('click',function(e){
+          e.stopPropagation();
+          var b=document.getElementById('mPlay');
+          b&&b.click();
+          setTimeout(paintIsland,60);
+        },false);
+      }else if(st.k==='timer'){
+        var tp=document.getElementById('ixTP'),te=document.getElementById('ixTE');
+        tp&&tp.addEventListener('click',function(e){e.stopPropagation();document.getElementById('tmrGo').click();setTimeout(paintIsland,60);},false);
+        te&&te.addEventListener('click',function(e){e.stopPropagation();document.getElementById('tmrCancel').click();expanded=false;ext.style.display='none';paintIsland();},false);
+      }else{
+        var sg=document.getElementById('ixSG'),sl=document.getElementById('ixSL'),sr=document.getElementById('ixSR');
+        sg&&sg.addEventListener('click',function(e){e.stopPropagation();document.getElementById('swGo').click();setTimeout(paintIsland,60);},false);
+        sl&&sl.addEventListener('click',function(e){e.stopPropagation();if(swRun)document.getElementById('swLap').click();},false);
+        sr&&sr.addEventListener('click',function(e){e.stopPropagation();document.getElementById('swReset').click();expanded=false;ext.style.display='none';paintIsland();},false);
+      }
+    }
+    function paintIsland(){
+      var st=islandState();
+      sb.className=st?'show':'';
+      sb.innerHTML=statCaps();
+      if(expanded&&st){renderExt();ext.style.display='';}
+      else{expanded=false;ext.style.display='none';}
+    }
+    /* 状态刷新钩子：秒脉冲里已调 renderNcenter——让 paintIsland 一起跑 */
+    var _rn2=renderNcenter;
+    renderNcenter=function(){_rn2();paintIsland();};
+    sb.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(Date.now()<armUntil)return;
+      expanded=!expanded;
+      if(expanded){paintIsland();ext.style.display='';}
+      else{ext.style.display='none';}
+    },false);
+    sb.addEventListener('touchstart',function(){
+      fired=false;
+      lpT=setTimeout(function(){
+        fired=true;
+        var st=islandState();
+        if(st)openAppFor(st.k);
+      },620);
+    },false);
+    var armUntil=0;
+    sb.addEventListener('touchend',function(){
+      if(lpT){clearTimeout(lpT);lpT=null;}
+      if(fired){fired=false;armUntil=Date.now()+500;expanded=false;ext.style.display='none';paintIsland();}
+    },false);
+    /* 别处点击关闭展开 */
+    document.addEventListener('touchstart',function(e){
+      if(!expanded)return;
+      var t=e.target;
+      while(t){if(t===ext||t===sb)return;t=t.parentNode;}
+      expanded=false;ext.style.display='none';
+    },false);
+    document.addEventListener('click',function(e){
+      if(!expanded)return;
+      var t=e.target;
+      while(t){if(t===ext||t===sb)return;t=t.parentNode;}
+      expanded=false;ext.style.display='none';
+    },false);
+    paintIsland();
+    window.__paintIsland=paintIsland;
+  })();
+
   /* ===== 三指下滑截屏 ===== */
   (function(){
     var y0=0,active=false,lastShot=0;
@@ -5146,13 +5276,23 @@
     return (m<10?'0':'')+m+':'+(s2<10?'0':'')+s2+'.'+d;
   }
   /* 状态胶囊：通知中心与悬浮横幅共用 */
+  var IMUS='<svg viewBox="0 0 24 24" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px;display:inline-block"><path d="M9 17.5V6.8l8-2v9.4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="17.6" r="2.4" fill="#fff"/><circle cx="15" cy="14.4" r="2.4" fill="#fff"/></svg>';
   var ISECT='<svg viewBox="0 0 24 24" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px;display:inline-block"><circle cx="12" cy="13" r="7.2" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 9.5v3.8l2.6 1.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
-  var ISTW='<svg viewBox="0 0 24 24" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px;display:inline-block"><circle cx="12" cy="13" r="7.2" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 13V8.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 13l3 2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+  /* 岛状态：媒体 > 计时器 > 秒表 */
+  function islandState(){
+    if(mPlaying||musicFresh())return {k:'music'};
+    if(tmrRun&&tmrLeft>0)return {k:'timer'};
+    if(swRun)return {k:'stop'};
+    return null;
+  }
+  var musicLastStop=0;
+  function musicFresh(){return Date.now()-musicLastStop<8000;}   /* 暂停后 8 秒内岛仍显示媒体 */
   function statCaps(){
-    var h='';
-    if(tmrRun&&tmrLeft>0)h+='<span class="statcap">'+ISTW+'<b style="font-weight:600">'+fmtT(tmrLeft)+'</b></span>';
-    else if(swRun)h+='<span class="statcap">'+ISTW+'<b style="font-weight:600">'+fmtMS(swMs)+'</b></span>';
-    return h;
+    var st=islandState();
+    if(!st)return '';
+    if(st.k==='music')return '<span class="statcap">'+IMUS+'<b style="font-weight:600">'+(SONGS[mIdx]?SONGS[mIdx].t:'音乐')+'</b></span>';
+    if(st.k==='timer')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtT(tmrLeft)+'</b></span>';
+    return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtMS(swMs)+'</b></span>';
   }
   /* 通知中心渲染挂钩：列表头部插状态行 */
   var _renderNcenter0=renderNcenter;
@@ -5161,6 +5301,31 @@
     var cap=statCaps();
     var sb=document.getElementById('statbar');
     if(sb){sb.className=cap?'show':'';sb.innerHTML=cap;}
+    /* 媒体卡：播放/暂停后 8 秒内显示控件 */
+    var ncl2=document.getElementById('nclist');
+    if(ncl2){
+      var oldMC=document.getElementById('ncMedia');
+      if(oldMC)oldMC.parentNode.removeChild(oldMC);
+      if(mPlaying||musicFresh()){
+        var song2=SONGS[mIdx]||{t:'音乐',a:''};
+        var mc=document.createElement('div');
+        mc.id='ncMedia';
+        mc.style.cssText='margin:9px 12px;background:#111418;border-radius:15px;padding:12px 15px;color:#fff';
+        mc.innerHTML='<div style="font-size:13.5px;font-weight:700">'+esc(song2.t)+'</div>'+
+          '<div style="font-size:11.5px;color:#9aa5b1;margin-top:2px">'+esc(song2.a||'')+' · '+fmt(mPos)+' / '+fmt(song2.d)+'</div>'+
+          '<div class="ixprog" style="margin:8px 0 10px"><i style="width:'+Math.min(100,mPos/song2.d*100)+'%"></i></div>'+
+          '<div class="ixbtns" style="margin-bottom:0">'+
+          '<span class="ixb" id="ncPrev"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M17.5 5.5v13l-8.5-6.5zM7 5.5h2.4v13H7z" fill="#fff"/></svg></span>'+
+          '<span class="ixb main" id="ncPlay"><svg viewBox="0 0 24 24" style="width:24px;height:24px">'+(mPlaying?'<path d="M7.5 5h3.4v14H7.5zM13.1 5h3.4v14h-3.4z" fill="#fff"/>':'<path d="M8.5 5.5v13l10-6.5z" fill="#fff"/>')+'</svg></span>'+
+          '<span class="ixb" id="ncNext"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M6.5 5.5v13L15 12zM14.6 5.5H17v13h-2.4z" fill="#fff"/></svg></span></div>';
+        ncl2.parentNode.insertBefore(mc,ncl2);
+        var pv2=mc.querySelector('#ncPrev'),pl2=mc.querySelector('#ncPlay'),nx2=mc.querySelector('#ncNext');
+        pv2&&pv2.addEventListener('click',function(e){e.stopPropagation();setSong((mIdx+SONGS.length-1)%SONGS.length,mPlaying);},false);
+        nx2&&nx2.addEventListener('click',function(e){e.stopPropagation();setSong((mIdx+1)%SONGS.length,mPlaying);},false);
+        pl2&&pl2.addEventListener('click',function(e){e.stopPropagation();document.getElementById('mPlay').click();},false);
+      }
+    }
+    if(window.__paintIsland)window.__paintIsland();
     var list=document.getElementById('nclist');
     if(!list)return;
     var old=document.getElementById('ncStat');
@@ -5819,6 +5984,7 @@
   function mTick(){
     if(!mPlaying)return;
     mPos++;
+    if(typeof renderNcenter==='function')renderNcenter();   /* 媒体岛进度刷新 */
     if(mPos>=SONGS[mIdx].d){ setSong((mIdx+1)%SONGS.length,true); return; }
     paintProg();
   }
@@ -5843,7 +6009,7 @@
   document.getElementById('mPlay').addEventListener('click',function(){
     mPlaying=!mPlaying;
     if(mPlaying)mTimer=setInterval(mTick,1000);
-    else{clearInterval(mTimer);mTimer=null;}
+    else{clearInterval(mTimer);mTimer=null;musicLastStop=Date.now();}
     setPlayIcon();
   },false);
   document.getElementById('mPrev').addEventListener('click',function(){
