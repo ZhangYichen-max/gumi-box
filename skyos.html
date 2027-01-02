@@ -5262,7 +5262,7 @@
                '<div class="ixname" style="cursor:default">'+esc(nx2)+'</div></div>';
           }
           if(!ns.length)h+='<div class="ixname" style="cursor:default">暂无通知</div>';
-else if(k.indexOf('dl:')===0){
+        }else if(k.indexOf('dl:')===0){
           var did2=k.slice(3),dit2=null,w;
           for(w=0;w<STORE.length;w++)if(STORE[w].id===did2)dit2=STORE[w];
           h+=cardHead('store','正在安装「'+(dit2?dit2.name:'应用')+'」 '+Math.round(installing[did2]||0)+'%')+
