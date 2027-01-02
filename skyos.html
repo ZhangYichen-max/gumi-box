@@ -1237,7 +1237,7 @@
               <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/><path d="M20.5 3.5v4h-4" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="ct">检查更新</div>
-            <span class="v" style="margin-right:4px">3.0.6</span>
+            <span class="v" style="margin-right:4px">3.0.7</span>
             <div class="chev"></div>
           </div>
           <div class="cell" id="cellLock">
@@ -1259,7 +1259,7 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="1.8"/><path d="M12 10.5v6" class="acc-s" stroke="#2e8b57" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" class="acc-f" fill="#2e8b57"/></svg>
             </div>
             <div class="ct">关于手机</div>
-            <span class="sub2">SkyOS 3.0.6</span>
+            <span class="sub2">SkyOS 3.0.7</span>
             <div class="chev"></div>
           </div>
         </div>
@@ -1561,7 +1561,7 @@
           <div class="uplogo">
             <img src="skyos_logo.png" alt="SkyOS"/>
           </div>
-          <div class="upver">SkyOS 3.0.6</div>
+          <div class="upver">SkyOS 3.0.7</div>
           <div class="upstate" id="upState">已是最新版本</div>
           <div style="padding:26px 40px 8px">
             <span class="getb" id="upGo" style="display:inline-block;padding:12px 46px;font-size:15.5px">检查更新</span>
@@ -1604,7 +1604,7 @@
         <div class="aboutHero">
           <div class="brandRow"><img src="skyos_logo.png" alt="SkyOS"><span>SkyOS</span></div>
           <div class="osSub">轻快 · 纯粹 · 安全</div>
-          <div class="verLbl">VERSION 3.0.6 · 正式版</div>
+          <div class="verLbl">VERSION 3.0.7 · 正式版</div>
         </div>
         <div class="sec">设备信息</div>
         <div class="grp">
@@ -1612,7 +1612,7 @@
           <div class="row"><span class="k">处理器</span><span class="v">Megpoid 2000S</span></div>
           <div class="row navopt" id="rowStorageAbout"><span class="k">存储组合</span><span class="v">16GB+512GB</span><span class="chev"></span></div>
           <div class="row"><span class="k">电池容量</span><span class="v">6000mAh</span></div>
-          <div class="row" id="rowVersion" style="cursor:pointer"><span class="k">版本</span><span class="v">SkyOS 3.0.6</span></div>
+          <div class="row" id="rowVersion" style="cursor:pointer"><span class="k">版本</span><span class="v">SkyOS 3.0.7</span></div>
         </div>
         <div class="hint">设备信息仅供查看。</div>
         </div>
@@ -1635,7 +1635,7 @@
           <div class="avo" style="background:#2f7cf6">S</div>
           <div class="cmain">
             <div class="cname">SkyOS 团队</div>
-            <div class="cprev">欢迎使用 SkyOS 3.0.6！本次更新带来…</div>
+            <div class="cprev">欢迎使用 SkyOS 3.0.7！本次更新带来…</div>
           </div>
           <span class="ctime">昨天</span>
         </div>
@@ -1901,6 +1901,37 @@
     </div>
 
 
+    <!-- 视频 App（第三方，B站内嵌，播放上岛） -->
+    <div class="appwin" id="app_videoapp">
+      <div class="nav"><h1>视频</h1></div>
+      <div class="pbody">
+        <div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:10px 14px;background:linear-gradient(135deg,#fb7299,#e05e88);border-radius:14px;margin-bottom:12px">
+          <div style="width:44px;height:44px;border-radius:50%;background:#ffffff33;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:20px;flex:none">📺</div>
+          <div style="margin-left:12px;-webkit-flex:1;flex:1;min-width:0">
+            <div style="color:#fff;font-size:15px;font-weight:700">Megpoid-GUMI</div>
+            <div style="color:#ffffffcc;font-size:11.5px;margin-top:2px">B 站昵称：西米太累</div>
+          </div>
+        </div>
+        <div style="padding:0 2px 8px">
+          <div style="font-size:12px;color:#8a93a3;margin-bottom:6px">粘贴 B 站视频的 BV 号（如 BV1xx411c7mD）</div>
+          <div style="display:-webkit-flex;display:flex">
+            <input id="vaBV" type="text" placeholder="BV 号" style="-webkit-flex:1;flex:1;min-width:0;border:none;outline:none;background:#ffffff;border-radius:10px;padding:9px 12px;font-size:13px;-webkit-box-shadow:0 1px 4px #00000012;box-shadow:0 1px 4px #00000012">
+            <span id="vaPlay" style="flex:none;margin-left:8px;background:linear-gradient(145deg,#fb7299,#e05e88);color:#fff;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer">播放</span>
+          </div>
+        </div>
+        <div id="vaStage" style="display:none;border-radius:14px;overflow:hidden;background:#000;-webkit-box-shadow:0 2px 10px #00000030;box-shadow:0 2px 10px #00000030;margin:4px 2px 10px">
+          <div id="vaFrameBox" style="position:relative;width:100%;padding-top:56.25%">
+            <div id="vaFrameHost" style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
+          </div>
+        </div>
+        <div style="display:-webkit-flex;display:flex;margin:0 2px">
+          <span id="vaIsland" style="-webkit-flex:1;flex:1;text-align:center;background:#f0f3f8;color:#5b6472;border-radius:10px;padding:9px 0;font-size:13px;font-weight:600;cursor:pointer">播放中上岛：关</span>
+          <span id="vaVisit" style="-webkit-flex:1;flex:1;margin-left:8px;text-align:center;background:#f0f3f8;color:#5b6472;border-radius:10px;padding:9px 0;font-size:13px;font-weight:600;cursor:pointer">去 B 站逛逛</span>
+        </div>
+        <div class="sec">看过的</div>
+        <div id="vaHist"></div>
+      </div>
+    </div>
     <!-- 星象笔记 App（第三方，安装后显示图标） -->
     <div class="appwin" id="app_starnote">
       <div class="nav"><h1>星象笔记</h1></div>
@@ -1997,7 +2028,7 @@
   </div>
 </div>
 <script>
-/* SkyOS 3.0.6 — 纯 ES5，兼容老内核 webview */
+/* SkyOS 3.0.7 — 纯 ES5，兼容老内核 webview */
 (function(){
   var app=document.getElementById('app');
   var launcher=document.getElementById('launcher');
@@ -2432,6 +2463,7 @@
   }
   /* 回桌面：当前应用缩回图标并进后台（界面保留） */
   function goHome(){
+    try{if(window.__videoOnIsland)vaStop();}catch(e){}
     if(!inApp)return;
     /* 打断：动画中的窗口以当前 scale 平滑过渡到关闭目标 */
     if(animating){
@@ -3003,6 +3035,8 @@
      svg:'<circle cx="12" cy="12" r="8.6" stroke="#fff" stroke-width="1.7" fill="none"/><path d="M3.4 12h17.2M12 3.4c2.6 2.3 3.9 5.2 3.9 8.6s-1.3 6.3-3.9 8.6c-2.6-2.3-3.9-5.2-3.9-8.6s1.3-6.3 3.9-8.6z" stroke="#fff" stroke-width="1.5" fill="none"/>'},
     boost:{id:'boost',name:'一键清理',bg:'linear-gradient(145deg,#ffb340,#ff8a00)',
      svg:'<path d="M13 3l6 6-9.5 9.5a2.2 2.2 0 0 1-3.1 0l-2.9-2.9a2.2 2.2 0 0 1 0-3.1L13 3z" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round"/>'},
+    videoapp:{id:'videoapp',name:'视频',bg:'linear-gradient(145deg,#fb7299,#e05e88)',
+     svg:'<path d="M8.5 7.2l8 4.3-8 4.3z" fill="#fff"/><rect x="3.8" y="4.8" width="16.4" height="14.4" rx="3" stroke="#fff" stroke-width="1.7" fill="none"/>'},
     starnote:{id:'starnote',name:'星象笔记',bg:'#f2a33c',
      svg:'<path d="M12 3.6l1.7 3.6 3.9.6-2.8 2.8.6 3.9-3.4-1.8-3.4 1.8.6-3.9L6.4 7.8l3.9-.6z" stroke="#fff" stroke-width="1.7" fill="none" stroke-linejoin="round"/><path d="M8 19.5h8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>'}
   };
@@ -3010,6 +3044,7 @@
   var STORE=[
     {id:'widgetpack',type:'ext',name:'桌面小组件包',desc:'解锁桌面长按添加小组件',ico:'#2f7cf6'},
     {id:'starnote',type:'app',name:'星象笔记',desc:'记录每天的心情与天气',ico:'#f2a33c'},
+    {id:'videoapp',type:'app',name:'视频',desc:'Megpoid-GUMI 频道播放器，播放时上岛',ico:'linear-gradient(145deg,#fb7299,#e05e88)'},
     {id:'boost',type:'app',name:'一键清理',desc:'清理后台内存，让系统更快',ico:'linear-gradient(145deg,#ffb340,#ff8a00)'},
     {id:'browser',type:'app',name:'浏览器',desc:'访问互联网上的真实网页',ico:'linear-gradient(145deg,#3b8cf7,#1f5fd0)'},
     {id:'calc',type:'app',name:'计算器',desc:'快速精确的四则计算',ico:'linear-gradient(145deg,#2e8b57,#1d6e40)'}
@@ -3446,7 +3481,7 @@
       updBusy=false;
       go.innerHTML='检查更新';
       st.innerHTML='已是最新版本';
-      showBanner('检查更新','当前已是最新版本（SkyOS 3.0.6）','#3478f6',false);
+      showBanner('检查更新','当前已是最新版本（SkyOS 3.0.7）','#3478f6',false);
     },1300);
   }
   document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');renderVm();},false);
@@ -3925,7 +3960,7 @@
       ['out','懂，我回去改。ECHO 的翻配也排上日程了'],
       ['in','来了来了，搞完第一时间给我！']]},
     team:{name:'SkyOS 团队',msgs:[
-      ['in','欢迎使用 SkyOS 3.0.6！本次更新：灵动岛自动隐藏时长可调。'],
+      ['in','欢迎使用 SkyOS 3.0.7！本次更新：新增视频 App，播放上岛。'],
       ['in','如需帮助，可在「设置 › 关于手机」检查系统更新。']]},
     note:{name:'Crusher-P',msgs:[
       ['in','The ECHO remix sounds great!'],
@@ -5293,9 +5328,7 @@
       }
       return out;
     }
-    box.innerHTML='<div class="sec">灵动岛</div><div class="grp">'+
-      styleRow('island','灵动岛','居中黑胶囊，点按展开控件')+
-      '</div><div class="sec">无活动时自动隐藏</div><div class="grp">'+hideRows()+
+    box.innerHTML='<div class="sec">无活动时自动隐藏</div><div class="grp">'+hideRows()+
       '</div><div class="sec">通知</div><div class="grp">'+
       '<div class="row"><span class="k">通知上岛<small style="display:block;font-size:11px;color:#8a93a3">通知通过灵动岛展示，不再弹悬浮横幅</small></span><span class="sw'+(islNoti()?' on':'')+'" id="swIslN"><b></b></span></div></div>'+
       '<div class="hint">计时器和秒表可以同时运行，各自独立上岛。</div>';
@@ -5367,7 +5400,7 @@
       if(typeof goHome==='function')goHome();
       setTimeout(function(){
         if(k==='call'&&typeof openExtra==='function'){openExtra('phone');return;}
-        var target=(k==='music')?'music':(k==='store'?'store':'alarm');
+        var target=(k==='music')?'music':(k==='video'?'videoapp':(k==='store'?'store':'alarm'));
         if(typeof openExtra==='function')openExtra(target);
       },620);
     }
@@ -5381,7 +5414,12 @@
       for(i=0;i<list.length;i++){
         var k=list[i];
         h+='<div class="ixcard" data-k="'+k+'">';
-        if(k==='call'){
+        if(k==='video'){
+          h+=cardHead('videoapp','▶ 视频 · Megpoid-GUMI')+
+            '<div class="ixname" style="cursor:default;color:#fb7299">正在播放</div>'+
+            '<div class="ixbtns"><span class="ixbtn" data-vastop="1">停止</span></div>';
+        }
+        else if(k==='call'){
           var peer=document.getElementById('phActNum')?document.getElementById('phActNum').innerText:'';
           h+=cardHead('store','通话中 '+fmtT(callSec))+
             '<div class="ixname" style="cursor:default">'+esc(peer||'')+'</div>'+
@@ -5815,6 +5853,7 @@
     if(mPlaying||musicFresh())out.push('music');
     if(tmrRun||(tmrStarted&&tmrLeft>0))out.push('timer');   /* 暂停不注销 */
     if(swRun)out.push('stop');
+    if(window.__videoOnIsland)out.push('video');
     for(var ik in installing){if(installing.hasOwnProperty(ik)&&installing[ik]!==undefined){out.push('dl:'+ik);break;}}
     if(!out.length){
       var ni=islNotiItem();
@@ -5846,6 +5885,9 @@
   function statCaps(){
     var l=islandList();
     if(!l.length)return '';
+    if(l.join(',').indexOf('video')>=0){
+      return '<span class="statcap" style="color:#fb7299"><b style="font-weight:600">▶ 视频</b></span>';
+    }
     if(l.length===1){
       var k=l[0];
       if(k==='call')return '<span class="statcap">'+ICALL+'<b style="font-weight:600">通话 '+fmtT(callSec)+'</b></span>';
@@ -7016,6 +7058,81 @@
   }
   renderThemeShop();
 
+  /* ===== 视频 App（B站内嵌 + 播放上岛） ===== */
+  var vaOn=false,vaBV='';
+  function vaIslandLbl(){return '播放中上岛：'+(vaOn?'开':'关');}
+  function vaLoad(bv){
+    vaBV=bv;
+    var host=document.getElementById('vaFrameHost');
+    host.innerHTML='<iframe src="https://player.bilibili.com/player.html?bvid='+bv+'&page=1&high_quality=1&danmaku=0&autoplay=1" style="width:100%;height:100%;border:none" allowfullscreen="true" scrolling="no" frameborder="0"></iframe>';
+    document.getElementById('vaStage').style.display='block';
+    setCookie('skyos_va_last',bv,3650);
+    /* 记入历史 */
+    var h=[];try{h=JSON.parse(getCookie('skyos_va_hist')||'[]');}catch(e){}
+    for(var i=0;i<h.length;i++)if(h[i]===bv)h.splice(i,1);
+    h.unshift(bv); if(h.length>6)h=h.slice(0,6);
+    setCookie('skyos_va_hist',JSON.stringify(h),3650);
+    vaRenderHist();
+  }
+  function vaStop(){
+    vaOn=false;
+    document.getElementById('vaFrameHost').innerHTML='';
+    document.getElementById('vaStage').style.display='none';
+    window.__videoOnIsland=false;
+    var b=document.getElementById('vaIsland');
+    if(b)b.textContent=vaIslandLbl();
+    window.__paintIsland&&window.__paintIsland();
+  }
+  function vaRenderHist(){
+    var el=document.getElementById('vaHist');
+    if(!el)return;
+    var h=[];try{h=JSON.parse(getCookie('skyos_va_hist')||'[]');}catch(e){}
+    if(!h.length){el.innerHTML='<div class="row"><span class="k" style="color:#8a93a3">还没有看过的视频</span></div>';return;}
+    var out='';
+    for(var i=0;i<h.length;i++){
+      out+='<div class="row navopt" data-bv="'+h[i]+'" style="cursor:pointer"><span class="k">'+esc(h[i])+'</span><span class="chk">▶</span></div>';
+    }
+    el.innerHTML=out;
+    var os=el.querySelectorAll('.navopt[data-bv]');
+    for(var j=0;j<os.length;j++)(function(o){
+      o.addEventListener('click',function(){vaLoad(o.getAttribute('data-bv'));vib(6);},false);
+    })(os[j]);
+  }
+  function vaInit(){
+    var p=document.getElementById('vaPlay');
+    var b=document.getElementById('vaBV');
+    var il=document.getElementById('vaIsland');
+    var vs=document.getElementById('vaVisit');
+    var last=getCookie('skyos_va_last');
+    if(last)b.value=last;
+    vaRenderHist();
+    if(!p)return;
+    p.addEventListener('click',function(){
+      var v=(b.value||'').replace(/^.*BV/,'BV').replace(/[^A-Za-z0-9]/g,'');
+      if(v.slice(0,2)!=='BV'||v.length<10){showBanner('视频','先粘贴一个 BV 号吧','#fb7299',false);return;}
+      vaLoad(v);
+      showBanner('视频','正在播放 Megpoid-GUMI 的视频','#fb7299',false,false);
+      if(vaOn){window.__videoOnIsland=true;window.__paintIsland&&window.__paintIsland();}
+      vib(8);
+    },false);
+    il.addEventListener('click',function(){
+      vaOn=!vaOn;
+      window.__videoOnIsland=vaOn&&!!vaBV;
+      il.textContent=vaIslandLbl();
+      window.__paintIsland&&window.__paintIsland();
+      vib(6);
+    },false);
+    vs.addEventListener('click',function(){
+      location.href='https://search.bilibili.com/all?keyword='+encodeURIComponent('西米太累');
+    },false);
+  }
+  vaInit();
+  try{window.__sysGoHome=goHome;window.__sysOpenApp=openApp;}catch(e){}
+  document.addEventListener('click',function(ev){
+    var t=ev.target;
+    while(t&&t!==document.body){if(t.getAttribute&&t.getAttribute('data-vastop')){vaStop();return;}t=t.parentNode;}
+  },false);
+
   /* ===== 星象笔记 App ===== */
   var MOODS=['☀️','⛅','☁️','🌧','🌟'];
   var SNK='skyos_starnotes';
@@ -7143,12 +7260,12 @@
 
   /* 首次使用：欢迎通知 */
   if(getNotes()===null){
-    pushNote('SkyOS 团队','欢迎使用 SkyOS 3.0.6！灵动岛与打断动画已就绪。');
+    pushNote('SkyOS 团队','欢迎使用 SkyOS 3.0.7！新增视频 App，播放时上岛。');
     pushNote('音乐','《散步》已加入播放列表，去听听吧。');
   }
   /* 版本 cookie：版本变更时推送"已更新到最新版本"（boot 尾，通知系统已就绪） */
   (function(){
-    var cv='3.0.6';
+    var cv='3.0.7';
     var m=document.cookie.match(/(?:^|; )skyos_ver=([^;]*)/);
     var old='';try{old=m?JSON.parse(decodeURIComponent(m[1])).v:'';}catch(e){old='';}
     if(old!==cv){
@@ -7190,9 +7307,9 @@
       if(params!==undefined){
         try{window.localStorage.setItem('skyos_deep_'+id,JSON.stringify({p:params,tm:Date.now()}));}catch(de){}
       }
-      openAppFor&&openAppFor(id);
+      try{if(window.__sysOpenApp)window.__sysOpenApp(id);else if(typeof openAppFor==='function')openAppFor(id);else openApp(id);}catch(e){}
     },
-    goHome:function(){goHome();},
+    goHome:function(){try{if(window.__sysGoHome)window.__sysGoHome();else goHome();}catch(e){}},
     toast:function(t,x,ico){showBanner(t,x,ico||'#3478f6',false,true);},
     notify:function(t,x,ico){showBanner(t,x,ico||'#3478f6',false,false);},
     /* 灵动岛 */
@@ -7224,7 +7341,7 @@
     },
     /* 系统 */
     sys:{
-      version:'3.0.3',
+      version:'3.0.7',
       kernel:'MegpoidKernel',
       dark:function(){return !!P.dark;},
       battery:function(){return LB;},
