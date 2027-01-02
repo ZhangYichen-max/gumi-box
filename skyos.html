@@ -5155,22 +5155,13 @@
     showPage('pgAod');renderAod();applyAccent();
   },false);
   /* ===== 灵动岛设置 ===== */
-  function islAlways(){return getCookie('skyos_isl_always')==='1';}
   function islNoti(){return getCookie('skyos_isl_noti')==='1';}
   function renderIslandSet(){
     var box=document.getElementById('islandBody');
     if(!box)return;
     box.innerHTML='<div class="sec">灵动岛</div><div class="grp">'+
-      '<div class="row"><span class="k">常驻显示<small style="display:block;font-size:11px;color:#8a93a3">无任务时显示时间胶囊</small></span><span class="sw'+(islAlways()?' on':'')+'" id="swIslA"><b></b></span></div>'+
       '<div class="row"><span class="k">通知上岛<small style="display:block;font-size:11px;color:#8a93a3">通知通过灵动岛展示，不再弹悬浮横幅</small></span><span class="sw'+(islNoti()?' on':'')+'" id="swIslN"><b></b></span></div></div>'+
-      '<div class="hint">计时器和秒表现在可以同时运行，各自独立上岛。</div>';
-    var a=document.getElementById('swIslA');
-    a&&a.addEventListener('click',function(){
-      setCookie('skyos_isl_always',islAlways()?'0':'1',3650);
-      renderIslandSet();applyAccent();
-      if(window.__paintIsland)window.__paintIsland();
-      vib(6);
-    },false);
+      '<div class="hint">计时器和秒表可以同时运行，各自独立上岛。</div>';
     var n=document.getElementById('swIslN');
     n&&n.addEventListener('click',function(){
       setCookie('skyos_isl_noti',islNoti()?'0':'1',3650);
@@ -5271,10 +5262,7 @@
                '<div class="ixname" style="cursor:default">'+esc(nx2)+'</div></div>';
           }
           if(!ns.length)h+='<div class="ixname" style="cursor:default">暂无通知</div>';
-        }else if(k==='always'){
-          h+=cardHead('','灵动岛常驻')+
-            '<div class="ixname" style="cursor:default">常驻显示中，任务上岛时自动让位</div>';
-        }else if(k.indexOf('dl:')===0){
+else if(k.indexOf('dl:')===0){
           var did2=k.slice(3),dit2=null,w;
           for(w=0;w<STORE.length;w++)if(STORE[w].id===did2)dit2=STORE[w];
           h+=cardHead('store','正在安装「'+(dit2?dit2.name:'应用')+'」 '+Math.round(installing[did2]||0)+'%')+
@@ -5647,9 +5635,6 @@
         if(nx.length>16)nx=nx.slice(0,15)+'…';
         return '<span class="statcap" style="max-width:230px;overflow:hidden;text-overflow:ellipsis">'+IDLD+'<b style="font-weight:600">'+nx+'</b></span>';
       }
-      if(k==='always'){
-        return '<span class="statcap" style="padding:6px 13px"><i style="font-style:normal;display:inline-block;width:16px;height:5px;border-radius:99px;background:#fff;opacity:.5"></i></span>';
-      }
       var did=k.slice(3),dit=null,q;
       for(q=0;q<STORE.length;q++)if(STORE[q].id===did)dit=STORE[q];
       return '<span class="statcap">'+IDLD+'<b style="font-weight:600">'+(dit?dit.name:'下载')+' '+Math.round(installing[did]||0)+'%</b></span>';
@@ -5659,13 +5644,12 @@
     for(i=0;i<l.length;i++){
       if(l[i]==='call'){ico+=ICALL;if(!mainTxt)mainTxt='通话 '+fmtT(callSec);}
       else if(l[i]==='music'){ico+=IMUS;if(!mainTxt)mainTxt=(SONGS[mIdx]?SONGS[mIdx].t:'音乐');}
-      else if(l[i]==='timer'){ico+=ISECT;if(!mainTxt)mainTxt=fmtT(tmrLeft)+(tmrRun?'':' ⏸');}
+      else if(l[i]==='timer'){ico+=ISECT;if(!mainTxt)mainTxt=fmtT(tmrLeft);}
       else if(l[i]==='stop'){ico+=ISECT;if(!mainTxt)mainTxt=fmtMS(swMs);}
       else if(l[i]==='noti'){
         var ni2=islNotiItem();
         ico+=IDLD;if(!mainTxt){mainTxt=ni2?ni2.x:'通知';if(mainTxt.length>16)mainTxt=mainTxt.slice(0,15)+'…';}
       }
-      else if(l[i]==='always'){ico+=IDLD;if(!mainTxt)mainTxt='';}
       else{ico+=IDLD;if(!mainTxt)mainTxt='下载 '+Math.round(installing[l[i].slice(3)]||0)+'%';}
     }
     var sp='<i style="font-style:normal;opacity:.45;margin:0 5px;display:inline-block">|</i>';
