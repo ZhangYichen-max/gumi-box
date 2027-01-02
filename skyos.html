@@ -4733,27 +4733,25 @@
 
   /* ===== 文件管理 App ===== */
   var FSK='skyos_fs';
+  var SEEDJS='/* 灵动岛测试应用 */\nvar h=\'<div style="padding:30px 24px;text-align:center"><div style="font-size:44px">🍃</div><div style="font-size:17px;font-weight:600;color:#1c2330;margin:8px 0 4px">灵动岛测试</div><div style="font-size:12.5px;color:#8a93a3;margin-bottom:22px">向灵动岛发送一条测试通知</div><span id="tgo" style="display:inline-block;padding:10px 40px;background:#2e8b57;color:#fff;border-radius:99px;font-size:14px;font-weight:600">发送测试通知</span><div id="tmsg" style="margin-top:14px;font-size:12px;color:#8a93a3"></div></div>\';\nbox.innerHTML=h;\nbox.querySelector(\'#tgo\').addEventListener(\'click\',function(){\n  var t=new Date();\n  var hh=(t.getHours()<10?\'0\':\'\')+t.getHours()+\':\'+(t.getMinutes()<10?\'0\':\'\')+t.getMinutes();\n  banner(\'岛测试\',\'测试通知已发送（\'+hh+\'），看看状态栏！\',\'#2e8b57\',false);\n  box.querySelector(\'#tmsg\').textContent=\'已于 \'+hh+\' 发送，打开设置→灵动岛换样式试试\';\n});';
   function getFs(){
     var v=getCookie(FSK);
     if(v){try{var o=JSON.parse(decodeURIComponent(v));
       if(o&&o.root){
-        fsSeed(o.root);
+        /* 预置：灵动岛测试侧载包（仅首次注入） */
+        var has=false;
+        for(var q=0;q<o.root.length;q++)if(o.root[q].type==='file'&&o.root[q].name==='灵动岛测试.js')has=true;
+        if(!has)o.root.push({type:'file',name:'灵动岛测试.js',content:SEEDJS});
         return o;
       }
-      var fresh={root:[]};
-      fsSeed(fresh.root);
-      return fresh;}catch(e){
-      var fresh2={root:[]};
-      try{fsSeed(fresh2.root);}catch(e2){}
-      return fresh2;}}
-    var fresh3={root:[]};
-    try{fsSeed(fresh3.root);}catch(e3){}
-    return fresh3;
+      var f1={root:[]};fsSeed(f1.root);return f1;}catch(e){}}
+    var f2={root:[]};try{fsSeed(f2.root);}catch(e2){}
+    return f2;
   }
-  /* 预置：灵动岛测试侧载包（有则跳过） */
   function fsSeed(root){
     for(var q=0;q<root.length;q++)if(root[q].type==='file'&&root[q].name==='灵动岛测试.js')return;
-    root.push({type:'file',name:'灵动岛测试.js',content:'/* 灵动岛测试应用 */\nvar appInfo={name:\'岛测试\',desc:\'灵动岛演示\'};\nfunction onIslandEvent(ev){\n  return {title:\'岛测试\',text:\'运行成功！\'+(ev&&ev.time||\'\')};\n}\nif(typeof registerTest!==\'undefined\')registerTest(appInfo,onIslandEvent);'});
+    root.push({type:'file',name:'灵动岛测试.js',content:SEEDJS});
+    return {root:[]};
   }
   function saveFs(fs){
     try{setCookie(FSK,encodeURIComponent(JSON.stringify(fs)));
@@ -5224,58 +5222,11 @@
     },false);
     syncDevCell();
   })();
-  /* atomBar/ntfPop 直挂 body：不受 #phone 内变换/层叠影响，坐标=屏幕坐标 */
+  /* atomBar 直挂 body：不受 #phone 内变换/层叠影响，坐标=屏幕坐标 */
   (function(){
     var ab=document.getElementById('atomBar');
     if(!ab){ab=document.createElement('div');ab.id='atomBar';}
     if(ab.parentNode!==document.body)document.body.appendChild(ab);
-    var np=document.getElementById('ntfPop');
-    if(!np){np=document.createElement('div');np.id='ntfPop';
-      np.innerHTML='<div class="npBox"><div class="npApp"></div><div class="npCode" style="display:none"></div><div class="npTxt"></div><div class="npBtns"><span class="npBtn" id="npCopy">复制</span><span class="npBtn" id="npClose">关闭</span></div></div>';
-      document.body.appendChild(np);}
-  })();
-  window.__ntfOpen=function(t,txt,code,dk){
-    var np=document.getElementById('ntfPop');if(!np)return;
-    var box=np.querySelector('.npBox');
-    box.className='npBox'+(dk?' dk':'');
-    np.querySelector('.npApp').textContent=t;
-    var cd=np.querySelector('.npCode');
-    if(code){cd.style.display='';cd.textContent=code;}else cd.style.display='none';
-    np.querySelector('.npTxt').textContent=txt;
-    np.className='vis';
-    void box.offsetWidth;
-    box.className='npBox show'+(dk?' dk':'');
-  };
-  window.__ntfClose=function(){
-    var np=document.getElementById('ntfPop');if(!np)return;
-    var box=np.querySelector('.npBox');
-    box.className='npBox'+(P&&P.dark?' dk':'');
-    setTimeout(function(){np.className='';},340);
-    expanded=false;
-    if(window.__paintIsland)window.__paintIsland();
-  };
-  (function(){
-    var np=document.getElementById('ntfPop');if(!np)return;
-    np.querySelector('#npClose').addEventListener('click',function(ev){
-      ev.stopPropagation&&ev.stopPropagation();
-      window.__ntfClose();vib(6);
-    },false);
-    np.querySelector('#npCopy').addEventListener('click',function(ev){
-      ev.stopPropagation&&ev.stopPropagation();
-      var t=np.querySelector('.npCode');
-      var txt=t&&t.style.display!=='none'?t.textContent:np.querySelector('.npTxt').textContent;
-      try{
-        var ta=document.createElement('textarea');ta.value=txt;
-        ta.style.position='fixed';ta.style.opacity='0';
-        document.body.appendChild(ta);ta.select();
-        document.execCommand('copy');document.body.removeChild(ta);
-        showBanner('通知','已复制到剪贴板','#2e8b57',false);
-      }catch(e){showBanner('通知','复制失败','#e0483e',false);}
-      vib(6);
-    },false);
-    np.addEventListener('click',function(ev){
-      ev.stopPropagation&&ev.stopPropagation();
-    },false);
   })();
   /* 息屏显示渲染（熄屏黑态时以低亮度显示时间） */
   function applyAod(){
@@ -5550,7 +5501,6 @@
       setTimeout(function(){
         if(!expanded)ext.className='';
       },230);
-      if(window.__paintIsland)window.__paintIsland();
     }
     var sbByeT=null;
     function paintIsland(){
@@ -5571,19 +5521,8 @@
       /* 原子通知模式 */
       if(st==='atomic'){
         if(sb.className!==''){sb.className='';sb.innerHTML='';}
-        if(lw)lw.className='';
-        /* 展开卡开着：胶囊相当于关闭、时间复位 */
-        if(expanded){
-          var npEl=document.getElementById('ntfPop');
-          if(npEl&&npEl.className!=='vis'){
-            expanded=false;   /* 面板已被关闭 → 胶囊重现 */
-          }else{
-            if(ab&&ab.className!==''){ab.className='';ab.innerHTML='';ab.style.right='';}
-            clockReset();
-            return;
-          }
-        }
         if(ext.className!==''){ext.className='';}
+        if(lw)lw.className='';
         if(ab){
           if(!l.length){
             /* 出场：胶囊向左滑出 + 时间回位 */
@@ -5618,18 +5557,8 @@
       /* 实况窗模式 */
       if(st==='live'){
         if(sb.className!==''){sb.className='';sb.innerHTML='';}
-        if(ab){ab.className='';}
-        if(expanded){
-          var npEl2=document.getElementById('ntfPop');
-          if(npEl2&&npEl2.className!=='vis'){
-            expanded=false;   /* 面板关闭 → 实况窗重现 */
-          }else{
-            if(lw&&lw.className!==''){lw.className='';}
-            clockReset();
-            return;
-          }
-        }
         if(ext.className!==''){ext.className='';}
+        if(ab){ab.className='';}
         clockReset();
         if(lw){
           var key=l.length?l[0]:'';
@@ -5703,27 +5632,7 @@
           vib(8);
         }
       },false);
-      lw.addEventListener('touchend',function(e){
-        var wasTap=x0!==null&&Math.abs((e.changedTouches[0]?e.changedTouches[0].clientX:x0)-x0)<8;
-        reset();
-        if(wasTap&&!expanded){
-          expanded=true;justOpened=Date.now();
-          var appA='实况',txtA='',codeA='';
-          var la=islandList();
-          if(la.length){
-            if(la[0]==='call'){appA='电话';txtA='通话中 '+fmtT(callSec);}
-            else if(la[0]==='music'){appA='音乐';txtA='正在播放 '+(SONGS[mIdx]?SONGS[mIdx].t:'音乐');}
-            else if(la[0]==='timer'){appA='时钟';txtA='计时器 '+fmtT(tmrLeft);}
-            else if(la[0]==='stop'){appA='时钟';txtA='秒表 '+fmtMS(swMs);}
-            else if(la[0]==='noti'){var n5=islNotiItem();if(n5){appA=n5.t||'通知';txtA=n5.x||'';codeA=codeOf(txtA);}}
-            else{appA='应用商店';txtA='正在安装应用';}
-          }
-          if(lw.className==='vis'){lw.className='vis byeU';var lt=setTimeout(function(){if(lw.className==='vis byeU')lw.className='';},330);}
-          window.__ntfOpen(appA,txtA,codeA,P&&P.dark);
-          paintIsland();
-          vib(6);
-        }
-      },false);
+      lw.addEventListener('touchend',reset,false);
       ab.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},false);
       ab.addEventListener('touchmove',function(e){
         if(x0===null)return;
@@ -5744,33 +5653,7 @@
           vib(8);
         }
       },false);
-      ab.addEventListener('touchend',function(e){
-        var wasTap=x0!==null&&Math.abs((e.changedTouches[0]?e.changedTouches[0].clientX:x0)-x0)<8;
-        reset();
-        if(wasTap&&ab.className==='vis'&&!expanded){
-          expanded=true;justOpened=Date.now();
-          var appB='通知',txtB='',codeB='';
-          var lb=islandList();
-          if(lb.length&&lb[0]==='noti'){var n6=islNotiItem();if(n6){appB=n6.t||'通知';txtB=n6.x||'';codeB=codeOf(txtB);}}
-          else if(lb.length){
-            if(lb[0]==='call'){appB='电话';txtB='通话中 '+fmtT(callSec);}
-            else if(lb[0]==='music'){appB='音乐';txtB='正在播放 '+(SONGS[mIdx]?SONGS[mIdx].t:'音乐');}
-            else if(lb[0]==='timer'){appB='时钟';txtB='计时器 '+fmtT(tmrLeft);}
-            else if(lb[0]==='stop'){appB='时钟';txtB='秒表 '+fmtMS(swMs);}
-            else{appB='应用商店';txtB='正在安装应用';}
-          }
-          ab.className='bye';
-          var cks=clockEls();
-          for(var ci=0;ci<cks.length;ci++)if(cks[ci])cks[ci].style.transform='translateX(-460px)';
-          setTimeout(function(){
-            if(ab.className==='bye'){ab.className='';ab.innerHTML='';ab.style.right='';}
-            clockReset();
-            paintIsland();
-          },360);
-          window.__ntfOpen(appB,txtB,codeB,P&&P.dark);
-          vib(6);
-        }
-      },false);
+      ab.addEventListener('touchend',reset,false);
     })();
     /* 状态刷新钩子：秒脉冲里已调 renderNcenter——让 paintIsland 一起跑 */
     var _rn2=renderNcenter;
@@ -5794,62 +5677,18 @@
       if(lpT){clearTimeout(lpT);lpT=null;}
       if(fired){fired=false;armUntil=Date.now()+500;closeExt();paintIsland();}
     },false);
-    var justOpened=0;
     /* 别处点击关闭展开 */
     document.addEventListener('touchstart',function(e){
       if(!expanded)return;
       var t=e.target;
-      while(t){if(t===ext||t===sb||t===abX||t===lwX)return;t=t.parentNode;}
+      while(t){if(t===ext||t===sb)return;t=t.parentNode;}
       closeExt();
     },false);
     document.addEventListener('click',function(e){
-      if(!expanded||Date.now()-justOpened<400)return;
+      if(!expanded)return;
       var t=e.target;
-      while(t){if(t===ext||t===sb||t===abX||t===lwX)return;t=t.parentNode;}
+      while(t){if(t===ext||t===sb)return;t=t.parentNode;}
       closeExt();
-    },false);
-    var lwX=document.getElementById('liveWin'),abX=document.getElementById('atomBar');
-    lwX.addEventListener('click',function(ev){
-      ev.stopPropagation&&ev.stopPropagation();
-      if(expanded)return;
-      expanded=true;justOpened=Date.now();
-      var appL='实况',txtL='',codeL='';
-      var ll=islandList();
-      if(ll.length){
-        if(ll[0]==='call'){appL='电话';txtL='通话中 '+fmtT(callSec);}
-        else if(ll[0]==='music'){appL='音乐';txtL='正在播放 '+(SONGS[mIdx]?SONGS[mIdx].t:'音乐');}
-        else if(ll[0]==='timer'){appL='时钟';txtL='计时器 '+fmtT(tmrLeft)+(tmrRun?'':'（已暂停）');}
-        else if(ll[0]==='stop'){appL='时钟';txtL='秒表 '+fmtMS(swMs);}
-        else if(ll[0]==='noti'){var n4=islNotiItem();if(n4){appL=n4.t||'通知';txtL=n4.x||'';codeL=codeOf(txtL);}}
-        else{appL='应用商店';txtL='正在安装应用';}
-      }
-      if(lwX.className==='vis'){lwX.className='vis byeU';var lt2=setTimeout(function(){if(lwX.className==='vis byeU')lwX.className='';},330);}
-      window.__ntfOpen(appL,txtL,codeL,P&&P.dark);
-      paintIsland();vib(6);
-    },false);
-    abX.addEventListener('click',function(ev){
-      ev.stopPropagation&&ev.stopPropagation();
-      if(expanded||abX.className!=='vis')return;
-      expanded=true;justOpened=Date.now();
-      var appN='通知',txtN='',codeN='';
-      var lq=islandList();
-      if(lq.length&&lq[0]==='noti'){var n3=islNotiItem();if(n3){appN=n3.t||'通知';txtN=n3.x||'';codeN=codeOf(txtN);}}
-      else if(lq.length){
-        if(lq[0]==='call'){appN='电话';txtN='通话中 '+fmtT(callSec);}
-        else if(lq[0]==='music'){appN='音乐';txtN='正在播放 '+(SONGS[mIdx]?SONGS[mIdx].t:'音乐');}
-        else if(lq[0]==='timer'){appN='时钟';txtN='计时器 '+fmtT(tmrLeft)+(tmrRun?'':'（已暂停）');}
-        else if(lq[0]==='stop'){appN='时钟';txtN='秒表 '+fmtMS(swMs);}
-        else{appN='应用商店';txtN='正在安装应用';}
-      }
-      abX.className='bye';
-      var cks2=clockEls();
-      for(var cj=0;cj<cks2.length;cj++)if(cks2[cj])cks2[cj].style.transform='translateX(-460px)';
-      setTimeout(function(){
-        if(abX.className==='bye'){abX.className='';abX.innerHTML='';abX.style.right='';}
-        clockReset();paintIsland();
-      },360);
-      window.__ntfOpen(appN,txtN,codeN,P&&P.dark);
-      vib(6);
     },false);
     paintIsland();
     window.__paintIsland=paintIsland;
@@ -6135,12 +5974,11 @@
   function clockSetAtomic(){/* 内联 transform 由调用处设置 */}
   function clockReset(){
     var cs=clockEls();
-    /* 不动 visibility：那归 applyAod（息屏显示）管，误清会导致状态栏浮在黑屏上变"白" */
-    for(var i=0;i<cs.length;i++)if(cs[i]){cs[i].className=cs[i].id?'':'clock';cs[i].style.transform='';cs[i].classList&&cs[i].classList.remove&&cs[i].classList.remove('atomicR');}
+    for(var i=0;i<cs.length;i++)if(cs[i]){cs[i].className=cs[i].id?'':'clock';cs[i].style.transform='';cs[i].style.visibility='';cs[i].classList&&cs[i].classList.remove&&cs[i].classList.remove('atomicR');}
   }
   function shrink6(x){
     x=(x||'').replace(/\s+/g,' ');
-    if(x.length>10)x=x.slice(0,9)+'…';
+    if(x.length>6)x=x.slice(0,5)+'…';
     return x;
   }
   function islNotiItem(){return getCookie('skyos_isl_noti')==='1'?(function(){var n=getNotes();return (n&&n.length&&(Date.now()-(n[0].tm||0)<4200))?n[0]:null;})():null;}
@@ -6456,20 +6294,7 @@
       var v=(num.innerHTML==='&nbsp;'?'':num.innerHTML);
       if(v.length>=13)return;
       num.innerHTML=v+k;
-      syncDel();
     }
-    function syncDel(){
-      var v=num.innerHTML;
-      document.getElementById('phDel').style.display=(v&&v!=='&nbsp;')?'-webkit-flex':'none';
-    }
-    document.getElementById('phDel').addEventListener('click',function(){
-      if(inCall)return;
-      var v=(num.innerHTML==='&nbsp;'?'':num.innerHTML);
-      v=v.slice(0,-1);
-      num.innerHTML=v||'&nbsp;';
-      syncDel();
-      if(navigator.vibrate)navigator.vibrate(8);
-    },false);
     /* 长按 0 输 +（简化：0 键就是 0+，不额外处理长按） */
     function fmtT(sec){
       var m=Math.floor(sec/60),ss=sec%60;
