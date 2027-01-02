@@ -3696,12 +3696,15 @@
       var ins=bd.querySelectorAll('.acin');
       for(var i=0;i<ins.length;i++)ins[i].style.background='transparent';
       document.getElementById('acGet').addEventListener('click',function(){
-        var ph=document.getElementById('acPhone').value.replace(/\D/g,'');
-        if(ph!=='17666666666'){
-          showBanner('MegAccount','该手机号暂时无法接收验证码','#e0483e',false);
+        var raw=document.getElementById('acPhone').value.replace(/\s/g,'');
+        var ph=raw.replace(/\D/g,'');
+        if(!/^1\d{10}$/.test(ph)){
+          showBanner('MegAccount','手机号格式不正确，请输入 11 位手机号','#e0483e',false);
           return;
         }
+        var real=ph==='17666666666';
         showBanner('MegAccount','验证码已发送，请注意查收','#3478f6',false);
+        if(!real)return;   /* 错误号码：假装已发送，不生成不显示验证码 */
         setTimeout(function(){
           pendCode=(''+(100000+Math.floor(Math.random()*900000)));
           pendPhone=ph;
@@ -4666,7 +4669,14 @@
   function getFs(){
     var v=getCookie(FSK);
     if(v){try{var o=JSON.parse(decodeURIComponent(v));
-      return (o&&o.root)?o:{root:[]};}catch(e){}}
+      if(o&&o.root){
+        /* 预置：灵动岛测试侧载包（仅首次注入） */
+        var has=false;
+        for(var q=0;q<o.root.length;q++)if(o.root[q].type==='file'&&o.root[q].name==='灵动岛测试.js')has=true;
+        if(!has)o.root.push({type:'file',name:'灵动岛测试.js',content:'/* 灵动岛测试应用 */\nvar appInfo={name:\'岛测试\',desc:\'灵动岛演示\'};\nfunction onIslandEvent(ev){\n  return {title:\'岛测试\',text:\'运行成功！\'+(ev&&ev.time||\'\')};\n}\nif(typeof registerTest!==\'undefined\')registerTest(appInfo,onIslandEvent);'});
+        return o;
+      }
+      return {root:[]};}catch(e){}}
     return {root:[]};
   }
   function saveFs(fs){
@@ -5381,7 +5391,7 @@
           e.stopPropagation();
           var k=cd.getAttribute('data-k');
           if(k==='call'){
-            if(act==='cend'){document.getElementById('phEnd').click();}
+            if(act==='cend'){document.getElementById('phHang').click();}
             else if(act==='cmu'){document.getElementById('phMute').click();}
             else if(act==='cspk'){document.getElementById('phSpk').click();}
           }else if(k==='music'){
