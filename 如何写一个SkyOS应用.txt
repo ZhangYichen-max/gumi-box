@@ -1,0 +1,17 @@
+看完《SkyOS应用开发指南.txt》就能写了。三行总结：
+
+1. 写一个纯 ES5 的 .js 文件，用 box.innerHTML 画界面、
+   addEventListener 绑事件，代码不超过 2000 字符
+2. 放进文件管理（或本仓库根目录再从这里上传）
+3. 设置→开发者选项→侧载→安装→桌面点开
+
+最小可用示例（复制存为 hello.js 就能装）：
+
+box.innerHTML='<div style="padding:40px 24px;text-align:center">'+
+ '<div style="font-size:36px">👋</div>'+
+ '<div style="font-size:16px;color:#1c2330;margin:10px 0 20px">我的第一个 SkyOS 应用</div>'+
+ '<span id="go" style="display:inline-block;padding:10px 36px;background:#2e8b57;color:#fff;border-radius:99px;font-size:14px;font-weight:600">打个招呼</span></div>';
+box.querySelector('#go').addEventListener('click',function(){
+  banner('Hello','这是我的第一个 SkyOS 应用！','#2e8b57',false);
+  vib(10);
+},false);

@@ -1,0 +1,60 @@
+═══════════════════════════════════════
+  SkyOS JS 应用开发指南（侧载应用）
+═══════════════════════════════════════
+
+【什么是 SkyOS JS 应用】
+一个纯 JavaScript 文件（.js），通过 设置→开发者选项→侧载 安装。
+安装后出现在桌面，打开时 SkyOS 创建一个窗口容器并执行你的脚本。
+
+【运行环境】
+你的代码被这样执行（伪代码）：
+  new Function('box','banner','vib', 你的源码)(box, showBanner, vib)
+- box    : DOM 元素，你的应用界面容器（<div class="pbody">，已定位可滚动）
+- banner : 即 showBanner(标题, 内容, 颜色hex, 是否进度条, 不推送)
+          普通通知会走灵动岛展示（可在设置→灵动岛换样式体验）
+- vib    : vib(毫秒) 震动反馈（PC 环境自动忽略）
+注意：源码最长 2000 字符（安装时截断），别写超！
+
+【铁律：纯 ES5】
+SkyOS 跑在很老的手机 webview 内核上：
+- 禁用：let/const、箭头函数、模板字符串、class、解构、async/await、
+        Promise（可用但别依赖）、Array.includes、Object.assign、fetch
+- 使用：var、function、字符串拼接 '+'、addEventListener、XMLHttpRequest
+- CSS 内联样式用 -webkit- 前缀（-webkit-flex、-webkit-transform 等）
+
+【界面怎么写】
+直接操作 box：
+  box.innerHTML='<div style="padding:30px 24px;text-align:center">'+
+    '<div style="font-size:17px;font-weight:600;color:#1c2330">我的应用</div>'+
+    '</div>';
+- 配色跟随系统：浅色底容器，文字建议 #1c2330（主）/ #8a93a3（次）
+- 按钮风格：background:#2e8b57;color:#fff;border-radius:99px;
+            padding:10px 40px;font-size:14px;font-weight:600
+
+【事件绑定】
+  box.querySelector('#myBtn').addEventListener('click',function(){
+    banner('我的应用','按钮被点了！','#2e8b57',false);
+    vib(8);
+  },false);
+统一用 addEventListener(el, 'click', fn, false)，第三个参数别省。
+
+【参考实现：灵动岛测试】
+文件管理里预置了「灵动岛测试.js」（637 字符），装上后有一个绿色按钮，
+点击向灵动岛发一条带时间的通知——它就是标准模板，抄它准没错。
+
+【数据持久化】
+侧载应用目前没有独立 storage API。变通方案：
+- 让用户复制文本自己存（不优雅但能用）
+- 或在代码里操作 document.cookie（键名用 skyos_app_ 前缀避免冲突）
+
+【开发流程】
+1. 在电脑/手机上写好 .js 文件
+2. SkyOS 文件管理 → ⋯ → 上传，或直接放在仓库里
+3. 设置→开发者选项→侧载→从文件管理选择→安装
+4. 桌面点开测试；改代码=删掉重装
+
+【常见坑】
+- 界面空白：忘了 box.innerHTML 或脚本抛错（窗口会显示报错信息）
+- 白字隐形：给文字写死颜色，别依赖继承
+- 动画卡顿：少用 box-shadow，transform+opacity 最流畅
+- emoji 老内核可能显示为方块，重要图形用 SVG 内联
