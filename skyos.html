@@ -98,7 +98,7 @@
   .wboost.busy .wl{color:#ffd34d}
   .wall-light .wboost.busy .wl{color:#c47f00}
   /* 底部弹层（添加/移除小组件） */
-  #sheet{position:absolute;top:0;left:0;right:0;bottom:0;background:#00000059;z-index:55;display:none;
+  #sheet{position:absolute;top:0;left:0;right:0;bottom:0;background:#00000059;z-index:125;display:none;
     -webkit-align-items:flex-end;align-items:flex-end;opacity:0;
     -webkit-transition:opacity .22s ease;transition:opacity .22s ease}
   #sheet.vis{display:-webkit-flex;display:flex}
@@ -182,8 +182,8 @@
   #pgSettings{z-index:1;pointer-events:auto}
   /* 被推页压住时（under 视差）不拦截点击：推页滑入动画期间也可交互 */
   #pgSettings.under{pointer-events:none}
-  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage,#pgPerf,#pgScut,#pgScutPick,#pgAcct,#pgLsCust{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show,#pgPerf.show,#pgScut.show,#pgScutPick.show,#pgAcct.show,#pgLsCust.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage,#pgPerf,#pgScut,#pgScutPick,#pgAcct,#pgLsCust,#pgSound,#pgSide{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show,#pgPerf.show,#pgScut.show,#pgScutPick.show,#pgAcct.show,#pgLsCust.show,#pgSound.show,#pgSide.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -646,6 +646,67 @@
     100%{opacity:0;background-position:-40% 0}}
   @keyframes bfxsweep{0%{opacity:0;background-position:120% 0}25%{opacity:1}
     100%{opacity:0;background-position:-40% 0}}
+  /* 文件管理 */
+  #fsList{position:absolute;top:100px;left:0;right:0;bottom:0;overflow:auto}
+  .fsrow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:13px 24px;cursor:pointer}
+  .fsrow + .fsrow{border-top:1px solid #0000000a}
+  .fsrow .fi{width:34px;height:34px;-webkit-flex-shrink:0;flex-shrink:0;margin-right:14px}
+  .fsrow .fn{font-size:14.5px;color:#1c2330;-webkit-flex:1;flex:1}
+  .appwin.dk .fsrow .fn{color:#eef2f6}
+  .fsrow .fd{font-size:11px;color:#8a93a3;margin-top:2px;display:block}
+  .fsrow .fdel{color:#e0483e;font-size:12.5px;padding:6px 8px;cursor:pointer}
+  .fsmenu{position:absolute;top:54px;right:16px;z-index:9;background:#fff;border-radius:14px;overflow:hidden;
+    display:none;min-width:190px;-webkit-box-shadow:0 8px 28px #00000030;box-shadow:0 8px 28px #00000030}
+  .fsmenu.show{display:block}
+  .appwin.dk .fsmenu{background:#1a2029}
+  .fsMI{padding:13px 20px;font-size:14px;color:#1c2330;cursor:pointer}
+  .appwin.dk .fsMI{color:#eef2f6}
+  .fsMI + .fsMI{border-top:1px solid #0000000a}
+  .fsMI:active{background:#00000008}
+  .fsempty{text-align:center;color:#8a93a3;font-size:13.5px;padding:70px 30px;pointer-events:none}
+  /* 闹钟 App */
+  .altabs{display:-webkit-flex;display:flex;margin:10px 18px 4px;border-radius:12px;background:#0000000a;padding:3px}
+  .appwin.dk .altabs{background:#ffffff10}
+  .altab{-webkit-flex:1;flex:1;text-align:center;font-size:12.5px;color:#8a93a3;padding:8px 0;border-radius:10px;cursor:pointer}
+  .altab.on{background:#fff;color:#2e8b57;font-weight:600;-webkit-box-shadow:0 1px 4px #00000012;box-shadow:0 1px 4px #00000012}
+  .appwin.dk .altab.on{background:#ffffff1c}
+  .alpanel{position:absolute;top:96px;left:0;right:0;bottom:0;overflow:auto}
+  .alwrow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:14px 24px}
+  .alwrow + .alwrow{border-top:1px solid #0000000a}
+  .alwrow .wc{font-size:15px;color:#1c2330;font-weight:600;width:86px}
+  .appwin.dk .alwrow .wc{color:#eef2f6}
+  .alwrow .wd{font-size:11.5px;color:#8a93a3;-webkit-flex:1;flex:1}
+  .alwrow .wt{font-size:23px;color:#1c2330;font-weight:300;letter-spacing:1px}
+  .appwin.dk .alwrow .wt{color:#eef2f6}
+  .alitem{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:13px 22px}
+  .alitem + .alitem{border-top:1px solid #0000000a}
+  .alitem .at{font-size:26px;color:#1c2330;font-weight:300;width:96px}
+  .appwin.dk .alitem .at{color:#eef2f6}
+  .alitem .al{font-size:12.5px;color:#8a93a3;-webkit-flex:1;flex:1}
+  .alitem.off .at{color:#aab3bf}
+  .alitem .del{color:#e0483e;font-size:12.5px;padding:6px 10px;cursor:pointer}
+  .albig{font-size:56px;font-weight:200;color:#1c2330;text-align:center;padding:44px 0 20px;font-variant-numeric:tabular-nums;letter-spacing:2px}
+  .appwin.dk .albig{color:#eef2f6}
+  .alpresets{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:0 26px;-webkit-justify-content:center;justify-content:center}
+  .alpre{font-size:13px;color:#3478f6;background:#3478f614;border-radius:99px;padding:8px 16px;margin:5px;cursor:pointer}
+  .alctrl{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;padding:20px 0}
+  .albtn{font-size:14.5px;border-radius:99px;padding:11px 30px;margin:0 7px;cursor:pointer;color:#fff}
+  .albtn.green{background:#2e9d5f}
+  .albtn.blue{background:#3478f6}
+  .albtn.grey{background:#8a93a3}
+  .allaps{max-height:200px;overflow:auto;padding:0 30px}
+  .laprow{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+    padding:7px 4px;font-size:13.5px;color:#5a6572;border-bottom:1px solid #00000008}
+  /* 声音页 */
+  .volrow{padding:13px 22px 15px}
+  .volrow .vl{font-size:13.5px;color:#5a6572;margin-bottom:8px}
+  .volrow input[type=range]{width:100%}
+  .tonerow{padding:4px 0}
+  #statbar{position:absolute;top:34px;right:12px;z-index:46;pointer-events:none;display:none}
+  #statbar.show{display:block}
+  /* 状态胶囊（计时/秒表跑动时，通知中心+悬浮横幅共用） */
+  .statcap{display:inline-block;background:#3478f61a;color:#3478f6;font-size:11.5px;padding:2px 9px;border-radius:99px;margin-left:6px}
   /* 相机 */
   .camwrap{position:absolute;top:0;left:0;right:0;bottom:0;background:#000;overflow:hidden}
   #camVideo{position:absolute;top:0;left:0;width:100%;height:100%;-webkit-object-fit:cover;object-fit:cover}
@@ -655,14 +716,46 @@
   .camshutter{position:absolute;bottom:26px;left:50%;margin-left:-33px;width:66px;height:66px;border-radius:50%;
     border:3.5px solid #fff;background:#ffffff2e;cursor:pointer}
   .camshutter:active{background:#ffffff66}
+  .camshutter.rec{border-color:#e0483e}
+  .camshutter.rec::after{content:'';position:absolute;top:50%;left:50%;width:28px;height:28px;
+    margin:-14px 0 0 -14px;border-radius:50%;background:#e0483e}
+  .camshutter.recing::after{border-radius:6px;width:22px;height:22px;margin:-11px 0 0 -11px;background:#fff}
+  .camshutter{position:absolute}
   .camsaved{position:absolute;top:18px;left:0;right:0;text-align:center;color:#fff;font-size:13.5px;
     opacity:0;-webkit-transition:opacity .3s ease;transition:opacity .3s ease;pointer-events:none;
     text-shadow:0 1px 4px #000}
   .camsaved.show{opacity:1}
+  .camzoombar{position:absolute;top:14px;left:0;right:0;display:-webkit-flex;display:flex;
+    -webkit-justify-content:center;justify-content:center;z-index:3}
+  .cz{width:34px;height:34px;border-radius:50%;background:#00000066;color:#fff;font-size:12.5px;
+    margin:0 5px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;cursor:pointer}
+  .cz.on{background:#ffffffdd;color:#1c2330}
+  .camflip{position:absolute;right:20px;bottom:120px;width:48px;height:48px;border-radius:50%;
+    background:#00000066;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;cursor:pointer;z-index:3}
+  .camflip svg{width:24px;height:24px}
+  .cammodes{position:absolute;left:22px;bottom:34px;z-index:3}
+  .cm{font-size:13px;color:#ffffffaa;margin-right:12px;cursor:pointer}
+  .cm.on{color:#fff;font-weight:600;border-bottom:2px solid #fff;padding-bottom:2px}
+  .camflash{position:absolute;top:0;left:0;right:0;bottom:0;background:#fff;opacity:0;
+    pointer-events:none;z-index:4}
+  .camthumb{position:absolute;left:18px;bottom:110px;width:52px;height:52px;border-radius:12px;
+    border:2px solid #ffffffcc;overflow:hidden;cursor:pointer;z-index:3;background:#000}
+  .camthumb img{width:100%;height:100%;-webkit-object-fit:cover;object-fit:cover;display:block}
+  .camrectime{position:absolute;top:60px;left:0;right:0;text-align:center;z-index:3;
+    color:#fff;font-size:14px}
+  .camrectime i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e0483e;
+    margin-right:7px;-webkit-animation:recblink 1s infinite;animation:recblink 1s infinite}
+  @-webkit-keyframes recblink{0%,100%{opacity:1}50%{opacity:.25}}
+  @keyframes recblink{0%,100%{opacity:1}50%{opacity:.25}}
   /* 相册 */
   .galgrid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:10px}
   .galthumb{width:33.33%;-webkit-box-sizing:border-box;box-sizing:border-box;padding:4px;cursor:pointer}
   .galthumb img{display:block;width:100%;border-radius:10px;background:#0000000d}
+  .galvid{position:relative;width:100%;padding-top:75%;border-radius:10px;background:#1a2029;overflow:hidden}
+  .galvid span{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;
+    border-radius:50%;background:#ffffffcc;color:#1c2330;text-align:center;line-height:34px;font-size:13px}
   .galempty{width:100%;text-align:center;color:#8a93a3;font-size:13.5px;padding:70px 0}
   .galview{position:absolute;top:0;left:0;right:0;bottom:0;background:#000;z-index:5}
   .galview img{position:absolute;top:0;left:0;width:100%;height:100%;-webkit-object-fit:contain;object-fit:contain}
@@ -734,7 +827,7 @@
   .ctmain b{display:block;font-size:15px;color:#1c2330;font-weight:600}
   .appwin.dk .ctmain b{color:#eef2f6}
   .ctmain span{display:block;font-size:12.5px;color:#8a93a3;margin-top:2px}
-  .ctempty{text-align:center;color:#8a93a3;font-size:13.5px;padding:60px 0}
+  .ctempty{text-align:center;color:#8a93a3;font-size:13.5px;padding:60px 0;pointer-events:none}
   /* 计算器 */
   .cwrap{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;
     -webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:flex-end;justify-content:flex-end;
@@ -977,6 +1070,20 @@
             <div class="ct">移动网络</div>
             <div class="chev"></div>
           </div>
+          <div class="cell navopt" id="cellSide">
+            <div class="cico" style="background:#e0a23e1a">
+              <svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="#e0a23e" stroke-width="1.7"/><path d="M10.5 9.5l-2.5 2.5 2.5 2.5M13.5 9.5l2.5 2.5-2.5 2.5" stroke="#e0a23e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <div class="ct">侧载应用</div>
+            <div class="chev"></div>
+          </div>
+          <div class="cell navopt" id="cellSound">
+            <div class="cico" style="background:#3478f61a">
+              <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z" fill="#3478f6"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="#3478f6" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <div class="ct">声音与震动</div>
+            <div class="chev"></div>
+          </div>
           <div class="cell navopt" id="cellLsCust">
             <div class="cico" style="background:#7c5cff1a">
               <svg viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9" rx="2.5" stroke="#7c5cff" stroke-width="1.7" fill="none"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="#7c5cff" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
@@ -1017,7 +1124,7 @@
               <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round"/><path d="M20.5 3.5v4h-4" fill="none" stroke="#3478f6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div class="ct">检查更新</div>
-            <span class="v" style="margin-right:4px">2.1.0</span>
+            <span class="v" style="margin-right:4px">2.1.5</span>
             <div class="chev"></div>
           </div>
           <div class="cell" id="cellLock">
@@ -1039,7 +1146,7 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="1.8"/><path d="M12 10.5v6" class="acc-s" stroke="#2e8b57" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.15" class="acc-f" fill="#2e8b57"/></svg>
             </div>
             <div class="ct">关于手机</div>
-            <span class="sub2">SkyOS 2.1.0</span>
+            <span class="sub2">SkyOS 2.1.5</span>
             <div class="chev"></div>
           </div>
         </div>
@@ -1189,6 +1296,23 @@
         </div>
       </div>
 
+      <div class="pg" id="pgSide">
+        <div class="nav">
+          <span class="back" data-back="pgSide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>侧载应用</h1>
+        </div>
+        <div class="pbody" id="sideBody"></div>
+        <input type="file" id="sideUp" accept=".js" style="display:none"/>
+      </div>
+
+      <div class="pg" id="pgSound">
+        <div class="nav">
+          <span class="back" data-back="pgSound"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>声音与震动</h1>
+        </div>
+        <div class="pbody" id="sndBody"></div>
+      </div>
+
       <div class="pg" id="pgLsCust">
         <div class="nav">
           <span class="back" data-back="pgLsCust"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -1299,7 +1423,7 @@
           <div class="uplogo">
             <img src="skyos_logo.png" alt="SkyOS"/>
           </div>
-          <div class="upver">SkyOS 2.1.0</div>
+          <div class="upver">SkyOS 2.1.5</div>
           <div class="upstate" id="upState">已是最新版本</div>
           <div style="padding:26px 40px 8px">
             <span class="getb" id="upGo" style="display:inline-block;padding:12px 46px;font-size:15.5px">检查更新</span>
@@ -1343,7 +1467,7 @@
           <div class="brandRow"><img src="skyos_logo.png" alt="SkyOS"><span>SkyOS</span></div>
           <div class="osSub">轻快 · 纯粹 · 安全</div>
           <div class="verBig">2.0<i>.0</i></div>
-          <div class="verLbl">VERSION 2.1.0 · 正式版</div>
+          <div class="verLbl">VERSION 2.1.5 · 正式版</div>
         </div>
         <div class="sec">设备信息</div>
         <div class="grp">
@@ -1351,7 +1475,7 @@
           <div class="row"><span class="k">处理器</span><span class="v">Megpoid 2000S</span></div>
           <div class="row navopt" id="rowStorageAbout"><span class="k">存储组合</span><span class="v">16GB+512GB</span><span class="chev"></span></div>
           <div class="row"><span class="k">电池容量</span><span class="v">6000mAh</span></div>
-          <div class="row"><span class="k">版本</span><span class="v">SkyOS 2.1.0</span></div>
+          <div class="row"><span class="k">版本</span><span class="v">SkyOS 2.1.5</span></div>
         </div>
         <div class="hint">设备信息仅供查看。</div>
         </div>
@@ -1374,7 +1498,7 @@
           <div class="avo" style="background:#2f7cf6">S</div>
           <div class="cmain">
             <div class="cname">SkyOS 团队</div>
-            <div class="cprev">欢迎使用 SkyOS 2.1.0！本次更新带来…</div>
+            <div class="cprev">欢迎使用 SkyOS 2.1.5！本次更新带来…</div>
           </div>
           <span class="ctime">昨天</span>
         </div>
@@ -1425,11 +1549,85 @@
     </div>
 
     <!-- 应用商店 App -->
+    <div class="appwin" id="app_files">
+      <div class="nav">
+        <span class="back" id="fsBack" style="visibility:hidden"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h1 id="fsTitle">文件管理</h1>
+        <span class="navact" id="fsMenuBtn">⋯</span>
+      </div>
+      <div class="fsmenu" id="fsMenu">
+        <div class="fsMI" data-a="folder">新建文件夹</div>
+        <div class="fsMI" data-a="txt">新建 txt 文件</div>
+        <div class="fsMI" data-a="md">新建 md 文件</div>
+        <div class="fsMI" data-a="upload">上传文件（js/txt/md）</div>
+      </div>
+      <div id="fsList"></div>
+      <input type="file" id="fsUp" accept=".js,.txt,.md" style="display:none"/>
+    </div>
+    <div class="appwin" id="app_alarm">
+      <div class="nav"><h1>闹钟</h1></div>
+      <div class="altabs">
+        <span class="altab on" data-t="world">世界时间</span>
+        <span class="altab" data-t="alarm">闹钟</span>
+        <span class="altab" data-t="timer">计时器</span>
+        <span class="altab" data-t="stop">秒表</span>
+      </div>
+      <div class="alpanel" id="alP_world">
+        <div id="worldList"></div>
+      </div>
+      <div class="alpanel" id="alP_alarm" style="display:none">
+        <div id="alList"></div>
+        <div style="padding:14px 40px 10px;text-align:center;position:relative;z-index:2"><span class="getb" id="alAdd" style="display:inline-block;padding:10px 44px;font-size:14px">＋ 新建闹钟</span></div>
+        <div id="alEdit" style="display:none;padding:6px 22px 14px;position:relative;z-index:2">
+          <div class="grp">
+            <div class="row"><span class="k">时间</span>
+              <select id="alH" class="acin" style="width:64px;background:transparent"></select>
+              <span style="color:#8a93a3;padding:0 2px">:</span>
+              <select id="alM" class="acin" style="width:64px;background:transparent"></select></div>
+            <div class="row"><span class="k">标签</span><input id="alLbl" type="text" class="acin" placeholder="闹钟" maxlength="10" style="width:130px"/></div>
+          </div>
+          <div style="padding:12px 0 4px;text-align:center">
+            <span class="getb" id="alSave" style="display:inline-block;padding:10px 40px;font-size:14px">保存</span>
+            <span id="alCancel" style="color:#8a93a3;font-size:13.5px;margin-left:22px;cursor:pointer">取消</span>
+          </div>
+        </div>
+      </div>
+      <div class="alpanel" id="alP_timer" style="display:none">
+        <div class="albig" id="tmrDisp">00:00</div>
+        <div class="alpresets">
+          <span class="alpre" data-s="60">1 分钟</span>
+          <span class="alpre" data-s="300">5 分钟</span>
+          <span class="alpre" data-s="600">10 分钟</span>
+          <span class="alpre" data-s="1800">30 分钟</span>
+        </div>
+        <div class="alctrl">
+          <span class="albtn green" id="tmrGo">开始</span>
+          <span class="albtn grey" id="tmrCancel">取消</span>
+        </div>
+      </div>
+      <div class="alpanel" id="alP_stop" style="display:none">
+        <div class="albig" id="swDisp">00:00.0</div>
+        <div class="allaps" id="swLaps"></div>
+        <div class="alctrl">
+          <span class="albtn green" id="swGo">开始</span>
+          <span class="albtn blue" id="swLap">计次</span>
+          <span class="albtn grey" id="swReset">重置</span>
+        </div>
+      </div>
+    </div>
     <div class="appwin" id="app_camera">
       <div class="camwrap">
-        <video id="camVideo" autoplay playsinline style="width:100%;height:100%;object-fit:cover"></video>
+        <video id="camVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+        <div class="camzoombar" id="camZoom">
+          <span class="cz on" data-z="1">1×</span><span class="cz" data-z="2">2×</span><span class="cz" data-z="3">3×</span><span class="cz" data-z="4">4×</span>
+        </div>
+        <div class="camflip" id="camFlip"><svg viewBox="0 0 24 24"><path d="M4.5 9a7.5 7.5 0 0 1 13-2.5M19.5 15a7.5 7.5 0 0 1-13 2.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 3v3.5H14M6.5 21v-3.5H10" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="cammodes" id="camModes"><span class="cm on" data-m="photo">拍照</span><span class="cm" data-m="video">录像</span></div>
         <div class="camfail" id="camFail" style="display:none"></div>
+        <div class="camflash" id="camFlash"></div>
+        <div class="camthumb" id="camThumb" style="display:none"><img id="camThumbImg" alt=""/></div>
         <div class="camshutter" id="camShutter"></div>
+        <div class="camrectime" id="camRecTime" style="display:none"><i></i><b id="camRecT">00:00</b></div>
         <div class="camsaved" id="camSaved">已保存到相册</div>
       </div>
     </div>
@@ -1589,6 +1787,7 @@
       <div class="ncfoot"><span id="ncClear">一键清除</span></div>
     </div>
     <div id="nbar"></div>
+    <div id="statbar"></div>
     <div id="banner">
       <div class="bico" id="bnIco"></div>
       <div class="bmain">
@@ -1653,7 +1852,7 @@
   </div>
 </div>
 <script>
-/* SkyOS 2.1.0 — 纯 ES5，兼容老内核 webview */
+/* SkyOS 2.1.5 — 纯 ES5，兼容老内核 webview */
 (function(){
   var app=document.getElementById('app');
   var launcher=document.getElementById('launcher');
@@ -1936,6 +2135,9 @@
 
   /* ===== 底部弹层 ===== */
   function showSheet(items){
+    if(sheet.parentNode&&sheet.parentNode.id!=='phone'){
+      document.getElementById('phone').appendChild(sheet);   /* 提到最高层叠上下文 */
+    }
     sheetBox.innerHTML='';
     for(var i=0;i<items.length;i++){
       var it=items[i];
@@ -2006,7 +2208,7 @@
     /* 不重置页面：后台保留界面，点图标恢复原本停留的页 */
     /* curPage 与 DOM 实际 show 的页对齐（多级推页后变量可能失同步） */
     (function(){
-      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage','pgPerf','pgScut','pgScutPick','pgAcct','pgLsCust'];
+      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage','pgPerf','pgScut','pgScutPick','pgAcct','pgLsCust','pgSound','pgSide'];
       pageStack=[];
       for(var i=0;i<ids.length;i++){
         var el=document.getElementById(ids[i]);
@@ -2088,7 +2290,7 @@
     pgSettings.className='pg';
     pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
     pgApps.className='pg'; pgLock.className='pg'; pgHealth.className='pg';
-    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg'; pgPerf.className='pg'; pgScut.className='pg'; pgScutPick.className='pg'; pgAcct.className='pg'; pgLsCust.className='pg';
+    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg'; pgPerf.className='pg'; pgScut.className='pg'; pgScutPick.className='pg'; pgAcct.className='pg'; pgLsCust.className='pg'; pgSound.className='pg'; pgSide.className='pg';
     curPage='pgSettings'; pageStack=[];
   }
   /* ===== 多任务：多卡后台模式 ===== */
@@ -2231,7 +2433,7 @@
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   var pageStack=[];
   function showPage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct,pgLsCust:pgLsCust};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct,pgLsCust:pgLsCust,pgSound:pgSound,pgSide:pgSide};
     if(!map[id])return;
     if(pageStack[pageStack.length-1]===id)return;
     pageStack.push(id);
@@ -2240,7 +2442,7 @@
     map[id].className='pg show';pgSettings.className='pg under';
   }
   function hidePage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct,pgLsCust:pgLsCust};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct,pgLsCust:pgLsCust,pgSound:pgSound,pgSide:pgSide};
     if(pageStack[pageStack.length-1]!==id)return;
     map[id].className='pg';
     map[id].style.zIndex='';
@@ -2536,6 +2738,10 @@
      svg:'<path d="M6.8 3.8c.6-.6 1.6-.5 2.1.2l1.7 2.4c.4.6.3 1.4-.2 1.9l-1 1a12.6 12.6 0 0 0 5.3 5.3l1-1c.5-.5 1.3-.6 1.9-.2l2.4 1.7c.7.5.8 1.5.2 2.1l-1.5 1.5c-.6.6-1.5.9-2.3.7-2.4-.6-4.8-1.9-6.9-4s-3.4-4.5-4-6.9c-.2-.8.1-1.7.7-2.3l1.6-1.4z" fill="#fff"/>'},
     {id:'contacts',name:'通讯录',bg:'linear-gradient(145deg,#5b8def,#3b64c9)',
      svg:'<circle cx="12" cy="8.6" r="3.6" fill="#fff"/><path d="M5.4 19.2c1-3.2 3.6-4.8 6.6-4.8s5.6 1.6 6.6 4.8" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/>'},
+    {id:'files',name:'文件管理',bg:'linear-gradient(145deg,#e0a23e,#c9852a)',
+     svg:'<path d="M3.6 6.2a2 2 0 0 1 2-2h4l2 2.4h6.8a2 2 0 0 1 2 2v9.2a2 2 0 0 1-2 2H5.6a2 2 0 0 1-2-2V6.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>'},
+    {id:'alarm',name:'闹钟',bg:'linear-gradient(145deg,#7c5cff,#5a3fd4)',
+     svg:'<circle cx="12" cy="13" r="7.2" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M12 9.5v3.8l2.6 1.8" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M5.2 5.4L3.4 7.6M18.8 5.4l1.8 2.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>'},
     {id:'camera',name:'相机',bg:'linear-gradient(145deg,#4a5568,#2d3748)',
      svg:'<rect x="3.4" y="7" width="17.2" height="12" rx="2.6" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M8.5 7l1.2-2h4.6l1.2 2" stroke="#fff" stroke-width="1.7" fill="none" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="#fff" stroke-width="1.7"/>'},
     {id:'gallery',name:'相册',bg:'linear-gradient(145deg,#e0893e,#c96a2a)',
@@ -2600,6 +2806,12 @@
     APPS=BASEAPPS.slice(0);
     var a=getInst();
     for(var i=0;i<a.length;i++)if(EXTAPPS[a[i]])APPS.push(EXTAPPS[a[i]]);
+    var sd=getSides();
+    for(var j=0;j<sd.length;j++){
+      APPS.push({id:sd[j].id,name:sd[j].name,type:'side',
+        bg:'linear-gradient(145deg,'+sd[j].c+','+shade(sd[j].c,-0.25)+')',
+        svg:'<path d="M10.5 8.5l-3 3.5 3 3.5M13.5 8.5l3 3.5-3 3.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>'});
+    }
   }
   var ICK='skyos_icons';
   var deskPage=0;
@@ -2984,7 +3196,7 @@
       updBusy=false;
       go.innerHTML='检查更新';
       st.innerHTML='已是最新版本';
-      showBanner('检查更新','当前已是最新版本（SkyOS 2.1.0）','#3478f6',false);
+      showBanner('检查更新','当前已是最新版本（SkyOS 2.1.5）','#3478f6',false);
     },1300);
   }
   document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');renderVm();},false);
@@ -3456,7 +3668,7 @@
       ['out','懂，我回去改。ECHO 的翻配也排上日程了'],
       ['in','来了来了，搞完第一时间给我！']]},
     team:{name:'SkyOS 团队',msgs:[
-      ['in','欢迎使用 SkyOS 2.1.0！本次更新：全新桌面翻页、信息与音乐应用、更流畅的开合动画。'],
+      ['in','欢迎使用 SkyOS 2.1.5！本次更新：全新桌面翻页、信息与音乐应用、更流畅的开合动画。'],
       ['in','如需帮助，可在「设置 › 关于手机」检查系统更新。']]},
     note:{name:'Crusher-P',msgs:[
       ['in','The ECHO remix sounds great!'],
@@ -3533,6 +3745,10 @@
   }
   /* 已读状态持久化 */
   var READK='skyos_readm';
+  function isReadC(cid){
+    var v=getCookie(READK)||'';
+    return (','+v+',').indexOf(','+cid+',')>=0;
+  }
   function markRead(cid){
     var v=getCookie(READK)||'';
     if((','+v+',').indexOf(','+cid+',')>=0)return;
@@ -3565,6 +3781,19 @@
     for(var i=0;i<olds.length;i++)olds[i].parentNode.removeChild(olds[i]);
     for(var key in u){
       var c=u[key];
+      /* __c_ 前缀 = 静态会话的动态消息存储：不单独成行，只刷新静态行预览/未读 */
+      if(key.indexOf('__c_')===0){
+        var cid=key.slice(4);
+        var st=document.querySelector('.conv[data-conv="'+cid+'"]');
+        if(st){
+          var pv=st.querySelector('.cprev');
+          if(pv&&c.msgs.length)pv.innerHTML=esc(c.msgs[c.msgs.length-1][1]);
+          var rd=isReadC(cid);
+          var ub=st.querySelector('.unread');
+          if(ub)ub.style.display=(!rd&&c.msgs.length)?'':'none';
+        }
+        continue;
+      }
       var row=document.createElement('div');
       row.className='conv usr'; row.setAttribute('data-ukey',key);
       var av=key.slice(-2);
@@ -3572,7 +3801,9 @@
         '<div class="cmain"><div class="cname">'+esc(key)+'</div>'+
         '<div class="cprev">'+esc(c.msgs.length?c.msgs[c.msgs.length-1][1]:'')+'</div></div>';
       row.addEventListener('click',function(){
-        openUsrConv(this.getAttribute('data-ukey'));
+        var kk=this.getAttribute('data-ukey');
+        setCookie(READK,(getCookie(READK)||'')?getCookie(READK)+','+kk.replace(/,/g,''):kk);
+        openUsrConv(kk);
       },false);
       host.appendChild(row);
     }
@@ -3941,45 +4172,175 @@
   renderStore();
 
   /* ===== 相机 App ===== */
-  var camStream=null;
+  var camStream=null,camFacing='environment',camZoom=1,camMode='photo';
+  var camRec=null,camRecChunks=[],camRecT0=0,camRecTimer=null;
   function stopCam(){
     if(camStream){try{camStream.stop();}catch(e1){try{camStream.getTracks()[0].stop();}catch(e2){}}
       camStream=null;}
+    stopRec(true);
   }
   function startCam(){
     var v=document.getElementById('camVideo'),f=document.getElementById('camFail');
     f.style.display='none';f.innerHTML='';
+    if(camStream){try{camStream.stop();}catch(e1){try{camStream.getTracks()[0].stop();}catch(e2){}}camStream=null;}
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
       f.innerHTML='这台设备暂时无法使用相机';f.style.display='';return;
     }
-    try{
-      navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(st){
-        camStream=st;v.srcObject=st;
-      }).catch(function(){
-        /* 后置失败 → 前置 → 失败提示 */
-        navigator.mediaDevices.getUserMedia({video:true}).then(function(st){
-          camStream=st;v.srcObject=st;
-        }).catch(function(){
-          f.innerHTML='无法访问相机：请在浏览器设置中允许相机权限';f.style.display='';
-        });
+    function got(st){camStream=st;v.srcObject=st;}
+    navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:false}).then(got).catch(function(){
+      navigator.mediaDevices.getUserMedia({video:true,audio:false}).then(got).catch(function(){
+        f.innerHTML='无法访问相机：请允许相机权限';f.style.display='';
       });
-    }catch(e){f.innerHTML='这台设备暂时无法使用相机';f.style.display='';}
+    });
+  }
+  /* 翻转 */
+  document.getElementById('camFlip').addEventListener('click',function(){
+    camFacing=(camFacing==='environment')?'user':'environment';
+    vib(10);startCam();
+  },false);
+  /* 变焦 */
+  var czs=document.querySelectorAll('.cz');
+  for(var czi=0;czi<czs.length;czi++)(function(el){
+    el.addEventListener('click',function(){
+      camZoom=parseInt(el.getAttribute('data-z'),10);
+      var all=document.querySelectorAll('.cz');
+      for(var j=0;j<all.length;j++)all[j].className='cz'+(all[j]===el?' on':'');
+      vib(6);
+    },false);
+  })(czs[czi]);
+  /* 模式 */
+  var cms=document.querySelectorAll('.cm');
+  for(var cmi=0;cmi<cms.length;cmi++)(function(el){
+    el.addEventListener('click',function(){
+      camMode=el.getAttribute('data-m');
+      var all=document.querySelectorAll('.cm');
+      for(var j=0;j<all.length;j++)all[j].className='cm'+(all[j]===el?' on':'');
+      document.getElementById('camShutter').className='camshutter'+(camMode==='video'?' rec':'');
+      vib(6);
+    },false);
+  })(cms[cmi]);
+  /* 录像 */
+  function fmtRec(sec){
+    var m=Math.floor(sec/60),s2=sec%60;
+    return (m<10?'0':'')+m+':'+(s2<10?'0':'')+s2;
+  }
+  function stopRec(silent){
+    if(camRecTimer){clearInterval(camRecTimer);camRecTimer=null;}
+    if(camRec&&camRec.state!=='inactive'){
+      try{camRec.stop();}catch(e){}
+      camRec=null;
+    }
+    document.getElementById('camRecTime').style.display='none';
+    if(!silent){
+      var chunks=camRecChunks;camRecChunks=[];
+      if(chunks.length){
+        var blob=new Blob(chunks,{type:camRec&&camRec.mimeType?camRec.mimeType:'video/webm'});
+        var rd=new FileReader();
+        rd.onload=function(){
+          var ph=getPhotos();
+          ph.unshift({d:String(rd.result).slice(0,4000000),t:Date.now(),vt:'video'});
+          try{localStorage.setItem(PHK,JSON.stringify(ph));
+            showBanner('相机','录像已保存到相册','#2e8b57',false);
+            refreshCamThumb();
+          }catch(e){showBanner('相机','录像太大，存储空间不足，未能保存','#e0483e',false);}
+        };
+        rd.readAsDataURL(blob);
+      }
+    }
+  }
+  function startRec(){
+    if(!camStream||!window.MediaRecorder){
+      showBanner('相机','这台设备暂时无法录像','#e0483e',false);return;
+    }
+    try{
+      camRecChunks=[];
+      var mime='';
+      var cand=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'];
+      for(var i=0;i<cand.length;i++)if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(cand[i])){mime=cand[i];break;}
+      camRec=new MediaRecorder(camStream,mime?{mimeType:mime}:undefined);
+    }catch(e){showBanner('相机','录像启动失败','#e0483e',false);return;}
+    camRec.ondataavailable=function(ev){
+      if(ev.data&&ev.data.size)camRecChunks.push(ev.data);
+    };
+    camRecT0=Date.now();
+    camRec.start(500);
+    document.getElementById('camRecTime').style.display='';
+    var rt=document.getElementById('camRecT');
+    rt.innerHTML='00:00';
+    camRecTimer=setInterval(function(){
+      var sec=Math.floor((Date.now()-camRecT0)/1000);
+      rt.innerHTML=fmtRec(sec);
+      if(sec>=60){   /* 上限 60 秒 */
+        showBanner('相机','已达 60 秒上限，自动停止','#8a93a3',false);
+        stopRec(false);
+        document.getElementById('camShutter').className='camshutter rec';
+      }
+    },500);
+    vib(14);
   }
   document.getElementById('camShutter').addEventListener('click',function(){
     var v=document.getElementById('camVideo');
+    if(camMode==='video'){
+      if(camRec&&camRec.state==='recording'){
+        stopRec(false);
+        this.className='camshutter rec';
+      }else{
+        startRec();
+        if(camRec)this.className='camshutter recing';
+      }
+      return;
+    }
     if(!camStream||!v.videoWidth){
       showBanner('相机','相机未就绪，无法拍照','#e0483e',false);return;
     }
+    var z=camZoom;
+    var sw=v.videoWidth,sh=v.videoHeight;
+    var cropW=sw/z,cropH=sh/z;
+    var sx=(sw-cropW)/2,sy=(sh-cropH)/2;
+    var w=480,h=Math.round(480*sh/sw);
     var cv=document.createElement('canvas');
-    var w=320,h=Math.round(320*v.videoHeight/v.videoWidth);
     cv.width=w;cv.height=h;
-    try{cv.getContext('2d').drawImage(v,0,0,w,h);}catch(e){showBanner('相机','拍照失败','#e0483e',false);return;}
-    var d=cv.toDataURL('image/jpeg',0.72);
-    var ph=getPhotos();ph.unshift({d:d,t:Date.now()});savePhotos(ph);
-    if(navigator.vibrate)navigator.vibrate(14);
+    try{cv.getContext('2d').drawImage(v,sx,sy,cropW,cropH,0,0,w,h);}
+    catch(e){showBanner('相机','拍照失败','#e0483e',false);return;}
+    var d=cv.toDataURL('image/jpeg',0.78);
+    var ph=getPhotos();
+    ph.unshift({d:d,t:Date.now()});
+    try{localStorage.setItem(PHK,JSON.stringify(ph));}catch(e2){}
+    /* 增强反馈：白闪 + 双段振动 + 快门缩放 */
+    var fl=document.getElementById('camFlash');
+    fl.style.transition='none';fl.style.opacity='.85';
+    setTimeout(function(){fl.style.transition='opacity .28s ease';fl.style.opacity='0';},60);
+    this.style.webkitTransition='none';this.style.transition='none';
+    this.style.webkitTransform='scale(.86)';this.style.transform='scale(.86)';
+    var th=this;
+    setTimeout(function(){
+      th.style.webkitTransition='';th.style.transition='';
+      th.style.webkitTransform='';th.style.transform='';
+    },90);
+    if(getSound().vib&&navigator.vibrate){try{navigator.vibrate([25,40,25]);}catch(e3){}}
+    else vib(14);
+    refreshCamThumb();
     var sd=document.getElementById('camSaved');
+    sd.innerHTML='已保存到相册'+(z>1?'（'+z+'× 变焦）':'');
     sd.className='camsaved show';
     setTimeout(function(){sd.className='camsaved';},1300);
+  },false);
+  /* 最新照片缩略图 */
+  function refreshCamThumb(){
+    var ph=getPhotos(),first=null;
+    for(var i=0;i<ph.length;i++)if(ph[i].d&&ph[i].d.indexOf('data:image')===0){first=ph[i];break;}
+    var t=document.getElementById('camThumb');
+    if(first&&camMode==='photo'){
+      t.style.display='';
+      document.getElementById('camThumbImg').src=first.d;
+    }else t.style.display='none';
+  }
+  document.getElementById('camThumb').addEventListener('click',function(){
+    vib(8);
+    if(typeof goHome==='function')goHome();
+    setTimeout(function(){
+      if(typeof openExtra==='function')openExtra('gallery');
+    },620);
   },false);
   /* ===== 相册 App ===== */
   var PHK='skyos_photos';
@@ -3994,7 +4355,10 @@
   function renderGallery(){
     var a=getPhotos(),h='',i;
     if(!a.length)h='<div class="galempty">相册是空的<br/>去「相机」拍一张吧</div>';
-    for(i=0;i<a.length;i++)h+='<div class="galthumb" data-i="'+i+'"><img src="'+a[i].d+'" alt=""/></div>';
+    for(i=0;i<a.length;i++){
+      if(a[i].vt==='video')h+='<div class="galthumb" data-i="'+i+'"><div class="galvid"><span>▶</span></div></div>';
+      else h+='<div class="galthumb" data-i="'+i+'"><img src="'+a[i].d+'" alt=""/></div>';
+    }
     document.getElementById('galGrid').innerHTML=h;
     var th=document.querySelectorAll('#galGrid .galthumb');
     for(i=0;i<th.length;i++)(function(el){
@@ -4002,12 +4366,36 @@
         var arr=getPhotos(),idx=parseInt(el.getAttribute('data-i'),10);
         if(!arr[idx])return;
         galIdx=idx;
-        document.getElementById('galImg').src=arr[idx].d;
+        var it=arr[idx];
+        if(it.vt==='video'){
+          var im=document.getElementById('galImg');
+          im.style.display='none';
+          var vd=document.getElementById('galVid');
+          if(!vd){
+            vd=document.createElement('video');
+            vd.id='galVid';
+            vd.setAttribute('playsinline','');
+            vd.controls=true;
+            vd.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;-webkit-object-fit:contain;object-fit:contain';
+            im.parentNode.insertBefore(vd,im.nextSibling);
+          }
+          vd.style.display='';
+          vd.src=it.d;
+          try{vd.play();}catch(e){}
+        }else{
+          var im2=document.getElementById('galImg');
+          im2.style.display='';
+          var vd2=document.getElementById('galVid');
+          if(vd2){vd2.pause&&vd2.pause();vd2.style.display='none';vd2.src='';}
+          im2.src=it.d;
+        }
         document.getElementById('galView').style.display='';
       },false);
     })(th[i]);
   }
   document.getElementById('galBack').addEventListener('click',function(){
+    var vd=document.getElementById('galVid');
+    if(vd){vd.pause&&vd.pause();vd.style.display='none';vd.src='';}
     document.getElementById('galView').style.display='none';galIdx=-1;
   },false);
   document.getElementById('galDel').addEventListener('click',function(){
@@ -4021,23 +4409,793 @@
   },false);
   document.getElementById('galDelAll').addEventListener('click',function(){
     if(!getPhotos().length)return;
-    savePhotos([]);
-    document.getElementById('galView').style.display='none';galIdx=-1;
-    renderGallery();
-    showBanner('相册','已清空相册','#8a93a3',false);
+    showSheet([
+      {l:'清空相册（'+getPhotos().length+' 项）',danger:true,fn:function(){
+        savePhotos([]);
+        document.getElementById('galView').style.display='none';galIdx=-1;
+        renderGallery();
+        showBanner('相册','已清空相册','#8a93a3',false);
+      }},
+      {l:'取消'}
+    ]);
   },false);
   /* 打开相机/相册时启停 */
   var _openExtra0=openExtra;
   openExtra=function(id){
+    if(id.indexOf('side_')===0){
+      var sd=null,ax=getSides();
+      for(var si=0;si<ax.length;si++)if(ax[si].id===id)sd=ax[si];
+      if(!sd)return;
+      ensureSideWin(sd);
+    }
     _openExtra0(id);
     if(id==='camera')setTimeout(startCam,350);
     if(id==='gallery')renderGallery();
+    if(id==='files')renderFiles();
+    if(id==='alarm'){renderWorld();renderAlarms();renderTmr();renderSw();}
+    if(id.indexOf('side_')===0)setTimeout(function(){
+      var sd2=null,ax2=getSides();
+      for(var sj=0;sj<ax2.length;sj++)if(ax2[sj].id===id)sd2=ax2[sj];
+      if(sd2)runSideJs(sd2);
+    },420);
   };
   var _goHome0=goHome;
   goHome=function(){
     if(curAppId==='camera')stopCam();
     _goHome0();
   };
+
+  /* ===== 文件管理 App ===== */
+  var FSK='skyos_fs';
+  function getFs(){
+    var v=getCookie(FSK);
+    if(v){try{var o=JSON.parse(decodeURIComponent(v));
+      return (o&&o.root)?o:{root:[]};}catch(e){}}
+    return {root:[]};
+  }
+  function saveFs(fs){
+    try{setCookie(FSK,encodeURIComponent(JSON.stringify(fs)));
+      return true;}
+    catch(e){
+      showBanner('文件管理','保存失败：内容太大','#e0483e',false);
+      return false;}
+  }
+  var fsPath=[];
+  function fsNode(fsObj,path){
+    var node={children:fsObj.root};
+    for(var i=0;i<path.length;i++){
+      var found=null,j;
+      for(j=0;j<node.children.length;j++)if(node.children[j].type==='folder'&&node.children[j].name===path[i]){found=node.children[j];break;}
+      if(!found)return null;
+      node=found;
+    }
+    return node;
+  }
+  function fsCount(fs){
+    return encodeURIComponent(JSON.stringify(fs)).length;
+  }
+  function renderFiles(){
+    var fs=getFs(),node=fsNode(fs,fsPath),h='',i;
+    document.getElementById('fsTitle').innerHTML=fsPath.length?fsPath[fsPath.length-1]:'文件管理';
+    document.getElementById('fsBack').style.visibility=fsPath.length?'visible':'hidden';
+    if(!node){fsPath=[];renderFiles();return;}
+    if(!node.children.length)h='<div class="fsempty">这里还是空的<br/>点右上角「⋯」新建或上传</div>';
+    for(i=0;i<node.children.length;i++){
+      var it=node.children[i];
+      var ic=it.type==='folder'?
+        '<svg viewBox="0 0 24 24"><path d="M3.6 6.2a2 2 0 0 1 2-2h4l2 2.4h6.8a2 2 0 0 1 2 2v9.2a2 2 0 0 1-2 2H5.6a2 2 0 0 1-2-2V6.2z" fill="#e0a23e"/></svg>':
+        (it.name.slice(-3)==='.md'?
+        '<svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="#3478f6" stroke-width="1.7"/><path d="M8 15.5v-5l2.5 2.5L13 10.5v5" stroke="#3478f6" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M15 10.5h2.6M15 15.5h2.6" stroke="#3478f6" stroke-width="1.6" stroke-linecap="round"/></svg>':
+        (it.name.slice(-3)==='.js'?
+        '<svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="#e0a23e" stroke-width="1.7"/><path d="M10.5 9.5l-2.5 2.5 2.5 2.5M13.5 9.5l2.5 2.5-2.5 2.5" stroke="#e0a23e" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>':
+        '<svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="#8a93a3" stroke-width="1.7"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="#8a93a3" stroke-width="1.6" stroke-linecap="round"/></svg>'));
+      h+='<div class="fsrow" data-i="'+i+'"><span class="fi">'+ic+'</span>'+
+        '<span class="fn">'+esc(it.name)+(it.type==='folder'?
+          '<span class="fd">'+it.children.length+' 项</span>':
+          '<span class="fd">'+(it.content||'').length+' 字</span>')+'</span>'+
+        '<span class="fdel" data-del="'+i+'">删除</span></div>';
+    }
+    document.getElementById('fsList').innerHTML=h;
+    var rows=document.querySelectorAll('#fsList .fsrow');
+    for(i=0;i<rows.length;i++)(function(el){
+      el.addEventListener('click',function(e){
+        if((''+(e.target.className||'')).indexOf('fdel')>=0)return;
+        var fsx=getFs(),nd=fsNode(fsx,fsPath),idx=parseInt(el.getAttribute('data-i'),10);
+        var it=nd.children[idx];
+        if(!it)return;
+        vib(6);
+        if(it.type==='folder'){fsPath.push(it.name);renderFiles();}
+        else openFsEditor(idx);
+      },false);
+    })(rows[i]);
+    var dels=document.querySelectorAll('#fsList .fdel');
+    for(i=0;i<dels.length;i++)(function(el){
+      el.addEventListener('click',function(e){
+        e.stopPropagation();
+        var fsx=getFs(),nd=fsNode(fsx,fsPath),idx=parseInt(el.getAttribute('data-del'),10);
+        var nm=nd.children[idx]?nd.children[idx].name:'';
+        nd.children.splice(idx,1);
+        saveFs(fsx);renderFiles();vib(8);
+        showBanner('文件管理','已删除「'+nm+'」','#8a93a3',false);
+      },false);
+    })(dels[i]);
+  }
+  /* 文件编辑器（模态） */
+  function openFsEditor(idx){
+    var fsx=getFs(),nd=fsNode(fsx,fsPath),f=nd.children[idx];
+    if(!f)return;
+    var ov=document.createElement('div');
+    ov.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;z-index:8;background:#f2f4f7;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column';
+    var isMd=f.name.slice(-3)==='.md';
+    ov.innerHTML='<div class="nav"><span class="back" id="feB"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1 id="feT">'+esc(f.name)+'</h1><span class="navact" id="feS">保存</span></div>'+
+      (isMd?'<div style="padding:8px 22px;font-size:11.5px;color:#8a93a3">Markdown 文件 · 可编辑保存</div>':'')+
+      '<textarea id="feA" style="-webkit-flex:1;flex:1;margin:0 16px 16px;border:1px solid #00000014;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.6;color:#1c2330;background:#fff;resize:none;outline:none;-webkit-user-select:text;user-select:text"></textarea>';
+    document.getElementById('app_files').appendChild(ov);
+    var ta=ov.querySelector('#feA');
+    ta.value=f.content||'';
+    ov.querySelector('#feB').addEventListener('click',function(){
+      document.getElementById('app_files').removeChild(ov);
+    },false);
+    ov.querySelector('#feS').addEventListener('click',function(){
+      var fsx2=getFs(),nd2=fsNode(fsx2,fsPath),g=nd2.children[idx];
+      if(!g){document.getElementById('app_files').removeChild(ov);return;}
+      g.content=ta.value.slice(0,2400);   /* cookie 容量护栏 */
+      if(saveFs(fsx2)){
+        vib(8);
+        showBanner('文件管理','已保存「'+g.name+'」','#2e8b57',false);
+        document.getElementById('app_files').removeChild(ov);
+        renderFiles();
+      }
+    },false);
+  }
+  /* 菜单 */
+  var fsm=document.getElementById('fsMenu');
+  document.getElementById('fsMenuBtn').addEventListener('click',function(){
+    fsm.className=fsm.className.indexOf('show')>=0?'fsmenu':'fsmenu show';vib(6);
+  },false);
+  function fsNewName(base){
+    var nd=fsNode(getFs(),fsPath),i=1,nm=base;
+    function has(nm2){for(var j=0;j<nd.children.length;j++)if(nd.children[j].name===nm2)return true;return false;}
+    while(has(nm))nm=base.replace(/(\.[a-z]+)$/,function(m){return '('+(i++)+')'+m;});
+    if(!has(nm)&&nm===base){i=1;}
+    var out=base,c=1;
+    while(has(out)){
+      var dot=base.lastIndexOf('.');
+      out=dot>0?base.slice(0,dot)+'('+(c++)+')'+base.slice(dot):base+'('+(c++)+')';
+    }
+    return out;
+  }
+  var fmis=document.querySelectorAll('.fsMI');
+  for(var fmi=0;fmi<fmis.length;fmi++)(function(el){
+    el.addEventListener('click',function(){
+      var act=el.getAttribute('data-a');
+      fsm.className='fsmenu';
+      if(act==='upload'){document.getElementById('fsUp').click();return;}
+      var fsx=getFs(),nd=fsNode(fsx,fsPath);
+      var nm=fsNewName(act==='folder'?'新建文件夹':(act==='txt'?'未命名.txt':'未命名.md'));
+      if(act==='folder')nd.children.push({name:nm,type:'folder',children:[]});
+      else nd.children.push({name:nm,type:'file',content:''});
+      if(saveFs(fsx)){
+        renderFiles();vib(8);
+        showBanner('文件管理','已创建「'+nm+'」','#2e8b57',false);
+        if(act!=='folder'){
+          for(var q=0;q<nd.children.length;q++)if(nd.children[q].name===nm){openFsEditor(q);break;}
+        }
+      }
+    },false);
+  })(fmis[fmi]);
+  document.getElementById('fsUp').addEventListener('change',function(){
+    var f=this.files&&this.files[0];
+    if(!f)return;
+    var nm=f.name;
+    if(!/\.(js|txt|md)$/i.test(nm)){
+      showBanner('文件管理','仅支持 .js / .txt / .md','#e0483e',false);
+      this.value='';return;
+    }
+    var rd=new FileReader();
+    rd.onload=function(){
+      var fsx=getFs(),nd=fsNode(fsx,fsPath);
+      nd.children.push({name:nm,type:'file',content:String(rd.result||'').slice(0,2400)});
+      if(saveFs(fsx)){
+        renderFiles();vib(8);
+        showBanner('文件管理','已上传「'+nm+'」','#2e8b57',false);
+      }
+    };
+    rd.readAsText(f);
+    this.value='';
+  },false);
+  document.getElementById('fsBack').addEventListener('click',function(){
+    if(!fsPath.length)return;
+    fsPath.pop();renderFiles();vib(6);
+  },false);
+
+  /* ===== 侧载应用 ===== */
+  var SDK='skyos_sideload';
+  function sdPwdOn(){return getCookie('skyos_sdpwd')!=='0';}   /* 侧载需密码，默认开 */
+  function getSides(){
+    var v=getCookie(SDK);
+    if(v){try{var a=JSON.parse(decodeURIComponent(v));return (a instanceof Array)?a:[];}catch(e){}}
+    return [];
+  }
+  function saveSides(a){setCookie(SDK,encodeURIComponent(JSON.stringify(a)));}
+  function ensureSideWin(sd){
+    var id='app_'+sd.id;
+    if(document.getElementById(id))return;
+    var w=document.createElement('div');
+    w.className='appwin';w.id=id;
+    w.innerHTML='<div class="nav"><span class="back" id="sb_'+sd.id+'"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h1>'+esc(sd.name)+'</h1></div>'+
+      '<div class="pbody" id="sbc_'+sd.id+'" style="top:60px;-webkit-overflow-scrolling:touch;overflow:auto"></div>';
+    document.getElementById('app').appendChild(w);
+    document.getElementById('sb_'+sd.id).addEventListener('click',function(){goHome();},false);
+  }
+  function runSideJs(sd){
+    var box=document.getElementById('sbc_'+sd.id);
+    if(!box)return;
+    box.innerHTML='';
+    try{
+      (new Function('box','banner','vib',sd.js))(box,showBanner,vib);
+    }catch(e){
+      box.innerHTML='<div class="fsempty">应用脚本出错了<br/>'+(e.message||'').slice(0,60)+'</div>';
+    }
+  }
+  function delSide(id){
+    var a=getSides(),b=[];
+    for(var i=0;i<a.length;i++)if(a[i].id!==id)b.push(a[i]);
+    saveSides(b);
+    var w=document.getElementById('app_'+id);
+    if(w&&w.parentNode)w.parentNode.removeChild(w);
+    POS[id]=null;savePos();
+    rebuildApps();renderIcons();renderStore();renderAppMgr&&renderAppMgr();
+    vib(8);
+    showBanner('侧载','已删除应用及其数据','#8a93a3',false);
+  }
+  var sidePick=null;   /* 待装的 js 内容 */
+  var sidePickColor='#3478f6';
+  var SIDECOLORS=['#3478f6','#2e9d5f','#e0483e','#7c5cff','#e0a23e'];
+  function doInstallSide(nm){
+    var a=getSides();
+    var sid='side_'+Date.now().toString(36);
+    a.push({id:sid,name:nm,c:sidePickColor,js:sidePick.slice(0,2000)});
+    saveSides(a);
+    sidePick=null;
+    rebuildApps();
+    renderIcons();renderStore();
+    POS[sid]=null;savePos();
+    renderSide();vib(12);
+    showBanner('侧载','「'+nm+'」已安装到主屏幕','#2e8b57',false);
+  }
+  function renderSide(){
+    var a=getSides(),h='',i;
+    h+='<div class="grp"><div class="row"><span class="k">侧载需要密码</span><span class="sw'+(sdPwdOn()?' on':'')+'" id="swSdPwd"><b></b></span></div></div>';
+    h+='<div class="sec">安装新应用</div>';
+    h+='<div class="grp">'+
+      '<div class="row navopt" id="sdFromDevice"><span class="k">从本机选择 .js 文件</span><span class="chev"></span></div>'+
+      '<div class="row navopt" id="sdFromFiles"><span class="k">从「文件管理」选择</span><span class="chev"></span></div>'+
+      '</div>';
+    if(sidePick){
+      h+='<div class="sec">应用信息</div><div class="grp">'+
+        '<div class="row"><span class="k">应用名称</span><input id="sdName" type="text" class="acin" placeholder="给应用起个名字" maxlength="8" style="width:140px"/></div>'+
+        '<div class="row"><span class="k">图标颜色</span><span id="sdCols">'+(function(){
+          var ch='';for(var ci=0;ci<SIDECOLORS.length;ci++)ch+='<span class="sdcol'+(sidePickColor===SIDECOLORS[ci]?' on':'')+'" data-c="'+SIDECOLORS[ci]+'" style="background:'+SIDECOLORS[ci]+'"></span>';
+          return ch;})()+'</span></div>'+
+        '</div>'+
+        '<div style="padding:14px 40px 8px;text-align:center"><span class="getb" id="sdInstall" style="display:inline-block;padding:11px 48px;font-size:14.5px">安装到主屏幕</span></div>'+
+        '<div style="padding:0 40px;text-align:center"><span id="sdCancelPick" style="color:#8a93a3;font-size:13px;cursor:pointer">取消</span></div>';
+    }
+    h+='<div class="sec">已侧载（'+a.length+'）</div>';
+    if(!a.length)h+='<div class="grp"><div class="row"><span class="k" style="color:#8a93a3">暂无侧载应用</span></div></div>';
+    else{
+      h+='<div class="grp">';
+      for(i=0;i<a.length;i++)h+='<div class="row"><span class="k">'+esc(a[i].name)+'</span><span class="v">'+(a[i].js.length)+' 字</span><span class="sddel" data-id="'+a[i].id+'" style="color:#e0483e;font-size:12.5px;padding:6px 4px 6px 10px;cursor:pointer">删除</span></div>';
+      h+='</div>';
+    }
+    h+='<div class="hint" style="padding:6px 22px 16px">侧载应用与系统应用一样常驻主屏幕；删除应用会一并删除其数据。脚本可用参数：box（应用内容区）、banner（横幅通知）、vib（触感）。</div>';
+    var body=document.getElementById('sideBody');
+    body.innerHTML=h;
+    var ins=body.querySelectorAll('.acin');
+    for(i=0;i<ins.length;i++)ins[i].style.background='transparent';
+    document.getElementById('sdFromDevice').addEventListener('click',function(){
+      document.getElementById('sideUp').click();
+    },false);
+    document.getElementById('sdFromFiles').addEventListener('click',function(){
+      var fsx=getFs(),out=[];
+      (function walk(nd){
+        for(var q=0;q<nd.length;q++){
+          if(nd[q].type==='file'&&/\.js$/i.test(nd[q].name))out.push(nd[q]);
+          else if(nd[q].type==='folder'&&nd[q].children)walk(nd[q].children);
+        }
+      })(fsx.root);
+      if(!out.length){showBanner('侧载','文件管理里没有 .js 文件','#8a93a3',false);return;}
+      var items=[];
+      (function(mk){
+        for(var q=0;q<out.length;q++)(function(f){
+          items.push({l:f.name,fn:function(){
+            sidePick=f.content||'';
+            if(!sidePick){showBanner('侧载','该文件内容是空的','#e0483e',false);return;}
+            renderSide();
+            var nm=document.getElementById('sdName');
+            if(nm)nm.value=f.name.replace(/\.js$/i,'').slice(0,8);
+            showBanner('侧载','已选取，请完善应用信息','#2e8b57',false);
+          }});
+        })(out[q]);
+        items.push({l:'取消'});
+      })();
+      showSheet(items);
+    },false);
+    var ssw=document.getElementById('swSdPwd');
+    if(ssw){
+      ssw.addEventListener('click',function(e){
+        e.stopPropagation();
+        if(sdPwdOn()){
+          if(!getPwd()){setCookie('skyos_sdpwd','0');renderSide();
+            showBanner('侧载','侧载将不再需要密码','#8a93a3',false);return;}
+          verifyPwd('输入锁屏密码以关闭该保护',function(){
+            setCookie('skyos_sdpwd','0');renderSide();
+            showBanner('侧载','侧载将不再需要密码','#8a93a3',false);
+          });
+        }else{
+          setCookie('skyos_sdpwd','1');renderSide();
+          showBanner('侧载','侧载需要密码已开启','#2e8b57',false);
+        }
+      },false);
+    }
+    if(sidePick){
+      var nmI=document.getElementById('sdName');
+      var cols=body.querySelectorAll('.sdcol');
+      for(i=0;i<cols.length;i++)(function(el){
+        el.addEventListener('click',function(){
+          sidePickColor=el.getAttribute('data-c');renderSide();
+          var nmv=document.getElementById('sdName');
+        },false);
+      })(cols[i]);
+      document.getElementById('sdInstall').addEventListener('click',function(){
+        var nm=(document.getElementById('sdName').value||'').replace(/^\s+|\s+$/g,'');
+        if(!nm){showBanner('侧载','请先给应用起名','#e0483e',false);return;}
+        if(sdPwdOn()&&getPwd()){
+          verifyPwd('输入锁屏密码以安装侧载应用',function(){doInstallSide(nm);});
+          return;
+        }
+        doInstallSide(nm);
+      },false);
+      document.getElementById('sdCancelPick').addEventListener('click',function(){
+        sidePick=null;renderSide();
+      },false);
+    }
+    var dels=body.querySelectorAll('.sddel');
+    for(i=0;i<dels.length;i++)(function(el){
+      el.addEventListener('click',function(){delSide(el.getAttribute('data-id'));renderSide();},false);
+    })(dels[i]);
+  }
+  document.getElementById('cellSide').addEventListener('click',function(){
+    showPage('pgSide');renderSide();
+  },false);
+  document.getElementById('sideUp').addEventListener('change',function(){
+    var f=this.files&&this.files[0];
+    if(!f)return;
+    if(!/\.js$/i.test(f.name)){showBanner('侧载','仅支持 .js 文件','#e0483e',false);this.value='';return;}
+    var rd=new FileReader();
+    rd.onload=function(){
+      sidePick=String(rd.result||'').slice(0,2000);
+      renderSide();
+      var nm=document.getElementById('sdName');
+      if(nm)nm.value=f.name.replace(/\.js$/i,'').slice(0,8);
+      showBanner('侧载','已读取，请完善应用信息','#2e8b57',false);
+    };
+    rd.readAsText(f);
+    this.value='';
+  },false);
+  renderSide();
+  /* sdcol 样式注入 */
+  (function(){
+    var st=document.createElement('style');
+    st.textContent='.sdcol{display:inline-block;width:26px;height:26px;border-radius:50%;margin-left:10px;cursor:pointer;vertical-align:middle}.sdcol.on{-webkit-box-shadow:0 0 0 3px #fff,0 0 0 5px #3478f6;box-shadow:0 0 0 3px #fff,0 0 0 5px #3478f6}';
+    document.getElementsByTagName('head')[0].appendChild(st);
+  })();
+  /* 启动时把已侧载应用并回应用表 */
+  (function(){var sd=getSides();if(sd.length){rebuildApps();}})();
+
+  /* ===== 三指下滑截屏 ===== */
+  (function(){
+    var y0=0,active=false,lastShot=0;
+    document.addEventListener('touchstart',function(e){
+      if(e.touches&&e.touches.length===3){y0=e.touches[0].clientY;active=true;}
+      else active=false;
+    },false);
+    document.addEventListener('touchmove',function(e){
+      if(!active||!e.touches||e.touches.length<3)return;
+      var dy=e.touches[0].clientY-y0;
+      if(dy>70){
+        active=false;
+        if(Date.now()-lastShot<900)return;
+        lastShot=Date.now();
+        doScreenshot();
+      }
+    },false);
+    function doScreenshot(){
+            try{
+        var phone=document.getElementById('phone');
+        var W=phone.offsetWidth||420,H=phone.offsetHeight||800;
+        var stTxt='';
+        var sts=document.getElementsByTagName('style');
+        for(var i=0;i<sts.length;i++)stTxt+=sts[i].textContent;
+        /* XMLSerializer 输出合法 XML（void 元素自闭合、实体已转义） */
+        var clone=phone.cloneNode(true);
+        clone.setAttribute('xmlns','http://www.w3.org/1999/xhtml');
+        var ser=new XMLSerializer();
+        var inner='<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+W+'px;height:'+H+'px">'+
+          '<style>'+stTxt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</style>'+
+          '<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:'+W+'px;height:'+H+'px;overflow:hidden;background:#000">'+
+          ser.serializeToString(clone)+'</div></div>';
+        var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'">'+
+          '<foreignObject width="100%" height="100%">'+inner+'</foreignObject></svg>';
+        var img=new Image();
+        img.onload=function(){
+          try{
+            var cv=document.createElement('canvas');
+            cv.width=W;cv.height=H;
+            cv.getContext('2d').drawImage(img,0,0,W,H);
+            var d=cv.toDataURL('image/jpeg',0.8);
+            var ph=getPhotos();
+            ph.unshift({d:d,t:Date.now(),st:1});
+            try{
+              localStorage.setItem(PHK,JSON.stringify(ph));
+              if(getSound().vib&&navigator.vibrate){try{navigator.vibrate([15,50,15]);}catch(e){}}
+              showBanner('截屏','已截屏，保存到相册','#2e8b57',false);
+            }catch(e2){showBanner('截屏','存储空间不足，未能保存','#e0483e',false);}
+          }catch(eCanvas){
+            /* 部分内核禁止合成图作画 → 降级绘制当前界面快照 */
+            try{
+              var cv2=document.createElement('canvas');
+              cv2.width=W;cv2.height=H;
+              var g=cv2.getContext('2d');
+              var bg1='#1a2030',bg2='#0c0f16';
+              if(typeof P!=='undefined'&&P.accent){
+                bg1=shade(P.accent,-0.35);bg2=shade(P.accent,-0.68);
+              }
+              var grad=g.createLinearGradient(0,0,0,H);
+              grad.addColorStop(0,bg1);grad.addColorStop(1,bg2);
+              g.fillStyle=grad;g.fillRect(0,0,W,H);
+              var now=new Date();
+              g.fillStyle='rgba(255,255,255,0.9)';
+              g.textAlign='center';
+              g.font='300 64px sans-serif';
+              g.fillText((now.getHours()<10?'0':'')+now.getHours()+':'+(now.getMinutes()<10?'0':'')+now.getMinutes(),W/2,H/2-40);
+              g.font='14px sans-serif';
+              g.fillStyle='rgba(255,255,255,0.55)';
+              g.fillText((now.getMonth()+1)+'月'+now.getDate()+'日 · SkyOS 2.1.5',W/2,H/2+16);
+              var d2=cv2.toDataURL('image/jpeg',0.85);
+              var ph2=getPhotos();
+              ph2.unshift({d:d2,t:Date.now(),st:1});
+              localStorage.setItem(PHK,JSON.stringify(ph2));
+              if(getSound().vib&&navigator.vibrate){try{navigator.vibrate([15,50,15]);}catch(e){}}
+              showBanner('截屏','已截屏，保存到相册','#2e8b57',false);
+            }catch(e3){
+              showBanner('截屏','这台设备暂时不支持截屏','#e0483e',false);
+            }
+          }
+        };
+        img.onerror=function(e){console.log('DBG img onerror');
+          showBanner('截屏','这台设备暂时不支持截屏','#e0483e',false);
+        };
+        try{
+          var blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+          img.src=(window.URL&&URL.createObjectURL)?URL.createObjectURL(blob):
+            'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+        }catch(eBlob){
+          img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+        }
+      }catch(e){showBanner('截屏','截屏失败','#e0483e',false);}
+    }
+  })();
+
+  /* ===== 声音与震动 ===== */
+  var TONES=['清脆','涟漪','黎明','星轨','木鱼'];
+  function getSound(){
+    var v=getCookie('skyos_sound');
+    if(v){try{var o=JSON.parse(decodeURIComponent(v));
+      return {media:o.media!=null?o.media:80,noti:o.noti!=null?o.noti:70,ring:o.ring!=null?o.ring:60,
+        alTone:o.alTone||0,ntTone:o.ntTone||0,vib:o.vib?1:0};}catch(e){}}
+    return {media:80,noti:70,ring:60,alTone:0,ntTone:0,vib:0};
+  }
+  function saveSound(o){setCookie('skyos_sound',encodeURIComponent(JSON.stringify(o)));}
+  /* 统一触感：设置里震动开了才真震 */
+  function vib(ms){
+    var S=getSound();
+    if(S.vib&&navigator.vibrate){try{navigator.vibrate(ms||8);}catch(e){}}
+  }
+  window.__vib=vib;
+  function renderSound(){
+    var S=getSound(),h='',i;
+    h+='<div class="sec">音量</div>';
+    h+='<div class="grp">'+
+      '<div class="volrow"><div class="vl">媒体音量 <b id="vMV">'+S.media+'</b></div><input type="range" min="0" max="100" value="'+S.media+'" id="vMedia"/></div>'+
+      '<div class="volrow"><div class="vl">通知音量 <b id="vNV">'+S.noti+'</b></div><input type="range" min="0" max="100" value="'+S.noti+'" id="vNoti"/></div>'+
+      '<div class="volrow"><div class="vl">铃声音量 <b id="vRV">'+S.ring+'</b></div><input type="range" min="0" max="100" value="'+S.ring+'" id="vRing"/></div>'+
+      '</div>';
+    h+='<div class="sec">闹钟铃声</div><div class="grp">';
+    for(i=0;i<TONES.length;i++)h+='<div class="row navopt tonerow" data-k="al'+i+'"><span class="k">'+TONES[i]+'</span><span class="v">'+(S.alTone===i?'✓':'')+'</span></div>';
+    h+='</div><div class="sec">通知铃声</div><div class="grp">';
+    for(i=0;i<TONES.length;i++)h+='<div class="row navopt tonerow" data-k="nt'+i+'"><span class="k">'+TONES[i]+'</span><span class="v">'+(S.ntTone===i?'✓':'')+'</span></div>';
+    h+='</div><div class="sec">反馈</div><div class="grp">'+
+      '<div class="row"><span class="k">震动</span><span class="sw'+(S.vib?' on':'')+'" id="swVib"><b></b></span></div>'+
+      '</div><div class="hint" style="padding:6px 22px 14px">开启后，操作手机会有轻微触感，闹钟与计时提醒时也会震动。</div>';
+    var body=document.getElementById('sndBody');
+    body.innerHTML=h;
+    var ins=body.querySelectorAll('input[type=range]');
+    for(i=0;i<ins.length;i++)ins[i].style.background='transparent';
+    function slider(id,key,lbl){
+      var el=document.getElementById(id);
+      el.addEventListener('input',function(){
+        var Sx=getSound();Sx[key]=parseInt(this.value,10);
+        document.getElementById(lbl).innerHTML=this.value;
+        saveSound(Sx);vib(4);
+      },false);
+    }
+    slider('vMedia','media','vMV');slider('vNoti','noti','vNV');slider('vRing','ring','vRV');
+    var trs=body.querySelectorAll('.tonerow');
+    for(i=0;i<trs.length;i++)(function(el){
+      el.addEventListener('click',function(){
+        var k=el.getAttribute('data-k'),Sx=getSound();
+        var idx=parseInt(k.slice(2),10);
+        if(k.indexOf('al')===0)Sx.alTone=idx;else Sx.ntTone=idx;
+        saveSound(Sx);renderSound();vib(8);
+      },false);
+    })(trs[i]);
+    document.getElementById('swVib').addEventListener('click',function(e){
+      e.stopPropagation();
+      var Sx=getSound();Sx.vib=Sx.vib?0:1;saveSound(Sx);renderSound();
+      if(Sx.vib&&navigator.vibrate){try{navigator.vibrate(40);}catch(e2){}}   /* 开启瞬间给一次明显的 */
+      showBanner('设置',Sx.vib?'震动已开启':'震动已关闭',Sx.vib?'#2e8b57':'#8a93a3',false);
+    },false);
+  }
+  document.getElementById('cellSound').addEventListener('click',function(){
+    showPage('pgSound');renderSound();
+  },false);
+  renderSound();
+
+  /* ===== 闹钟 App ===== */
+  var ALK='skyos_alarms';
+  function getAlarms(){
+    var v=getCookie(ALK);
+    if(v){try{var a=JSON.parse(decodeURIComponent(v));return (a instanceof Array)?a:[];}catch(e){}}
+    return [];
+  }
+  var tmrLeft=0,tmrRun=false,tmrTick=null;   /* 计时器 */
+  var swRun=false,swMs=0,swTick=null,swLaps=[];   /* 秒表 */
+  var swT0=0;
+  function fmtMS(ms){
+    var m=Math.floor(ms/60000),s2=Math.floor(ms%60000/1000),d=Math.floor(ms%1000/100);
+    return (m<10?'0':'')+m+':'+(s2<10?'0':'')+s2+'.'+d;
+  }
+  /* 状态胶囊：通知中心与悬浮横幅共用 */
+  function statCaps(){
+    var h='';
+    if(tmrRun&&tmrLeft>0)h+='<span class="statcap">⏱ 计时 '+fmtT(tmrLeft)+'</span>';
+    if(swRun)h+='<span class="statcap">⏱ 秒表 '+fmtMS(swMs)+'</span>';
+    return h;
+  }
+  /* 通知中心渲染挂钩：列表头部插状态行 */
+  var _renderNcenter0=renderNcenter;
+  renderNcenter=function(){
+    _renderNcenter0();
+    var cap=statCaps();
+    var sb=document.getElementById('statbar');
+    if(sb){sb.className=cap?'show':'';sb.innerHTML=cap;}
+    var list=document.getElementById('nclist');
+    if(!list)return;
+    var old=document.getElementById('ncStat');
+    if(old)old.parentNode.removeChild(old);
+    if(cap){
+      var d=document.createElement('div');
+      d.id='ncStat';
+      d.style.cssText='padding:10px 18px 2px;text-align:center';
+      d.innerHTML=cap;
+      list.parentNode.insertBefore(d,list);
+    }
+  };
+  /* tab 切换 */
+  var alTabs=document.querySelectorAll('.altab');
+  for(var at=0;at<alTabs.length;at++)(function(el){
+    el.addEventListener('click',function(){
+      for(var j=0;j<alTabs.length;j++)alTabs[j].className='altab'+(alTabs[j]===el?' on':'');
+      var ps=document.querySelectorAll('.alpanel');
+      for(var k=0;k<ps.length;k++)ps[k].style.display='none';
+      document.getElementById('alP_'+el.getAttribute('data-t')).style.display='';
+      vib(6);
+    },false);
+  })(alTabs[at]);
+  /* —— 世界时间 —— */
+  var WORLD=[
+    {n:'北京',c:'中国',off:8},{n:'东京',c:'日本',off:9},{n:'伦敦',c:'英国',off:0},
+    {n:'纽约',c:'美国',off:-5},{n:'悉尼',c:'澳大利亚',off:11},{n:'莫斯科',c:'俄罗斯',off:3}
+  ];
+  function renderWorld(){
+    var now=new Date();
+    var utc=now.getTime()+now.getTimezoneOffset()*60000;
+    var h='',i;
+    for(i=0;i<WORLD.length;i++){
+      var d=new Date(utc+WORLD[i].off*3600000);
+      var hh=d.getHours(),mm=d.getMinutes();
+      var day=d.getDate()===now.getDate()?'今天':'昨天';
+      if(d.getTime()>now.getTime())day=(d.getDate()===now.getDate()?'今天':'明天');
+      h+='<div class="alwrow"><span class="wc">'+WORLD[i].n+'</span>'+
+        '<span class="wd">'+WORLD[i].c+' · '+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+' · '+day+'</span>'+
+        '<span class="wt">'+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+'</span></div>';
+    }
+    document.getElementById('worldList').innerHTML=h;
+  }
+  renderWorld();
+  setInterval(renderWorld,30000);
+  /* —— 闹钟列表 —— */
+  var alEditIdx=-1;
+  function renderAlarms(){
+    var a=getAlarms(),h='',i;
+    if(!a.length)h='<div class="ctempty">没有闹钟<br/>点下方「新建闹钟」添加</div>';
+    for(i=0;i<a.length;i++){
+      h+='<div class="alitem'+(a[i].on?'':' off')+'" data-i="'+i+'">'+
+        '<span class="at">'+a[i].h+':'+a[i].m+'</span><span class="al">'+(a[i].l||'闹钟')+'</span>'+
+        '<span class="sw'+(a[i].on?' on':'')+'" data-sw="'+i+'"><b></b></span>'+
+        '<span class="del" data-del="'+i+'">删除</span></div>';
+    }
+    var list=document.getElementById('alList');
+    list.innerHTML=h;
+    var sws=list.querySelectorAll('[data-sw]');
+    for(i=0;i<sws.length;i++)(function(el){
+      el.addEventListener('click',function(e){
+        e.stopPropagation();
+        var arr=getAlarms(),idx=parseInt(el.getAttribute('data-sw'),10);
+        if(arr[idx]){arr[idx].on=arr[idx].on?0:1;
+          setCookie(ALK,encodeURIComponent(JSON.stringify(arr)));
+          renderAlarms();vib(8);}
+      },false);
+    })(sws[i]);
+    var dels=list.querySelectorAll('[data-del]');
+    for(i=0;i<dels.length;i++)(function(el){
+      el.addEventListener('click',function(e){
+        e.stopPropagation();
+        var arr=getAlarms(),idx=parseInt(el.getAttribute('data-del'),10);
+        arr.splice(idx,1);
+        setCookie(ALK,encodeURIComponent(JSON.stringify(arr)));
+        renderAlarms();vib(8);
+        showBanner('闹钟','已删除闹钟','#8a93a3',false);
+      },false);
+    })(dels[i]);
+  }
+  (function(){
+    var selH=document.getElementById('alH'),selM=document.getElementById('alM'),i;
+    for(i=0;i<24;i++)selH.innerHTML+='<option value="'+i+'">'+(i<10?'0':'')+i+'</option>';
+    for(i=0;i<60;i+=5)selM.innerHTML+='<option value="'+i+'">'+(i<10?'0':'')+i+'</option>';
+    selM.innerHTML+='<option value="59">59</option>';
+  })();
+  function openAlEdit(idx){
+    alEditIdx=idx;
+    var a=getAlarms(),isNew=(idx<0||!a[idx]);
+    document.getElementById('alEdit').style.display='';
+    document.getElementById('alAdd').style.display='none';
+    var now=new Date();
+    document.getElementById('alH').value=isNew?String((now.getHours()+1)%24):String(a[idx].h);
+    document.getElementById('alM').value=isNew?String(Math.floor(now.getMinutes()/5)*5):String(a[idx].m);
+    document.getElementById('alLbl').value=isNew?'':(a[idx].l||'');
+    var ins=document.getElementById('alEdit').querySelectorAll('.acin');
+    for(var i=0;i<ins.length;i++)ins[i].style.background='transparent';
+  }
+  document.getElementById('alAdd').addEventListener('click',function(){openAlEdit(-1);vib(6);},false);
+  document.getElementById('alCancel').addEventListener('click',function(){
+    document.getElementById('alEdit').style.display='none';
+    document.getElementById('alAdd').style.display='';
+  },false);
+  document.getElementById('alSave').addEventListener('click',function(){
+    var hh=parseInt(document.getElementById('alH').value,10);
+    var mm=parseInt(document.getElementById('alM').value,10);
+    var lb=document.getElementById('alLbl').value.replace(/^\s+|\s+$/g,'');
+    var a=getAlarms();
+    if(alEditIdx<0||!a[alEditIdx])a.push({h:hh,m:mm,l:lb,on:1});
+    else{a[alEditIdx].h=hh;a[alEditIdx].m=mm;a[alEditIdx].l=lb;}
+    setCookie(ALK,encodeURIComponent(JSON.stringify(a)));
+    document.getElementById('alEdit').style.display='none';
+    document.getElementById('alAdd').style.display='';
+    renderAlarms();vib(10);
+    showBanner('闹钟','闹钟已保存（'+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm+'）','#2e8b57',false);
+  },false);
+  renderAlarms();
+  /* —— 计时器 —— */
+  var tmrTotal=0;
+  function fmtT(sec){
+    var m=Math.floor(sec/60),s2=sec%60;
+    return (m<10?'0':'')+m+':'+(s2<10?'0':'')+s2;
+  }
+  function renderTmr(){
+    document.getElementById('tmrDisp').innerHTML=fmtT(tmrLeft);
+    document.getElementById('tmrGo').innerHTML=tmrRun?'暂停':(tmrLeft>0&&tmrLeft<tmrTotal?'继续':'开始');
+    renderNcenter();
+  }
+  var pres=document.querySelectorAll('.alpre');
+  for(var pi=0;pi<pres.length;pi++)(function(el){
+    el.addEventListener('click',function(){
+      if(tmrRun){showBanner('计时器','正在计时，先暂停再重设','#8a93a3',false);return;}
+      tmrLeft=parseInt(el.getAttribute('data-s'),10);tmrTotal=tmrLeft;
+      renderTmr();vib(8);
+    },false);
+  })(pres[pi]);
+  document.getElementById('tmrGo').addEventListener('click',function(){
+    if(!tmrRun){
+      if(tmrLeft<=0){showBanner('计时器','先选一个时长','#8a93a3',false);return;}
+      if(swRun){showBanner('计时器','秒表正在计时，请先停止秒表','#e0483e',false);return;}
+      tmrRun=true;vib(10);
+    }else{tmrRun=false;vib(6);}
+    renderTmr();
+  },false);
+  document.getElementById('tmrCancel').addEventListener('click',function(){
+    tmrRun=false;tmrLeft=0;tmrTotal=0;renderTmr();vib(6);
+  },false);
+  /* —— 秒表 —— */
+  function renderSw(){
+    document.getElementById('swDisp').innerHTML=fmtMS(swMs);
+    document.getElementById('swGo').innerHTML=swRun?'停止':'开始';
+    renderNcenter();
+  }
+  document.getElementById('swGo').addEventListener('click',function(){
+    if(!swRun){
+      if(tmrRun){showBanner('秒表','计时器正在运行，请先暂停计时器','#e0483e',false);return;}
+      swRun=true;swT0=Date.now()-swMs;vib(10);
+    }else{
+      swRun=false;vib(6);
+    }
+    renderSw();
+  },false);
+  document.getElementById('swLap').addEventListener('click',function(){
+    if(!swRun)return;
+    swLaps.push(swMs);
+    var h='',i;
+    for(i=0;i<swLaps.length;i++)h+='<div class="laprow"><span>计次 '+(i+1)+'</span><span>'+fmtMS(swLaps[i])+'</span></div>';
+    document.getElementById('swLaps').innerHTML=h;vib(6);
+  },false);
+  document.getElementById('swReset').addEventListener('click',function(){
+    swRun=false;swMs=0;swLaps=[];
+    document.getElementById('swLaps').innerHTML='';
+    renderSw();vib(6);
+  },false);
+  /* —— 全局秒脉冲：闹钟到点 / 计时倒数 / 秒表累计 / 状态刷新 —— */
+  var lastAlCheck='';
+  setInterval(function(){
+    var changed=false;
+    if(swRun){swMs=Date.now()-swT0;changed=true;}
+    if(tmrRun&&tmrLeft>0){
+      var prev=tmrLeft;
+      tmrLeft=Math.max(0,tmrTotal-Math.floor((Date.now()-tmrT0)/1000));
+      if(tmrLeft!==prev)changed=true;
+      if(tmrLeft<=0){
+        tmrRun=false;
+        showBanner('计时器','时间到！',(getSound().vib?'#2e8b57':'#3478f6'),false,true);
+        if(getSound().vib&&navigator.vibrate){try{navigator.vibrate([180,120,180,120,180]);}catch(e){}}
+        changed=true;
+      }
+    }
+    /* 闹钟到点 */
+    var n=new Date();
+    var key=n.getHours()+':'+n.getMinutes();
+    if(key!==lastAlCheck){
+      lastAlCheck=key;
+      var a=getAlarms(),i;
+      for(i=0;i<a.length;i++){
+        if(a[i].on&&a[i].h===n.getHours()&&a[i].m===n.getMinutes()){
+          showBanner('闹钟','⏰ '+(a[i].l||'闹钟')+' — 该起床/办事了！','#e0483e',false,true);
+          if(getSound().vib&&navigator.vibrate){try{navigator.vibrate([300,150,300,150,300]);}catch(e){}}
+        }
+      }
+    }
+    /* 显示刷新：app 开着才刷 */
+    if(document.getElementById('app_alarm').className.indexOf('open')>=0){
+      if(swRun)document.getElementById('swDisp').innerHTML=fmtMS(swMs);
+      if(tmrRun)document.getElementById('tmrDisp').innerHTML=fmtT(tmrLeft);
+    }
+    if(changed)renderNcenter();
+  },1000);
+  /* 计时起点：每次从暂停/停止进入运行时，以当前剩余为总（进度连续） */
+  var tmrT0=0;
+  document.getElementById('tmrGo').addEventListener('click',function(){
+    if(tmrRun){tmrT0=Date.now();tmrTotal=tmrLeft;}
+  },false);
 
   /* ===== 电话 App ===== */
   var inCall=false,callT=null,callSec=0,spkOn=false,muteOn=false;
@@ -4149,7 +5307,7 @@
         '<div style="font-size:15px;font-weight:600;color:#1c2330;margin-bottom:4px">设备识别码</div>'+
         '<div style="font-size:11.5px;color:#8a93a3;margin-bottom:12px">IMEI（国际移动设备识别码）</div>'+
         '<div style="font-size:19px;letter-spacing:1.5px;color:#2e8b57;font-weight:600">86290706&nbsp;258314&nbsp;27</div>'+
-        '<div style="font-size:11px;color:#aab3bf;margin-top:8px">SVN: 78 · 型号: SkyOS 2.1</div>'+
+        '<div style="font-size:11px;color:#aab3bf;margin-top:8px">SVN: 78</div>'+
         '<div style="font-size:12px;color:#8a93a3;margin-top:14px">点击空白处关闭</div></div>';
       document.getElementById('app_phone').appendChild(ov);
       ov.addEventListener('click',function(){
@@ -4986,7 +6144,7 @@
 
   /* 首次使用：欢迎通知 */
   if(getNotes()===null){
-    pushNote('SkyOS 团队','欢迎使用 SkyOS 2.1.0！桌面翻页、通知中心与多任务已就绪。');
+    pushNote('SkyOS 团队','欢迎使用 SkyOS 2.1.5！桌面翻页、通知中心与多任务已就绪。');
     pushNote('音乐','《散步》已加入播放列表，去听听吧。');
   }
   /* 版本 cookie：版本变更时推送"已更新到最新版本"（boot 尾，通知系统已就绪） */
