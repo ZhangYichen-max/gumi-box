@@ -1604,7 +1604,7 @@
         <div class="aboutHero">
           <div class="brandRow"><img src="skyos_logo.png" alt="SkyOS"><span>SkyOS</span></div>
           <div class="osSub">轻快 · 纯粹 · 安全</div>
-          <div class="verLbl">VERSION 2.1.5 · 正式版</div>
+          <div class="verLbl">VERSION 3.0.0 · 正式版</div>
         </div>
         <div class="sec">设备信息</div>
         <div class="grp">
@@ -2428,7 +2428,18 @@
   }
   /* 回桌面：当前应用缩回图标并进后台（界面保留） */
   function goHome(){
-    if(!inApp||animating)return;
+    if(!inApp)return;
+    /* 打断：动画中的窗口以当前 scale 平滑过渡到关闭目标 */
+    if(animating){
+      if(animT){clearTimeout(animT);animT=null;}
+      animating=false;
+      var elNow=curEl();
+      if(elNow){
+        elNow.style.webkitTransition='';elNow.style.transition='';
+        elNow.style.webkitTransform='';elNow.style.transform='';
+        elNow.className=(curAppId==='settings')?(P.dark?' dk':''):('appwin'+(P.dark?' dk':''));
+      }
+    }
     animating=true; inApp=false; mtMode=false;
     mtask.className='';
     var id=curAppId, el=curEl();
@@ -2445,16 +2456,48 @@
     if(id==='settings')resetAppState();   /* 收起设置内全部推页，避免残留 */
     launcher.className='';
     updateHomebar();
-    setTimeout(function(){
+    animT=setTimeout(function(){
       el.style.opacity='';
       el.style.webkitTransform=''; el.style.transform='';
       el.style.webkitTransformOrigin='50% 62%'; el.style.transformOrigin='50% 62%';
-      animating=false;
+      animating=false;animT=null;
     },400);
   }
   /* 打开扩展应用（信息/商店/音乐）：与设置相同的开合动画 */
+  /* ===== 打断动画支持 ===== */
+  var animT=null;
+  function curScaleOf(el){
+    try{
+      var t=getComputedStyle(el).transform;
+      if(t&&t.indexOf('matrix')===0){
+        var m=t.match(/matrix\(([^)]+)\)/)[1].split(',');
+        return Math.sqrt(parseFloat(m[0])*parseFloat(m[0])+parseFloat(m[1])*parseFloat(m[1]))||0.001;
+      }
+    }catch(e){}
+    return null;
+  }
+  /* 中断当前动画：旧窗口按当前 scale 瞬移到该去的状态 */
+  function breakAnim(){
+    if(!animating)return;
+    if(animT){clearTimeout(animT);animT=null;}
+    var old=curEl();
+    if(old){
+      var cs=curScaleOf(old);
+      if(inApp){
+        /* 正在打开：瞬移到全屏开 */
+        old.style.transition='none';old.style.opacity='';old.style.transform='';old.style.webkitTransform='';
+        old.className='appwin open'+(P.dark?' dk':'');
+      }else{
+        /* 正在关闭：瞬移到收起态 */
+        old.style.transition='none';old.style.opacity='';old.style.transform='';old.style.webkitTransform='';
+        old.className='appwin'+(P.dark?' dk':'');
+      }
+    }
+    animating=false;
+  }
   function openExtra(id){
-    if(inApp||animating)return;
+    if(inApp&&!animating&&id===curAppId)return;
+    breakAnim();
     animating=true; inApp=true; curAppId=id; bgRemove(id);
     var el=appEl(id), ic=document.getElementById('btn_'+id);
     var r=ic.getBoundingClientRect(),
@@ -2464,13 +2507,13 @@
     el.style.webkitTransition='none'; el.style.transition='none';
     el.style.opacity='0'; el.style.webkitTransform='scale(.35)'; el.style.transform='scale(.35)';
     el.className='appwin'+(P.dark?' dk':'');
-    setTimeout(function(){
+    animT=setTimeout(function(){
       el.style.webkitTransition=''; el.style.transition='';
       el.style.opacity=''; el.style.webkitTransform=''; el.style.transform='';
       el.className='appwin open'+(P.dark?' dk':'');
       launcher.className='dim';
       updateHomebar();
-      setTimeout(function(){animating=false;},410);
+      animT=setTimeout(function(){animating=false;animT=null;},410);
       if(curAppId==='boost')setTimeout(runBoost,380);
     },30);
   }
@@ -5427,6 +5470,7 @@
       setTimeout(function(){
         if(!expanded)ext.className='';
       },230);
+      if(window.__paintIsland)window.__paintIsland();
     }
     var sbByeT=null;
     function paintIsland(){
@@ -5447,8 +5491,15 @@
       /* 原子通知模式 */
       if(st==='atomic'){
         if(sb.className!==''){sb.className='';sb.innerHTML='';}
-        if(ext.className!==''){ext.className='';}
         if(lw)lw.className='';
+        /* 展开卡开着：胶囊相当于关闭、时间复位 */
+        if(expanded){
+          if(ext.className.indexOf('show')<0){ext.className='';}
+          if(ab&&ab.className!==''){ab.className='';ab.innerHTML='';ab.style.right='';}
+          clockReset();
+          return;
+        }
+        if(ext.className!==''){ext.className='';}
         if(ab){
           if(!l.length){
             /* 出场：胶囊向左滑出 + 时间回位 */
@@ -5483,8 +5534,14 @@
       /* 实况窗模式 */
       if(st==='live'){
         if(sb.className!==''){sb.className='';sb.innerHTML='';}
-        if(ext.className!==''){ext.className='';}
         if(ab){ab.className='';}
+        if(expanded){
+          if(ext.className.indexOf('show')<0){ext.className='';}
+          if(lw&&lw.className!==''){lw.className='';}
+          clockReset();
+          return;
+        }
+        if(ext.className!==''){ext.className='';}
         clockReset();
         if(lw){
           var key=l.length?l[0]:'';
@@ -5558,7 +5615,17 @@
           vib(8);
         }
       },false);
-      lw.addEventListener('touchend',reset,false);
+      lw.addEventListener('touchend',function(e){
+        var wasTap=x0!==null&&Math.abs((e.changedTouches[0]?e.changedTouches[0].clientX:x0)-x0)<8;
+        reset();
+        if(wasTap&&!expanded){
+          expanded=true;justOpened=Date.now();renderExt();
+          ext.style.display='';ext.className='vis';void ext.offsetWidth;ext.className='vis show';
+          if(lw.className==='vis'){lw.className='vis byeU';var lt=setTimeout(function(){if(lw.className==='vis byeU')lw.className='';},330);}
+          paintIsland();
+          vib(6);
+        }
+      },false);
       ab.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},false);
       ab.addEventListener('touchmove',function(e){
         if(x0===null)return;
@@ -5579,7 +5646,23 @@
           vib(8);
         }
       },false);
-      ab.addEventListener('touchend',reset,false);
+      ab.addEventListener('touchend',function(e){
+        var wasTap=x0!==null&&Math.abs((e.changedTouches[0]?e.changedTouches[0].clientX:x0)-x0)<8;
+        reset();
+        if(wasTap&&ab.className==='vis'&&!expanded){
+          expanded=true;justOpened=Date.now();renderExt();
+          ext.style.display='';ext.className='vis';void ext.offsetWidth;ext.className='vis show';
+          ab.className='bye';
+          var cks=clockEls();
+          for(var ci=0;ci<cks.length;ci++)if(cks[ci])cks[ci].style.transform='translateX(-460px)';
+          setTimeout(function(){
+            if(ab.className==='bye'){ab.className='';ab.innerHTML='';ab.style.right='';}
+            clockReset();
+            paintIsland();
+          },360);
+          vib(6);
+        }
+      },false);
     })();
     /* 状态刷新钩子：秒脉冲里已调 renderNcenter——让 paintIsland 一起跑 */
     var _rn2=renderNcenter;
@@ -5603,18 +5686,42 @@
       if(lpT){clearTimeout(lpT);lpT=null;}
       if(fired){fired=false;armUntil=Date.now()+500;closeExt();paintIsland();}
     },false);
+    var justOpened=0;
     /* 别处点击关闭展开 */
     document.addEventListener('touchstart',function(e){
       if(!expanded)return;
       var t=e.target;
-      while(t){if(t===ext||t===sb)return;t=t.parentNode;}
+      while(t){if(t===ext||t===sb||t===abX||t===lwX)return;t=t.parentNode;}
       closeExt();
     },false);
     document.addEventListener('click',function(e){
-      if(!expanded)return;
+      if(!expanded||Date.now()-justOpened<400)return;
       var t=e.target;
-      while(t){if(t===ext||t===sb)return;t=t.parentNode;}
+      while(t){if(t===ext||t===sb||t===abX||t===lwX)return;t=t.parentNode;}
       closeExt();
+    },false);
+    var lwX=document.getElementById('liveWin'),abX=document.getElementById('atomBar');
+    lwX.addEventListener('click',function(ev){
+      ev.stopPropagation&&ev.stopPropagation();
+      if(expanded)return;
+      expanded=true;justOpened=Date.now();renderExt();
+      ext.style.display='';ext.className='vis';void ext.offsetWidth;ext.className='vis show';
+      if(lwX.className==='vis'){var lt2=setTimeout(function(){if(lwX.className==='vis byeU')lwX.className='';},330);lwX.className='vis byeU';}
+      paintIsland();vib(6);
+    },false);
+    abX.addEventListener('click',function(ev){
+      ev.stopPropagation&&ev.stopPropagation();
+      if(expanded||abX.className!=='vis')return;
+      expanded=true;justOpened=Date.now();renderExt();
+      ext.style.display='';ext.className='vis';void ext.offsetWidth;ext.className='vis show';
+      abX.className='bye';
+      var cks2=clockEls();
+      for(var cj=0;cj<cks2.length;cj++)if(cks2[cj])cks2[cj].style.transform='translateX(-460px)';
+      setTimeout(function(){
+        if(abX.className==='bye'){abX.className='';abX.innerHTML='';abX.style.right='';}
+        clockReset();paintIsland();
+      },360);
+      vib(6);
     },false);
     paintIsland();
     window.__paintIsland=paintIsland;
@@ -5904,7 +6011,7 @@
   }
   function shrink6(x){
     x=(x||'').replace(/\s+/g,' ');
-    if(x.length>6)x=x.slice(0,5)+'…';
+    if(x.length>10)x=x.slice(0,9)+'…';
     return x;
   }
   function islNotiItem(){return getCookie('skyos_isl_noti')==='1'?(function(){var n=getNotes();return (n&&n.length&&(Date.now()-(n[0].tm||0)<4200))?n[0]:null;})():null;}
@@ -7216,7 +7323,7 @@
   }
   /* 版本 cookie：版本变更时推送"已更新到最新版本"（boot 尾，通知系统已就绪） */
   (function(){
-    var cv='2.0.0';
+    var cv='3.0.0';
     var m=document.cookie.match(/(?:^|; )skyos_ver=([^;]*)/);
     var old='';try{old=m?JSON.parse(decodeURIComponent(m[1])).v:'';}catch(e){old='';}
     if(old!==cv){
