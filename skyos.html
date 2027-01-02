@@ -657,6 +657,19 @@
   .appwin.dk .fsrow .fn{color:#eef2f6}
   .fsrow .fd{font-size:11px;color:#8a93a3;margin-top:2px;display:block}
   .fsrow .fdel{color:#e0483e;font-size:12.5px;padding:6px 8px;cursor:pointer}
+  .fsrow .fmore{color:#5a6572;font-size:16px;padding:6px 12px;cursor:pointer;-webkit-flex-shrink:0;flex-shrink:0}
+  .appwin.dk .fsrow .fmore{color:#9aa5b1}
+  /* 改名模态 */
+  .fsrename{position:absolute;top:0;left:0;right:0;bottom:0;z-index:9;background:#00000059;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;cursor:pointer}
+  .fsrename .rb{background:#fff;border-radius:18px;margin:0 34px;width:100%;padding:20px 22px;cursor:default}
+  .appwin.dk .fsrename .rb{background:#1a2029}
+  .fsrename input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #00000018;
+    font-size:14.5px;color:#1c2330;-webkit-box-sizing:border-box;box-sizing:border-box;outline:none;
+    -webkit-user-select:text;user-select:text;background:transparent}
+  .appwin.dk .fsrename input{color:#eef2f6;border-color:#ffffff22}
+  .fsrename .rbtns{text-align:center;margin-top:16px}
+  .fsrename .rbtns span{display:inline-block;padding:9px 26px;border-radius:99px;font-size:14px;cursor:pointer;margin:0 6px}
   .fsmenu{position:absolute;top:54px;right:16px;z-index:9;background:#fff;border-radius:14px;overflow:hidden;
     display:none;min-width:190px;-webkit-box-shadow:0 8px 28px #00000030;box-shadow:0 8px 28px #00000030}
   .fsmenu.show{display:block}
@@ -4504,6 +4517,7 @@
         '<span class="fn">'+esc(it.name)+(it.type==='folder'?
           '<span class="fd">'+it.children.length+' 项</span>':
           '<span class="fd">'+(it.content||'').length+' 字</span>')+'</span>'+
+        '<span class="fmore" data-more="'+i+'">⋮</span>'+
         '<span class="fdel" data-del="'+i+'">删除</span></div>';
     }
     document.getElementById('fsList').innerHTML=h;
@@ -4530,6 +4544,24 @@
         showBanner('文件管理','已删除「'+nm+'」','#8a93a3',false);
       },false);
     })(dels[i]);
+    /* ⋮：重命名 / 移动 */
+    var mors=document.querySelectorAll('#fsList .fmore');
+    for(i=0;i<mors.length;i++)(function(el){
+      el.addEventListener('click',function(e){
+        e.stopPropagation();
+        var idx=parseInt(el.getAttribute('data-more'),10);
+        var fsx=getFs(),nd=fsNode(fsx,fsPath);
+        var it=nd.children[idx];
+        if(!it)return;
+        vib(6);
+        var items=[
+          {l:'重命名',fn:function(){openFsRename(idx);}},
+          {l:'移动到…',fn:function(){openFsMove(idx);}},
+          {l:'取消'}
+        ];
+        showSheet(items);
+      },false);
+    })(mors[i]);
   }
   /* 文件编辑器（模态） */
   function openFsEditor(idx){
@@ -4615,6 +4647,102 @@
     rd.readAsText(f);
     this.value='';
   },false);
+  /* 改名模态 */
+  function openFsRename(idx){
+    var fsx=getFs(),nd=fsNode(fsx,fsPath),it=nd.children[idx];
+    if(!it)return;
+    var ov=document.createElement('div');
+    ov.className='fsrename';
+    ov.innerHTML='<div class="rb"><div style="font-size:15px;font-weight:600;color:#1c2330;margin-bottom:12px" class="rt">重命名</div>'+
+      '<input id="feRn" type="text" value="'+esc(it.name)+'"/>'+
+      '<div class="rbtns"><span style="background:#0000000a;color:#1c2330" class="rc">取消</span>'+
+      '<span class="getb solid" style="padding:9px 26px" id="feRs">确定</span></div></div>';
+    document.getElementById('app_files').appendChild(ov);
+    var inp=ov.querySelector('#feRn');
+    setTimeout(function(){inp.focus&&inp.focus();},80);
+    ov.querySelector('.rc').addEventListener('click',function(){
+      document.getElementById('app_files').removeChild(ov);
+    },false);
+    ov.addEventListener('click',function(e){
+      if(e.target===ov)document.getElementById('app_files').removeChild(ov);
+    },false);
+    ov.querySelector('#feRs').addEventListener('click',function(){
+      var nn=(inp.value||'').replace(/^\s+|\s+$/g,'');
+      if(!nn||nn===it.name){document.getElementById('app_files').removeChild(ov);return;}
+      var dup=false,q;
+      for(q=0;q<nd.children.length;q++)if(nd.children[q].name===nn)dup=true;
+      if(dup){showBanner('文件管理','同名项目已存在','#e0483e',false);return;}
+      it.name=nn;
+      if(saveFs(fsx)){
+        document.getElementById('app_files').removeChild(ov);
+        renderFiles();vib(8);
+        showBanner('文件管理','已重命名为「'+nn+'」','#2e8b57',false);
+      }
+    },false);
+  }
+  /* 收集所有文件夹路径 */
+  function collectFolders(){
+    var out=[{path:[],label:'根目录'}];
+    (function walk(arr,prefix){
+      for(var q=0;q<arr.length;q++){
+        if(arr[q].type==='folder'&&arr[q].children){
+          var pp=prefix.concat([arr[q].name]);
+          out.push({path:pp,label:pp.join('/')});
+          walk(arr[q].children,pp);
+        }
+      }
+    })(fsNode(getFs(),fsPath).children,[]);
+    return out;
+  }
+  /* 移动 */
+  function openFsMove(idx){
+    var fsx=getFs(),nd=fsNode(fsx,fsPath),it=nd.children[idx];
+    if(!it)return;
+    var folders=collectFolders();
+    var items=[];
+    (function(mk){
+      for(var q=0;q<folders.length;q++)(function(f){
+        var self=false;
+        if(it.type==='folder'){
+          /* 不能移入自己或自己的子目录 */
+          if(fsPath.join('/')===f.path.join('/'))self=true;
+          else{
+            (function chk(arr,pfx){
+              for(var r=0;r<arr.length;r++){
+                if(arr[r]===it)return;
+                if(arr[r].type==='folder'&&arr[r].children){
+                  var pp=pfx.concat([arr[r].name]);
+                  if(pp.join('/')===f.path.join('/'))self=true;
+                  chk(arr[r].children,pp);
+                }
+              }
+            })([it],fsPath.slice());
+          }
+        }
+        if(self)return;
+        items.push({l:f.label,fn:function(){
+          /* 重名处理 */
+          var tgt=fsNode(fsx,f.path);
+          var nm=it.name,c=1,dot=nm.lastIndexOf('.');
+          while(true){
+            var dup=false,r2;
+            for(r2=0;r2<tgt.children.length;r2++)if(tgt.children[r2].name===nm)dup=true;
+            if(!dup)break;
+            nm=dot>0?it.name.slice(0,dot)+'('+(c++)+')'+it.name.slice(dot):it.name+'('+(c++)+')';
+          }
+          it.name=nm;
+          nd.children.splice(idx,1);
+          tgt.children.push(it);
+          if(saveFs(fsx)){
+            renderFiles();vib(8);
+            showBanner('文件管理','已移动到 '+f.label,'#2e8b57',false);
+          }
+        }});
+      })(folders[q]);
+      items.push({l:'取消'});
+    })();
+    showSheet(items);
+  }
   document.getElementById('fsBack').addEventListener('click',function(){
     if(!fsPath.length)return;
     fsPath.pop();renderFiles();vib(6);
