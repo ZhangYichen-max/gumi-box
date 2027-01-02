@@ -1815,7 +1815,12 @@
     </div>
     <div class="appwin" id="app_phone">
       <div class="phdial" id="phDial">
-        <div class="phnum" id="phNum">&nbsp;</div>
+        <div style="position:relative">
+          <div class="phnum" id="phNum">&nbsp;</div>
+          <div id="phDel" style="position:absolute;right:34px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);width:34px;height:34px;display:none;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;cursor:pointer">
+            <svg viewBox="0 0 24 24" fill="none" style="width:22px;height:22px"><path d="M8.5 5.5h11A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5h-11L3 12z" stroke="#8a93a3" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 9.5l5 5m0-5l-5 5" stroke="#8a93a3" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+        </div>
         <div class="phgrid" id="phGrid"></div>
         <div class="phcallrow">
           <div class="phcallbtn" id="phCallBtn"><svg viewBox="0 0 24 24"><path d="M6.8 3.8c.6-.6 1.6-.5 2.1.2l1.7 2.4c.4.6.3 1.4-.2 1.9l-1 1a12.6 12.6 0 0 0 5.3 5.3l1-1c.5-.5 1.3-.6 1.9-.2l2.4 1.7c.7.5.8 1.5.2 2.1l-1.5 1.5c-.6.6-1.5.9-2.3.7-2.4-.6-4.8-1.9-6.9-4s-3.4-4.5-4-6.9c-.2-.8.1-1.7.7-2.3l1.6-1.4z" fill="#fff"/></svg></div>
@@ -4732,14 +4737,23 @@
     var v=getCookie(FSK);
     if(v){try{var o=JSON.parse(decodeURIComponent(v));
       if(o&&o.root){
-        /* 预置：灵动岛测试侧载包（仅首次注入） */
-        var has=false;
-        for(var q=0;q<o.root.length;q++)if(o.root[q].type==='file'&&o.root[q].name==='灵动岛测试.js')has=true;
-        if(!has)o.root.push({type:'file',name:'灵动岛测试.js',content:'/* 灵动岛测试应用 */\nvar appInfo={name:\'岛测试\',desc:\'灵动岛演示\'};\nfunction onIslandEvent(ev){\n  return {title:\'岛测试\',text:\'运行成功！\'+(ev&&ev.time||\'\')};\n}\nif(typeof registerTest!==\'undefined\')registerTest(appInfo,onIslandEvent);'});
+        fsSeed(o.root);
         return o;
       }
-      return {root:[]};}catch(e){}}
-    return {root:[]};
+      var fresh={root:[]};
+      fsSeed(fresh.root);
+      return fresh;}catch(e){
+      var fresh2={root:[]};
+      try{fsSeed(fresh2.root);}catch(e2){}
+      return fresh2;}}
+    var fresh3={root:[]};
+    try{fsSeed(fresh3.root);}catch(e3){}
+    return fresh3;
+  }
+  /* 预置：灵动岛测试侧载包（有则跳过） */
+  function fsSeed(root){
+    for(var q=0;q<root.length;q++)if(root[q].type==='file'&&root[q].name==='灵动岛测试.js')return;
+    root.push({type:'file',name:'灵动岛测试.js',content:'/* 灵动岛测试应用 */\nvar appInfo={name:\'岛测试\',desc:\'灵动岛演示\'};\nfunction onIslandEvent(ev){\n  return {title:\'岛测试\',text:\'运行成功！\'+(ev&&ev.time||\'\')};\n}\nif(typeof registerTest!==\'undefined\')registerTest(appInfo,onIslandEvent);'});
   }
   function saveFs(fs){
     try{setCookie(FSK,encodeURIComponent(JSON.stringify(fs)));
@@ -6442,7 +6456,20 @@
       var v=(num.innerHTML==='&nbsp;'?'':num.innerHTML);
       if(v.length>=13)return;
       num.innerHTML=v+k;
+      syncDel();
     }
+    function syncDel(){
+      var v=num.innerHTML;
+      document.getElementById('phDel').style.display=(v&&v!=='&nbsp;')?'-webkit-flex':'none';
+    }
+    document.getElementById('phDel').addEventListener('click',function(){
+      if(inCall)return;
+      var v=(num.innerHTML==='&nbsp;'?'':num.innerHTML);
+      v=v.slice(0,-1);
+      num.innerHTML=v||'&nbsp;';
+      syncDel();
+      if(navigator.vibrate)navigator.vibrate(8);
+    },false);
     /* 长按 0 输 +（简化：0 键就是 0+，不额外处理长按） */
     function fmtT(sec){
       var m=Math.floor(sec/60),ss=sec%60;
