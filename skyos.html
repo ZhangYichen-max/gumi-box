@@ -748,6 +748,27 @@
     padding:5px 18px 5px 14px;border-radius:99px;margin:0;letter-spacing:.5px;
     text-align:center;line-height:16px;
     -webkit-box-shadow:0 2px 8px #0000004d;box-shadow:0 2px 8px #0000004d}
+  /* 原子通知：时间左侧白胶囊（时间右移） */
+  #asbar .clock.atomicR{-webkit-transform:translateX(118px);transform:translateX(118px);
+    -webkit-transition:-webkit-transform .26s cubic-bezier(.34,1.3,.64,1);transition:transform .26s cubic-bezier(.34,1.3,.64,1)}
+  #atomBar{position:absolute;top:9px;right:86px;z-index:81;display:none;pointer-events:auto;
+    max-width:150px;background:#fff;color:#111;border-radius:99px;padding:4px 12px;
+    font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    -webkit-box-shadow:0 2px 10px #00000030;box-shadow:0 2px 10px #00000030;
+    -webkit-animation:isleIn .32s cubic-bezier(.34,1.4,.64,1) both;animation:isleIn .32s cubic-bezier(.34,1.4,.64,1) both}
+  #atomBar.vis{display:block}
+  /* 息屏显示位置样式 */
+  #aodClock.aodLeft{text-align:left !important;padding-left:34px;padding-top:330px !important}
+  #aodClock.aodLeft #aodT{font-size:52px}
+  /* 实况窗：黑底白字占满状态栏 */
+  #liveWin{position:absolute;top:0;left:0;right:0;height:32px;z-index:81;display:none;
+    background:#0a0d12;color:#fff;font-size:12.5px;font-weight:600;
+    -webkit-align-items:center;align-items:center;padding:0 16px;-webkit-box-sizing:border-box;box-sizing:border-box;
+    pointer-events:auto;overflow:hidden}
+  #liveWin.vis{display:-webkit-flex;display:flex}
+  #liveWin .lwIco{margin-right:8px;-webkit-flex:none;flex:none;display:-webkit-flex;display:flex}
+  #liveWin .lwTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-flex:1;flex:1}
+  #liveWin .lwHint{font-size:10px;color:#ffffff66;-webkit-flex:none;flex:none;margin-left:8px}
   /* 展开岛 */
   #islext{position:absolute;top:6px;left:50%;z-index:82;display:none;
     background:#111418;color:#fff;border-radius:22px;
@@ -1894,6 +1915,8 @@
     <div id="nbar"></div>
     <div id="statbar"></div>
     <div id="islext"></div>
+    <div id="atomBar"></div>
+    <div id="liveWin"></div>
     <div id="banner">
       <div class="bico" id="bnIco"></div>
       <div class="bmain">
@@ -1905,11 +1928,11 @@
 
     <!-- 锁屏 -->
     <div id="lockscreen">
+      <div id="aodClock" style="display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#000;z-index:5;text-align:center;padding-top:300px">
+        <div id="aodT" style="font-size:60px;font-weight:200;color:#6b7482;letter-spacing:2px;display:inline-block">--:--</div>
+        <div id="aodD" style="margin-top:6px;font-size:13px;color:#4a525e"> </div>
+      </div>
       <div class="lsface">
-        <div id="aodClock" style="display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#000;text-align:center;padding-top:190px">
-          <div id="aodT" style="font-size:58px;font-weight:200;color:#6b7482;letter-spacing:2px">--:--</div>
-          <div id="aodD" style="margin-top:6px;font-size:13px;color:#4a525e"> </div>
-        </div>
         <div class="lsclock" id="lsClock">--:--</div>
         <div class="lsdate" id="lsDate"></div>
         <div class="lstext" id="lsText"></div>
@@ -3470,9 +3493,11 @@
   function doReboot(){
     closePmenu();
     if(typeof inApp!=='undefined'&&inApp)goHome();
-    var bf=document.getElementById('bootfx');
-    bf.className='';rebfx(bf);
-    setTimeout(function(){location.reload();},2300);
+    var sf=document.getElementById('shutfx');
+    var sw=sf.querySelector('.shutword');
+    sf.className='show';
+    if(sw){sw.style.animation='none';void sw.offsetWidth;sw.style.animation='';}
+    setTimeout(function(){location.reload();},1900);
   }
   function doShutdown(){
     closePmenu();
@@ -5120,10 +5145,14 @@
     var off=lk.className.indexOf('show')>=0&&lk.className.indexOf('awake')<0;
     var want=off&&getCookie('skyos_aod')==='1';
     aod.style.display=want?'':'none';
+    var asb=document.getElementById('asbar');
+    if(asb)asb.style.visibility=want?'hidden':'';
     if(want){
       var d=new Date();
       document.getElementById('aodT').innerHTML=(d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();
       document.getElementById('aodD').innerHTML=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+'日一二三四五六'.charAt(d.getDay());
+      var pos=getCookie('skyos_aod_pos')||'center';
+      aod.className=pos==='left'?'aodLeft':'';
     }
   }
   window.__applyAod=applyAod;
@@ -5142,9 +5171,20 @@
   function renderAod(){
     var box=document.getElementById('aodBody');
     if(!box)return;
+    var apos=getCookie('skyos_aod_pos')||'center';
     box.innerHTML='<div class="sec">息屏显示</div><div class="grp">'+
-      '<div class="row"><span class="k">熄屏时显示时间<small style="display:block;font-size:11px;color:#8a93a3">纯黑息屏下以低亮度显示时间与日期</small></span><span class="sw'+(aodOn()?' on':'')+'" id="swAod"><b></b></span></div></div>'+
-      '<div class="hint">开启后锁屏息屏不再完全黑屏，点亮即可看到时间。</div>';
+      '<div class="row"><span class="k">熄屏时显示时间<small style="display:block;font-size:11px;color:#8a93a3">熄屏后低亮度显示时间与日期，不显示状态栏</small></span><span class="sw'+(aodOn()?' on':'')+'" id="swAod"><b></b></span></div></div>'+
+      '<div class="sec">位置</div><div class="grp">'+
+      '<div class="row navopt" data-ap="center" style="cursor:pointer"><span class="k">居中</span><span class="chk'+(apos==='center'?' on':'')+'">✓</span></div>'+
+      '<div class="row navopt" data-ap="left" style="cursor:pointer"><span class="k">左侧</span><span class="chk'+(apos==='left'?' on':'')+'">✓</span></div></div>'+
+      '<div class="hint">熄屏时低亮度显示时间，状态栏隐藏。</div>';
+    var aps=box.querySelectorAll('.navopt[data-ap]');
+    for(var ai=0;ai<aps.length;ai++)(function(el){
+      el.addEventListener('click',function(){
+        setCookie('skyos_aod_pos',el.getAttribute('data-ap'),3650);
+        renderAod();applyAccent();applyAod();vib(6);
+      },false);
+    })(aps[ai]);
     var a=document.getElementById('swAod');
     a&&a.addEventListener('click',function(){
       setCookie('skyos_aod',aodOn()?'0':'1',3650);
@@ -5156,12 +5196,46 @@
   },false);
   /* ===== 灵动岛设置 ===== */
   function islNoti(){return getCookie('skyos_isl_noti')==='1';}
+  function islStyle(){var v=getCookie('skyos_isl_style');return (v==='atomic'||v==='live')?v:'island';}
+  /* 样式切换：清场后重渲 */
+  function applyIslandStyle(){
+    var st=islStyle();
+    var ab=document.getElementById('atomBar'),lw=document.getElementById('liveWin');
+    var sb=document.getElementById('statbar'),ext=document.getElementById('islext');
+    if(st==='island'){
+      if(ab)ab.className='';
+      if(lw)lw.className='';
+      if(sb){sb.className='show';}
+      window.__paintIsland&&window.__paintIsland();
+    }else{
+      if(sb){sb.className='';sb.innerHTML='';}
+      if(ext){ext.className='';}
+      window.__paintIsland&&window.__paintIsland();
+    }
+  }
+  window.__applyIslandStyle=applyIslandStyle;
   function renderIslandSet(){
     var box=document.getElementById('islandBody');
     if(!box)return;
+    var isv=islStyle();
+    function styleRow(v,name,desc){
+      return '<div class="row navopt" data-sv="'+v+'" style="cursor:pointer"><span class="k">'+name+'<small style="display:block;font-size:11px;color:#8a93a3">'+desc+'</small></span><span class="chk'+(isv===v?' on':'')+'">✓</span></div>';
+    }
     box.innerHTML='<div class="sec">灵动岛</div><div class="grp">'+
+      styleRow('island','灵动岛','居中黑胶囊，点按展开控件')+
+      styleRow('atomic','原子通知','时间左侧白胶囊黑字，缩句最多 6 字')+
+      styleRow('live','实况窗','黑底白字占满状态栏，右滑关闭')+
+      '</div><div class="sec">通知</div><div class="grp">'+
       '<div class="row"><span class="k">通知上岛<small style="display:block;font-size:11px;color:#8a93a3">通知通过灵动岛展示，不再弹悬浮横幅</small></span><span class="sw'+(islNoti()?' on':'')+'" id="swIslN"><b></b></span></div></div>'+
       '<div class="hint">计时器和秒表可以同时运行，各自独立上岛。</div>';
+    var opts=box.querySelectorAll('.navopt[data-sv]');
+    for(var oi=0;oi<opts.length;oi++)(function(el){
+      el.addEventListener('click',function(){
+        setCookie('skyos_isl_style',el.getAttribute('data-sv'),3650);
+        applyIslandStyle();
+        renderIslandSet();applyAccent();vib(6);
+      },false);
+    })(opts[oi]);
     var n=document.getElementById('swIslN');
     n&&n.addEventListener('click',function(){
       setCookie('skyos_isl_noti',islNoti()?'0':'1',3650);
@@ -5340,22 +5414,109 @@
     function paintIsland(){
       var lkEl=document.getElementById('lockscreen');
       var screenOff=lkEl&&lkEl.className.indexOf('show')>=0&&lkEl.className.indexOf('awake')<0;
+      var st=islStyle();
+      var ab=document.getElementById('atomBar');
+      var lw=document.getElementById('liveWin');
       var l=screenOff?[]:islandList();
+      /* 熄屏：全隐 */
+      if(screenOff){
+        if(sb.className!=='')sb.className='';
+        closeExt();
+        if(ab)ab.className='';
+        if(lw)lw.className='';
+        return;
+      }
+      /* 原子通知模式 */
+      if(st==='atomic'){
+        if(sb.className!==''){sb.className='';sb.innerHTML='';}
+        if(ext.className!==''){ext.className='';}
+        if(lw)lw.className='';
+        if(ab){
+          if(!l.length){if(ab.className!=='')ab.className='';if(ab.innerHTML!=='')ab.innerHTML='';}
+          else{
+            var txt='';
+            if(l[0]==='call')txt='通话'+fmtT(callSec).slice(0,4);
+            else if(l[0]==='music')txt=SONGS[mIdx]?SONGS[mIdx].t:'音乐';
+            else if(l[0]==='timer')txt='计时'+fmtT(tmrLeft).replace(':','点').slice(0,5);
+            else if(l[0]==='stop')txt='秒表'+fmtMS(swMs).slice(0,5);
+            else if(l[0]==='noti'){var n2=islNotiItem();txt=n2?n2.x:'';}
+            else txt='下载中';
+            ab.innerHTML=shrink6(txt);
+            if(ab.className!=='vis')ab.className='vis';
+            /* 时间右移 */
+            var ck=document.querySelector('#asbar .clock');
+            if(ck)ck.className='clock atomicR';
+          }
+          if(!l.length){var ck2=document.querySelector('#asbar .clock');if(ck2)ck2.className='clock';}
+        }
+        return;
+      }
+      /* 实况窗模式 */
+      if(st==='live'){
+        if(sb.className!==''){sb.className='';sb.innerHTML='';}
+        if(ext.className!==''){ext.className='';}
+        if(ab){ab.className='';var ck3=document.querySelector('#asbar .clock');if(ck3)ck3.className='clock';}
+        if(lw){
+          var key=l.length?l[0]:'';
+          var msg='';
+          var ico2='';
+          if(key==='call'){msg='通话中 '+fmtT(callSec);ico2=ICALL;}
+          else if(key==='music'){msg='正在播放 '+(SONGS[mIdx]?SONGS[mIdx].t:'音乐');ico2=IMUS;}
+          else if(key==='timer'){msg='计时器 '+fmtT(tmrLeft);ico2=ISECT;}
+          else if(key==='stop'){msg='秒表 '+fmtMS(swMs);ico2=ISECT;}
+          else if(key&&key.indexOf('dl:')===0){var dq=key.slice(3);msg='正在安装 '+(STORE.filter(function(q2){return q2.id===dq})[0]||{name:''}).name+' '+Math.round(installing[dq]||0)+'%';ico2=IDLD;}
+          else if(key==='noti'){var n3=islNotiItem();msg=n3?n3.x:'';ico2=IDLD;}
+          if(!msg||liveOff[key]){if(lw.className!=='')lw.className='';var ck4=document.querySelector('#asbar .clock');if(ck4)ck4.className='clock';}
+          else{
+            lw.innerHTML='<span class="lwIco">'+ico2+'</span><span class="lwTxt">'+esc(msg)+'</span><span class="lwHint">右滑关闭</span>';
+            if(lw.className!=='vis'){
+              lw.className='vis';
+              liveOff={};
+            }
+            var ck5=document.querySelector('#asbar .clock');
+            if(ck5)ck5.className='clock';
+          }
+        }
+        return;
+      }
+      /* 灵动岛模式（原逻辑） */
+      if(ab)ab.className='';
+      if(lw)lw.className='';
       var html=statCaps();
       if(sb.innerHTML!==html)sb.innerHTML=html;
-      if(screenOff){if(sb.className!=='')sb.className='';closeExt();}
-      else if(l.length){
+      if(l.length){
         if(sbByeT){clearTimeout(sbByeT);sbByeT=null;}
-        if(sb.className!=='show')sb.className='show';   /* 出现弹入（不重复触发） */
+        if(sb.className!=='show')sb.className='show';
       }else{
         if(sb.className==='show'){
-          sb.className='bye';                            /* 消失回弹缩出 */
+          sb.className='bye';
           sbByeT=setTimeout(function(){if(sb.className==='bye')sb.className='';sbByeT=null;},210);
         }
       }
       if(expanded&&l.length){renderExt();}
       else if(expanded&&!l.length){closeExt();}
     }
+    /* 实况窗右滑关闭（本次状态不再显示） */
+    var liveOff={};
+    (function(){
+      var lw=document.getElementById('liveWin');
+      var lx0=null;
+      lw.addEventListener('touchstart',function(e){lx0=e.touches&&e.touches[0]?e.touches[0].clientX:null;},false);
+      lw.addEventListener('touchmove',function(e){
+        if(lx0===null)return;
+        var x=e.touches&&e.touches[0]?e.touches[0].clientX:lx0;
+        if(lx0-x>40){
+          var l2=islandList();
+          if(l2.length)liveOff[l2[0]]=1;
+          lx0=null;
+          lw.className='';
+          var ck=document.querySelector('#asbar .clock');
+          if(ck)ck.className='clock';
+          vib(8);
+        }
+      },false);
+      lw.addEventListener('touchend',function(){lx0=null;},false);
+    })();
     /* 状态刷新钩子：秒脉冲里已调 renderNcenter——让 paintIsland 一起跑 */
     var _rn2=renderNcenter;
     renderNcenter=function(){_rn2();paintIsland();};
@@ -5664,6 +5825,11 @@
       else if(getCookie('skyos_isl_always')==='1')out.push('always');
     }
     return out;
+  }
+  function shrink6(x){
+    x=(x||'').replace(/\s+/g,' ');
+    if(x.length>6)x=x.slice(0,5)+'…';
+    return x;
   }
   function islNotiItem(){return getCookie('skyos_isl_noti')==='1'?(function(){var n=getNotes();return (n&&n.length&&(Date.now()-(n[0].tm||0)<4200))?n[0]:null;})():null;}
   function islandState(){var l=islandList();return l.length?{k:l[0]}:null;}
