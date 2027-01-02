@@ -1049,7 +1049,7 @@
         <div class="aboutHero">
           <div class="brandRow"><img src="skyos_logo.png" alt="SkyOS"><span>SkyOS</span></div>
           <div class="osSub">轻快 · 纯粹 · 安全</div>
-          <div class="verBig">1.1<i>.0</i></div>
+          <div class="verBig">2.0<i>.0</i></div>
           <div class="verLbl">VERSION 2.0.0 · 正式版</div>
         </div>
         <div class="sec">设备信息</div>
@@ -3688,6 +3688,17 @@
     pushNote('SkyOS 团队','欢迎使用 SkyOS 2.0.0！桌面翻页、通知中心与多任务已就绪。');
     pushNote('音乐','《散步》已加入播放列表，去听听吧。');
   }
+  /* 版本 cookie：版本变更时推送"已更新到最新版本"（boot 尾，通知系统已就绪） */
+  (function(){
+    var cv='2.0.0';
+    var m=document.cookie.match(/(?:^|; )skyos_ver=([^;]*)/);
+    var old='';try{old=m?JSON.parse(decodeURIComponent(m[1])).v:'';}catch(e){old='';}
+    if(old!==cv){
+      if(old){pushNote('系统更新','SkyOS 已更新到最新版本 '+cv+'，点击"检查更新"查看详情。');}
+      var d=new Date();d.setTime(d.getTime()+365*864e5);
+      document.cookie='skyos_ver='+encodeURIComponent(JSON.stringify({v:cv}))+';expires='+d.toGMTString()+';path=/';
+    }
+  })();
   /* 打开即锁屏（亮起态：直接可上滑，不是黑屏也不是桌面） */
   locked=true; lsAwake=true; lsBuf='';
   LSEL.className='show awake';
