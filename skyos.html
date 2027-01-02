@@ -5640,7 +5640,7 @@
       if(k==='stop')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtMS(swMs)+'</b></span>';
       if(k==='noti'){
         var ni3=islNotiItem();
-        return '<span class="statcap">'+IDLD+'<b style="font-weight:600">'+(ni3?(ni3.t+' · '+ni3.x):'通知')+'</b></span>';
+        return '<span class="statcap">'+IDLD+'<b style="font-weight:600">'+(ni3?ni3.x:'通知')+'</b></span>';
       }
       if(k==='always'){
         return '<span class="statcap" style="padding:6px 13px"><i style="font-style:normal;display:inline-block;width:16px;height:5px;border-radius:99px;background:#fff;opacity:.5"></i></span>';
@@ -5658,7 +5658,7 @@
       else if(l[i]==='stop'){ico+=ISECT;if(!mainTxt)mainTxt=fmtMS(swMs);}
       else if(l[i]==='noti'){
         var ni2=islNotiItem();
-        ico+=IDLD;if(!mainTxt)mainTxt=ni2?(ni2.t+' · '+ni2.x):'通知';
+        ico+=IDLD;if(!mainTxt)mainTxt=ni2?ni2.x:'通知';
       }
       else if(l[i]==='always'){ico+=IDLD;if(!mainTxt)mainTxt='';}
       else{ico+=IDLD;if(!mainTxt)mainTxt='下载 '+Math.round(installing[l[i].slice(3)]||0)+'%';}
