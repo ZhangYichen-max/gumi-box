@@ -188,8 +188,8 @@
   #pgSettings{z-index:1;pointer-events:auto}
   /* 被推页压住时（under 视差）不拦截点击：推页滑入动画期间也可交互 */
   #pgSettings.under{pointer-events:none}
-  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage,#pgPerf,#pgScut,#pgScutPick,#pgAcct,#pgLsCust,#pgSound,#pgSide,#pgTheme{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show,#pgPerf.show,#pgScut.show,#pgScutPick.show,#pgAcct.show,#pgLsCust.show,#pgSound.show,#pgSide.show,#pgTheme.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage,#pgPerf,#pgScut,#pgScutPick,#pgAcct,#pgLsCust,#pgSound,#pgSide,#pgTheme,#pgIsland{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show,#pgPerf.show,#pgScut.show,#pgScutPick.show,#pgAcct.show,#pgLsCust.show,#pgSound.show,#pgSide.show,#pgTheme.show,#pgIsland.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -723,7 +723,7 @@
   .volrow .vl{font-size:13.5px;color:#5a6572;margin-bottom:8px}
   .volrow input[type=range]{width:100%}
   .tonerow{padding:4px 0}
-  #statbar{position:absolute;top:10px;left:50%;z-index:63;pointer-events:auto;display:none;
+  #statbar{position:absolute;top:10px;left:50%;z-index:81;pointer-events:auto;display:none;
     -webkit-transform:translateX(-50%);transform:translateX(-50%);text-align:center;white-space:nowrap}
   #statbar .statcap + .statcap{margin-left:5px}
   #statbar.show{display:block;-webkit-animation:isleIn .34s cubic-bezier(.34,1.5,.64,1) both;animation:isleIn .34s cubic-bezier(.34,1.5,.64,1) both}
@@ -743,7 +743,7 @@
     text-align:center;line-height:16px;
     -webkit-box-shadow:0 2px 8px #0000004d;box-shadow:0 2px 8px #0000004d}
   /* 展开岛 */
-  #islext{position:absolute;top:6px;left:50%;z-index:64;display:none;
+  #islext{position:absolute;top:6px;left:50%;z-index:82;display:none;
     background:#111418;color:#fff;border-radius:22px;
     padding:10px 16px 12px;width:262px;-webkit-box-sizing:border-box;box-sizing:border-box;
     -webkit-box-shadow:0 8px 30px #00000066;box-shadow:0 8px 30px #00000066;
@@ -1140,6 +1140,13 @@
             <div class="ct">显示与主题</div>
             <div class="chev"></div>
           </div>
+          <div class="cell navopt" id="cellIsland">
+            <div class="cico" style="background:#1114181a">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="6.5" rx="3.2" fill="#111418"/><circle cx="16.8" cy="12.2" r="1.6" fill="#2e9d5f"/></svg>
+            </div>
+            <div class="ct">灵动岛</div>
+            <div class="chev"></div>
+          </div>
           <div class="cell navopt" id="cellDev" style="display:none">
             <div class="cico" style="background:#e0a23e1a">
               <svg viewBox="0 0 24 24"><path d="M9.5 4.5L4 12l5.5 7.5M14.5 4.5L20 12l-5.5 7.5" fill="none" stroke="#e0a23e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1372,6 +1379,14 @@
           <h1>显示与主题</h1>
         </div>
         <div class="pbody" id="themeBody"></div>
+      </div>
+
+      <div class="pg" id="pgIsland">
+        <div class="nav">
+          <span class="back" data-back="pgIsland"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>灵动岛</h1>
+        </div>
+        <div class="pbody" id="islandBody"></div>
       </div>
 
       <div class="pg" id="pgSide">
@@ -2328,7 +2343,7 @@
     /* 不重置页面：后台保留界面，点图标恢复原本停留的页 */
     /* curPage 与 DOM 实际 show 的页对齐（多级推页后变量可能失同步） */
     (function(){
-      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage','pgPerf','pgScut','pgScutPick','pgAcct','pgLsCust','pgSound','pgSide','pgTheme'];
+      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage','pgPerf','pgScut','pgScutPick','pgAcct','pgLsCust','pgSound','pgSide','pgTheme','pgIsland'];
       pageStack=[];
       for(var i=0;i<ids.length;i++){
         var el=document.getElementById(ids[i]);
@@ -2410,7 +2425,7 @@
     pgSettings.className='pg';
     pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
     pgApps.className='pg'; pgLock.className='pg'; pgHealth.className='pg';
-    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg'; pgPerf.className='pg'; pgScut.className='pg'; pgScutPick.className='pg'; pgAcct.className='pg'; pgLsCust.className='pg'; pgSound.className='pg'; pgSide.className='pg'; pgTheme.className='pg';
+    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg'; pgPerf.className='pg'; pgScut.className='pg'; pgScutPick.className='pg'; pgAcct.className='pg'; pgLsCust.className='pg'; pgSound.className='pg'; pgSide.className='pg'; pgTheme.className='pg'; pgIsland.className='pg';
     curPage='pgSettings'; pageStack=[];
   }
   /* ===== 多任务：多卡后台模式 ===== */
@@ -2553,7 +2568,7 @@
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   var pageStack=[];
   function showPage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct,pgLsCust:pgLsCust,pgSound:pgSound,pgSide:pgSide,pgTheme:pgTheme};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct,pgLsCust:pgLsCust,pgSound:pgSound,pgSide:pgSide,pgTheme:pgTheme,pgIsland:pgIsland};
     if(!map[id])return;
     if(pageStack[pageStack.length-1]===id)return;
     pageStack.push(id);
@@ -2562,7 +2577,7 @@
     map[id].className='pg show';pgSettings.className='pg under';
   }
   function hidePage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct,pgLsCust:pgLsCust,pgSound:pgSound,pgSide:pgSide,pgTheme:pgTheme};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct,pgLsCust:pgLsCust,pgSound:pgSound,pgSide:pgSide,pgTheme:pgTheme,pgIsland:pgIsland};
     if(pageStack[pageStack.length-1]!==id)return;
     map[id].className='pg';
     map[id].style.zIndex='';
@@ -5032,6 +5047,33 @@
     },false);
     syncDevCell();
   })();
+  /* ===== 灵动岛设置 ===== */
+  function islAlways(){return getCookie('skyos_isl_always')==='1';}
+  function islNoti(){return getCookie('skyos_isl_noti')==='1';}
+  function renderIslandSet(){
+    var box=document.getElementById('islandBody');
+    if(!box)return;
+    box.innerHTML='<div class="sec">灵动岛</div><div class="grp">'+
+      '<div class="row"><span class="k">常驻显示<small style="display:block;font-size:11px;color:#8a93a3">无任务时显示时间胶囊</small></span><span class="sw'+(islAlways()?' on':'')+'" id="swIslA"><b></b></span></div>'+
+      '<div class="row"><span class="k">通知上岛<small style="display:block;font-size:11px;color:#8a93a3">通知通过灵动岛展示，不再弹悬浮横幅</small></span><span class="sw'+(islNoti()?' on':'')+'" id="swIslN"><b></b></span></div></div>'+
+      '<div class="hint">计时器和秒表现在可以同时运行，各自独立上岛。</div>';
+    var a=document.getElementById('swIslA');
+    a&&a.addEventListener('click',function(){
+      setCookie('skyos_isl_always',islAlways()?'0':'1',3650);
+      renderIslandSet();applyAccent();
+      if(window.__paintIsland)window.__paintIsland();
+      vib(6);
+    },false);
+    var n=document.getElementById('swIslN');
+    n&&n.addEventListener('click',function(){
+      setCookie('skyos_isl_noti',islNoti()?'0':'1',3650);
+      renderIslandSet();applyAccent();
+      vib(6);
+    },false);
+  }
+  document.getElementById('cellIsland').addEventListener('click',function(){
+    showPage('pgIsland');renderIslandSet();applyAccent();
+  },false);
   document.getElementById('cellDev').addEventListener('click',function(){
     showPage('pgSide');renderSide();applyAccent();
   },false);
@@ -5101,6 +5143,13 @@
             '<div class="ixbtns">'+
             '<span class="ixb main" data-act="tp">'+(tmrRun?svgPause():svgPlay())+'</span>'+
             '<span class="ixb" data-act="te">'+svgStop()+'</span></div>';
+        }else if(k==='noti'){
+          var ni4=islNotiItem();
+          h+=cardHead('','灵动岛通知')+
+            '<div class="ixname" style="cursor:default">'+(ni4?esc(ni4.x):'暂无通知')+'</div>';
+        }else if(k==='always'){
+          h+=cardHead('','灵动岛常驻')+
+            '<div class="ixname" style="cursor:default">常驻显示中，任务上岛时自动让位</div>';
         }else if(k.indexOf('dl:')===0){
           var did2=k.slice(3),dit2=null,w;
           for(w=0;w<STORE.length;w++)if(STORE[w].id===did2)dit2=STORE[w];
@@ -5121,6 +5170,8 @@
       for(i=0;i<heads.length;i++)(function(el){
         el.addEventListener('click',function(e){
           e.stopPropagation();
+          var lockedNow=(typeof locked!=='undefined'&&locked);
+          if(lockedNow){showBanner('灵动岛','解锁后才能打开应用','#8a93a3',false);return;}
           openAppFor(el.getAttribute('data-app'));
         },false);
       })(heads[i]);
@@ -5431,12 +5482,18 @@
   var IMUS='<svg viewBox="0 0 24 24" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px;display:inline-block"><path d="M9 17.5V6.8l8-2v9.4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="17.6" r="2.4" fill="#fff"/><circle cx="15" cy="14.4" r="2.4" fill="#fff"/></svg>';
   var ISECT='<svg viewBox="0 0 24 24" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px;display:inline-block"><circle cx="12" cy="13" r="7.2" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 9.5v3.8l2.6 1.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
   /* 岛状态：媒体 > 计时器 > 秒表 */
+  function islNotiItem(){return getCookie('skyos_isl_noti')==='1'?(function(){var n=getNotes();return (n&&n.length&&(Date.now()-(n[0].tm||0)<4200))?n[0]:null;})():null;}
   function islandList(){
     var out=[];
     if(mPlaying||musicFresh())out.push('music');
     if(tmrRun||(tmrStarted&&tmrLeft>0))out.push('timer');   /* 暂停不注销 */
     if(swRun)out.push('stop');
     for(var ik in installing){if(installing.hasOwnProperty(ik)&&installing[ik]!==undefined){out.push('dl:'+ik);break;}}
+    if(!out.length){
+      var ni=islNotiItem();
+      if(ni)out.push('noti');
+      else if(getCookie('skyos_isl_always')==='1')out.push('always');
+    }
     return out;
   }
   function islandState(){var l=islandList();return l.length?{k:l[0]}:null;}
@@ -5450,6 +5507,14 @@
       if(k==='music')return '<span class="statcap">'+IMUS+'<b style="font-weight:600">'+(SONGS[mIdx]?SONGS[mIdx].t:'音乐')+'</b></span>';
       if(k==='timer')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtT(tmrLeft)+'</b>'+(tmrRun?'':'<i style="font-style:normal;display:inline-block;width:7px;height:8px;margin-left:5px;vertical-align:-1px;background:#fff;border-radius:1px;opacity:.75"></i>')+'</span>';
       if(k==='stop')return '<span class="statcap">'+ISECT+'<b style="font-weight:600">'+fmtMS(swMs)+'</b></span>';
+      if(k==='noti'){
+        var ni3=islNotiItem();
+        return '<span class="statcap">'+IDLD+'<b style="font-weight:600">'+(ni3?(ni3.t+' · '+ni3.x):'通知')+'</b></span>';
+      }
+      if(k==='always'){
+        var dd=new Date();
+        return '<span class="statcap"><b style="font-weight:600">'+(dd.getHours()<10?'0':'')+dd.getHours()+':'+(dd.getMinutes()<10?'0':'')+dd.getMinutes()+'</b></span>';
+      }
       var did=k.slice(3),dit=null,q;
       for(q=0;q<STORE.length;q++)if(STORE[q].id===did)dit=STORE[q];
       return '<span class="statcap">'+IDLD+'<b style="font-weight:600">'+(dit?dit.name:'下载')+' '+Math.round(installing[did]||0)+'%</b></span>';
@@ -5460,6 +5525,11 @@
       if(l[i]==='music'){ico+=IMUS;if(!mainTxt)mainTxt=(SONGS[mIdx]?SONGS[mIdx].t:'音乐');}
       else if(l[i]==='timer'){ico+=ISECT;if(!mainTxt)mainTxt=fmtT(tmrLeft)+(tmrRun?'':' ⏸');}
       else if(l[i]==='stop'){ico+=ISECT;if(!mainTxt)mainTxt=fmtMS(swMs);}
+      else if(l[i]==='noti'){
+        var ni2=islNotiItem();
+        ico+=IDLD;if(!mainTxt)mainTxt=ni2?(ni2.t+' · '+ni2.x):'通知';
+      }
+      else if(l[i]==='always'){ico+=IDLD;if(!mainTxt)mainTxt=(function(){var d=new Date();return (d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();})();}
       else{ico+=IDLD;if(!mainTxt)mainTxt='下载 '+Math.round(installing[l[i].slice(3)]||0)+'%';}
     }
     var sp='<i style="font-style:normal;opacity:.45;margin:0 5px;display:inline-block">|</i>';
@@ -5470,7 +5540,7 @@
       icoHtml+=one;
     }
     return '<span class="statcap">'+icoHtml+
-      '<b style="font-weight:600">'+mainTxt+'</b><i style="font-style:normal;background:#ffffff26;border-radius:99px;padding:1px 6px;font-size:9.5px;margin-left:6px;vertical-align:1px">+'+(l.length-1)+'</i></span>';
+      '<b style="font-weight:600">'+mainTxt+'</b></span>';
   }
   /* 通知中心渲染挂钩：列表头部插状态行 */
   var _renderNcenter0=renderNcenter;
@@ -5642,7 +5712,6 @@
   document.getElementById('tmrGo').addEventListener('click',function(){
     if(!tmrRun){
       if(tmrLeft<=0){showBanner('计时器','先选一个时长','#8a93a3',false);return;}
-      if(swRun){showBanner('计时器','秒表正在计时，请先停止秒表','#e0483e',false);return;}
       tmrRun=true;tmrStarted=true;vib(10);
     }else{tmrRun=false;vib(6);}
     renderTmr();
@@ -5658,7 +5727,6 @@
   }
   document.getElementById('swGo').addEventListener('click',function(){
     if(!swRun){
-      if(tmrRun){showBanner('秒表','计时器正在运行，请先暂停计时器','#e0483e',false);return;}
       swRun=true;swT0=Date.now()-swMs;vib(10);
     }else{
       swRun=false;vib(6);
