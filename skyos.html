@@ -1928,7 +1928,7 @@
 
     <!-- 锁屏 -->
     <div id="lockscreen">
-      <div id="aodClock" style="display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#000;z-index:5;text-align:center;padding-top:300px">
+      <div id="aodClock" style="display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#000;z-index:5;text-align:center;padding-top:300px;pointer-events:none">
         <div id="aodT" style="font-size:60px;font-weight:200;color:#6b7482;letter-spacing:2px;display:inline-block">--:--</div>
         <div id="aodD" style="margin-top:6px;font-size:13px;color:#4a525e"> </div>
       </div>
@@ -5330,10 +5330,11 @@
           if(!ns.length)ns=islNotiItem()?[islNotiItem()]:[];
           for(var qi=0;qi<Math.min(ns.length,3);qi++){
             var nx2=ns[qi].x||'';
-            if(nx2.length>26)nx2=nx2.slice(0,25)+'…';
+            var cd2=codeOf(nx2);
             h+='<div class="ixcard" style="border:none;margin-top:4px;padding-top:0">'+
                '<div class="ixname" style="cursor:default;color:#8fd6ac">'+esc(ns[qi].t)+'</div>'+
-               '<div class="ixname" style="cursor:default">'+esc(nx2)+'</div></div>';
+               (cd2?'<div class="ixname" style="cursor:default;font-size:20px;letter-spacing:2px">'+cd2+'</div>':'')+
+               '<div class="ixname" style="cursor:default">'+esc(nx2.length>40?nx2.slice(0,39)+'…':nx2)+'</div></div>';
           }
           if(!ns.length)h+='<div class="ixname" style="cursor:default">暂无通知</div>';
         }else if(k.indexOf('dl:')===0){
@@ -5439,7 +5440,7 @@
             else if(l[0]==='music')txt=SONGS[mIdx]?SONGS[mIdx].t:'音乐';
             else if(l[0]==='timer')txt='计时'+fmtT(tmrLeft).replace(':','点').slice(0,5);
             else if(l[0]==='stop')txt='秒表'+fmtMS(swMs).slice(0,5);
-            else if(l[0]==='noti'){var n2=islNotiItem();txt=n2?n2.x:'';}
+            else if(l[0]==='noti'){var n2=islNotiItem();if(n2){var c2=codeOf(n2.x);txt=c2||n2.x;}else txt='';}
             else txt='下载中';
             ab.innerHTML=shrink6(txt);
             if(ab.className!=='vis')ab.className='vis';
@@ -5465,7 +5466,7 @@
           else if(key==='timer'){msg='计时器 '+fmtT(tmrLeft);ico2=ISECT;}
           else if(key==='stop'){msg='秒表 '+fmtMS(swMs);ico2=ISECT;}
           else if(key&&key.indexOf('dl:')===0){var dq=key.slice(3);msg='正在安装 '+(STORE.filter(function(q2){return q2.id===dq})[0]||{name:''}).name+' '+Math.round(installing[dq]||0)+'%';ico2=IDLD;}
-          else if(key==='noti'){var n3=islNotiItem();msg=n3?n3.x:'';ico2=IDLD;}
+          else if(key==='noti'){var n3=islNotiItem();msg=n3?(codeOf(n3.x)||n3.x):'';ico2=IDLD;}
           if(!msg||liveOff[key]){if(lw.className!=='')lw.className='';var ck4=document.querySelector('#asbar .clock');if(ck4)ck4.className='clock';}
           else{
             lw.innerHTML='<span class="lwIco">'+ico2+'</span><span class="lwTxt">'+esc(msg)+'</span><span class="lwHint">右滑关闭</span>';
@@ -5826,6 +5827,10 @@
     }
     return out;
   }
+  function codeOf(x){
+    var m=(x||'').match(/(?:验证码|校验码|code)[^0-9]{0,6}([0-9]{4,8})/i)||(x||'').match(/\b([0-9]{4,8})\b/);
+    return m?m[1]:'';
+  }
   function shrink6(x){
     x=(x||'').replace(/\s+/g,' ');
     if(x.length>6)x=x.slice(0,5)+'…';
@@ -5847,7 +5852,9 @@
       if(k==='noti'){
         var ni3=islNotiItem();
         var nx=ni3?ni3.x:'通知';
-        if(nx.length>16)nx=nx.slice(0,15)+'…';
+        var cd=codeOf(nx);
+        if(cd){nx=cd;}
+        else if(nx.length>16)nx=nx.slice(0,15)+'…';
         return '<span class="statcap" style="max-width:230px;overflow:hidden;text-overflow:ellipsis">'+IDLD+'<b style="font-weight:600">'+nx+'</b></span>';
       }
       var did=k.slice(3),dit=null,q;
@@ -5863,7 +5870,7 @@
       else if(l[i]==='stop'){ico+=ISECT;if(!mainTxt)mainTxt=fmtMS(swMs);}
       else if(l[i]==='noti'){
         var ni2=islNotiItem();
-        ico+=IDLD;if(!mainTxt){mainTxt=ni2?ni2.x:'通知';if(mainTxt.length>16)mainTxt=mainTxt.slice(0,15)+'…';}
+        ico+=IDLD;if(!mainTxt){mainTxt=ni2?(codeOf(ni2.x)||((ni2.x.length>16)?ni2.x.slice(0,15)+'…':ni2.x)):'通知';}
       }
       else{ico+=IDLD;if(!mainTxt)mainTxt='下载 '+Math.round(installing[l[i].slice(3)]||0)+'%';}
     }
