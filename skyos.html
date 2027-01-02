@@ -177,13 +177,13 @@
     transition:transform .32s cubic-bezier(.32,.72,.36,1), background-color .25s ease, border-radius .32s cubic-bezier(.32,.72,.36,1)}
   .pbody{position:absolute;top:100px;left:0;right:0;bottom:0;
     overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  #pgSettings,#pgMore,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgSettings,#pgMore,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage,#pgPerf{-webkit-transform:translateX(0);transform:translateX(0)}
   .pg.show{pointer-events:auto}
   #pgSettings{z-index:1;pointer-events:auto}
   /* 被推页压住时（under 视差）不拦截点击：推页滑入动画期间也可交互 */
   #pgSettings.under{pointer-events:none}
-  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage,#pgPerf{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show,#pgPerf.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -551,6 +551,33 @@
   .upver{font-size:20px;font-weight:700;color:#1c2330;margin-top:14px}
   .upstate{font-size:13px;color:#8a93a3;margin-top:6px}
   .uplog{font-size:13.5px;line-height:2;color:#5b6675;padding:2px 22px 10px}
+  /* 浏览器 */
+  .bnav{position:absolute;top:0;left:0;right:0;height:74px;background:#eef1f5;z-index:3;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:36px 12px 8px;-webkit-box-sizing:border-box;box-sizing:border-box;
+    border-bottom:1px solid #00000014}
+  #app_browser.dk .bnav{background:#1a2029;border-color:#ffffff12}
+  .burl{-webkit-flex:1;flex:1;height:34px;border:1px solid #0000001a;border-radius:17px;
+    background:#fff;padding:0 14px;font-size:14px;color:#1c2330;outline:none;
+    -webkit-box-sizing:border-box;box-sizing:border-box}
+  #app_browser.dk .burl{background:#242b36;color:#eef2f6;border-color:#ffffff18}
+  .bgo{margin-left:9px;font-size:14.5px;font-weight:600;color:#2e8b57;cursor:pointer;padding:6px 4px}
+  .bframe{position:absolute;top:74px;left:0;right:0;bottom:0;overflow:hidden}
+  .bstart{position:absolute;top:0;left:0;right:0;bottom:0;overflow:auto;
+    -webkit-overflow-scrolling:touch;background:#f2f4f7;z-index:2;padding-top:30px}
+  #app_browser.dk .bstart{background:#1e242d}
+  .blogo{width:58px;height:58px;border-radius:17px;margin:0 auto;
+    background:linear-gradient(145deg,#3b8cf7,#1f5fd0);
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center}
+  .blogo svg{width:32px;height:32px}
+  .bhint{text-align:center;font-size:12.5px;color:#8a93a3;line-height:1.9;margin:14px 30px 0}
+  .bmk{margin:24px 18px 0}
+  .bmk-t{font-size:12px;color:#8a93a3;padding:0 4px 6px;display:block}
+  .bmk .row .k{font-size:14.5px}
+  .bload{position:absolute;top:60px;left:0;right:0;text-align:center;font-size:12px;
+    color:#8a93a3;z-index:1;display:none;padding:6px 0;background:#eef1f5}
+  #app_browser.dk .bload{background:#1a2029}
   /* 密码验证弹层 */
   #vlayer{position:absolute;top:0;left:0;right:0;bottom:0;z-index:82;display:none;
     background:#f2f4f7;color:#1c2330;padding-top:80px}
@@ -715,6 +742,13 @@
               <svg viewBox="0 0 24 24"><rect x="4" y="14" width="3" height="6" rx="1" fill="#7c5cff"/><rect x="10.5" y="9" width="3" height="11" rx="1" fill="#7c5cff"/><rect x="17" y="4" width="3" height="16" rx="1" fill="#7c5cff"/></svg>
             </div>
             <div class="ct">移动网络</div>
+            <div class="chev"></div>
+          </div>
+          <div class="cell navopt" id="cellPerf">
+            <div class="cico" style="background:#7c5cff1a">
+              <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" stroke="#7c5cff" stroke-width="1.8" fill="none"/><rect x="8" y="8" width="3.6" height="8" rx="1.2" fill="#7c5cff"/><rect x="13" y="8" width="3.6" height="5" rx="1.2" fill="#7c5cff"/></svg>
+            </div>
+            <div class="ct">性能</div>
             <div class="chev"></div>
           </div>
           <div class="cell" id="cellBattery">
@@ -908,6 +942,42 @@
         </div>
       </div>
 
+      <div class="pg" id="pgPerf">
+        <div class="nav">
+          <span class="back" data-back="pgPerf"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>性能</h1>
+        </div>
+        <div class="pbody">
+          <div class="sec">处理器</div>
+          <div class="grp">
+            <div class="row"><span class="k">型号</span><span class="v">Megpoid 2000S</span></div>
+            <div class="row"><span class="k">核心</span><span class="v">4×2.4GHz + 4×1.8GHz</span></div>
+            <div class="row">
+              <span class="k">CPU 占用</span>
+              <span class="v" id="pfCpu">--%</span>
+            </div>
+            <div style="padding:4px 22px 10px">
+              <div style="height:12px;border-radius:99px;background:#00000012;overflow:hidden">
+                <i id="pfCpuBar" style="display:block;height:100%;width:0%;border-radius:99px;background:#2e8b57"></i>
+              </div>
+            </div>
+            <div class="row"><span class="k">运行频率</span><span class="v" id="pfFreq">--GHz</span></div>
+          </div>
+          <div class="sec">内存</div>
+          <div class="grp">
+            <div class="row"><span class="k">总容量</span><span class="v">8GB</span></div>
+            <div class="row"><span class="k">已用</span><span class="v" id="pfMem">--</span></div>
+            <div style="padding:4px 22px 10px">
+              <div style="height:12px;border-radius:99px;background:#00000012;overflow:hidden">
+                <i id="pfMemBar" style="display:block;height:100%;width:0%;border-radius:99px;background:#3478f6"></i>
+              </div>
+            </div>
+            <div class="row"><span class="k">后台应用</span><span class="v" id="pfBg">--</span></div>
+          </div>
+          <div class="hint">状态随后台应用数量实时变化，关闭后台应用可释放内存。</div>
+        </div>
+      </div>
+
       <div class="pg" id="pgUpdate">
         <div class="nav">
           <span class="back" data-back="pgUpdate"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -1048,6 +1118,27 @@
     </div>
 
     <!-- 应用商店 App -->
+    <div class="appwin" id="app_browser">
+      <div class="bnav">
+        <input class="burl" id="burl" type="text" placeholder="输入网址，如 bing.com"/>
+        <span class="bgo" id="bgo">前往</span>
+      </div>
+      <div class="bframe">
+        <iframe id="bwin" style="width:100%;height:100%;border:none;display:none" src="about:blank"></iframe>
+        <div class="bstart" id="bstart">
+          <div class="blogo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" stroke="#fff" stroke-width="1.6" fill="none"/><path d="M3.4 12h17.2M12 3.4c2.6 2.3 3.9 5.2 3.9 8.6s-1.3 6.3-3.9 8.6c-2.6-2.3-3.9-5.2-3.9-8.6s1.3-6.3 3.9-8.6z" stroke="#fff" stroke-width="1.4" fill="none"/></svg></div>
+          <div class="bhint">输入网址访问真实网页。<br/>部分网站禁止内嵌（会显示空白），换个网址试试。</div>
+          <div class="bmk">
+            <span class="bmk-t">书签</span>
+            <div class="row navopt" data-url="https://www.bing.com"><span class="k">必应搜索</span><span class="chev"></span></div>
+            <div class="row navopt" data-url="https://www.w3school.com.cn"><span class="k">W3school 教程</span><span class="chev"></span></div>
+            <div class="row navopt" data-url="https://m.wikipedia.org"><span class="k">维基百科</span><span class="chev"></span></div>
+            <div class="row navopt" data-url="https://www.runoob.com"><span class="k">菜鸟教程</span><span class="chev"></span></div>
+          </div>
+        </div>
+        <div class="bload" id="bload">正在加载…</div>
+      </div>
+    </div>
     <div class="appwin" id="app_boost">
       <div class="nav"><h1>一键加速</h1></div>
       <div class="pbody" style="text-align:center">
@@ -1186,6 +1277,7 @@
   var pgCellular=document.getElementById('pgCellular');
   var pgUpdate=document.getElementById('pgUpdate');
   var pgStorage=document.getElementById('pgStorage');
+  var pgPerf=document.getElementById('pgPerf');
   var navbar=document.getElementById('navbar');
   var inApp=false, animating=false, mtMode=false;
   var mtask=document.getElementById('mtask');
@@ -1510,7 +1602,7 @@
     /* 不重置页面：后台保留界面，点图标恢复原本停留的页 */
     /* curPage 与 DOM 实际 show 的页对齐（多级推页后变量可能失同步） */
     (function(){
-      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage'];
+      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage','pgPerf'];
       pageStack=[];
       for(var i=0;i<ids.length;i++){
         var el=document.getElementById(ids[i]);
@@ -1552,6 +1644,7 @@
     el.style.webkitTransform='scale(.15)'; el.style.transform='scale(.15)';
     el.style.boxShadow=''; el.style.webkitBoxShadow='';
     el.className=(id==='settings')?(P.dark?' dk':''):('appwin'+(P.dark?' dk':''));
+    if(id==='settings')resetAppState();   /* 收起设置内全部推页，避免残留 */
     launcher.className='';
     updateHomebar();
     setTimeout(function(){
@@ -1591,7 +1684,7 @@
     pgSettings.className='pg';
     pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
     pgApps.className='pg'; pgLock.className='pg'; pgHealth.className='pg';
-    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg';
+    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg'; pgPerf.className='pg';
     curPage='pgSettings'; pageStack=[];
   }
   /* ===== 多任务：多卡后台模式 ===== */
@@ -1734,7 +1827,7 @@
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   var pageStack=[];
   function showPage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf};
     if(!map[id])return;
     if(pageStack[pageStack.length-1]===id)return;
     pageStack.push(id);
@@ -2037,6 +2130,8 @@
   ];
   /* 第三方应用（安装后进桌面） */
   var EXTAPPS={
+    browser:{id:'browser',name:'浏览器',bg:'linear-gradient(145deg,#3b8cf7,#1f5fd0)',
+     svg:'<circle cx="12" cy="12" r="8.6" stroke="#fff" stroke-width="1.7" fill="none"/><path d="M3.4 12h17.2M12 3.4c2.6 2.3 3.9 5.2 3.9 8.6s-1.3 6.3-3.9 8.6c-2.6-2.3-3.9-5.2-3.9-8.6s1.3-6.3 3.9-8.6z" stroke="#fff" stroke-width="1.5" fill="none"/>'},
     boost:{id:'boost',name:'一键清理',bg:'linear-gradient(145deg,#ffb340,#ff8a00)',
      svg:'<path d="M13 3l6 6-9.5 9.5a2.2 2.2 0 0 1-3.1 0l-2.9-2.9a2.2 2.2 0 0 1 0-3.1L13 3z" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round"/>'},
     themeshop:{id:'themeshop',name:'主题工坊',bg:'#7c5cff',
@@ -2049,7 +2144,8 @@
     {id:'themeshop',type:'app',name:'主题工坊',desc:'一键换装主题与配色',ico:'#7c5cff'},
     {id:'widgetpack',type:'ext',name:'桌面小组件包',desc:'解锁桌面长按添加小组件',ico:'#2f7cf6'},
     {id:'starnote',type:'app',name:'星象笔记',desc:'记录每天的心情与天气',ico:'#f2a33c'},
-    {id:'boost',type:'app',name:'一键清理',desc:'清理后台内存，让系统更快',ico:'linear-gradient(145deg,#ffb340,#ff8a00)'}
+    {id:'boost',type:'app',name:'一键清理',desc:'清理后台内存，让系统更快',ico:'linear-gradient(145deg,#ffb340,#ff8a00)'},
+    {id:'browser',type:'app',name:'浏览器',desc:'访问互联网上的真实网页',ico:'linear-gradient(145deg,#3b8cf7,#1f5fd0)'}
   ];
   var APPS=BASEAPPS.slice(0);
   var INSTK='skyos_inst';
@@ -2462,7 +2558,26 @@
       showBanner('检查更新','当前已是最新版本（SkyOS 1.1.0）','#3478f6',false);
     },1300);
   }
-  document.getElementById('cellStorage').addEventListener('click',function(){showPage('pgStorage');},false);
+  document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');},false);
+  var perfBgN=-1;
+  setInterval(function(){
+    if(curPage!=='pgPerf')return;
+    var n=bgList.length+(inApp?1:0);
+    if(n===perfBgN&&document.getElementById('pfCpu').innerText.indexOf('%')>0&&Math.random()>0.35)return;
+    perfBgN=n;
+    var cpu=Math.min(93,9+n*14+Math.round(Math.random()*9));
+    var mem=(2.3+n*0.9+(Math.random()*0.4));
+    var freq=(1.1+cpu*0.014+Math.random()*0.08).toFixed(2);
+    var c=document.getElementById('pfCpu');
+    if(!c)return;
+    c.innerHTML=cpu+'%';
+    document.getElementById('pfCpuBar').style.width=cpu+'%';
+    document.getElementById('pfCpuBar').style.background=cpu>70?'#e0483e':(cpu>45?'#f2a33c':'#2e8b57');
+    document.getElementById('pfFreq').innerHTML=freq+'GHz';
+    document.getElementById('pfMem').innerHTML=mem.toFixed(1)+' GB / 8GB';
+    document.getElementById('pfMemBar').style.width=Math.round(mem/8*100)+'%';
+    document.getElementById('pfBg').innerHTML=n+' 个'+(n?'（内存占用 '+n+'×0.9GB）':'');
+  },2000);
   document.getElementById('stClean').addEventListener('click',function(){
     this.style.pointerEvents='none';
     document.getElementById('stCleanV').innerHTML='清理中…';
@@ -2869,6 +2984,30 @@
     updateHomebar();
   }
   renderStore();
+
+  /* ===== 浏览器 App ===== */
+  (function(){
+    var inp=document.getElementById('burl'),win=document.getElementById('bwin'),
+        st=document.getElementById('bstart'),ld=document.getElementById('bload');
+    function go(u){
+      u=(u||inp.value||'').replace(/^\s+|\s+$/g,'');
+      if(!u)return;
+      if(!/^https?:\/\//i.test(u))u='https://'+u;
+      st.style.display='none';
+      win.style.display='block';
+      ld.style.display='block';
+      inp.value=u.replace(/^https?:\/\//i,'');
+      win.src=u;
+      setTimeout(function(){ld.style.display='none';},3500);   /* 加载超时隐藏提示（跨域无法探测完成） */
+    }
+    document.getElementById('bgo').addEventListener('click',function(){go();},false);
+    inp.addEventListener('keyup',function(e){if(e.keyCode===13)go();},false);
+    var mks=document.querySelectorAll('#bstart .row[data-url]');
+    for(var i=0;i<mks.length;i++)(function(el){
+      el.addEventListener('click',function(){go(el.getAttribute('data-url'));},false);
+    })(mks[i]);
+    /* 打开浏览器时回到起始页还是保留页面：保留 iframe（多任务快照恢复自然） */
+  })();
 
   /* ===== 音乐 App：播放器 ===== */
   var SONGS=[
