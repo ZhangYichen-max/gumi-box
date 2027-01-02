@@ -182,8 +182,8 @@
   #pgSettings{z-index:1;pointer-events:auto}
   /* 被推页压住时（under 视差）不拦截点击：推页滑入动画期间也可交互 */
   #pgSettings.under{pointer-events:none}
-  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage,#pgPerf{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
-  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show,#pgPerf.show{-webkit-transform:translateX(0);transform:translateX(0)}
+  #pgMore,#pgAbout,#pgBattery,#pgApps,#pgLock,#pgHealth,#pgWifi,#pgBt,#pgCellular,#pgUpdate,#pgStorage,#pgPerf,#pgScut,#pgScutPick,#pgAcct{-webkit-transform:translateX(100%);transform:translateX(100%);z-index:2}
+  #pgMore.show,#pgAbout.show,#pgBattery.show,#pgApps.show,#pgLock.show,#pgHealth.show,#pgWifi.show,#pgBt.show,#pgCellular.show,#pgUpdate.show,#pgStorage.show,#pgPerf.show,#pgScut.show,#pgScutPick.show,#pgAcct.show{-webkit-transform:translateX(0);transform:translateX(0)}
   /* 推页视差：底层页左移 + 微缩 + 圆角 + 变暗（iOS push） */
   #pgSettings.under{-webkit-transform:translateX(-26%) scale(.94);transform:translateX(-26%) scale(.94);
     border-radius:18px}
@@ -552,6 +552,54 @@
   .upver{font-size:20px;font-weight:700;color:#1c2330;margin-top:14px}
   .upstate{font-size:13px;color:#8a93a3;margin-top:6px}
   .uplog{font-size:13.5px;line-height:2;color:#5b6675;padding:2px 22px 10px}
+  .acct{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    margin:6px 16px 14px;padding:14px;border-radius:16px;background:#fff;cursor:pointer;
+    -webkit-box-shadow:0 2px 10px #0000000d;box-shadow:0 2px 10px #0000000d}
+  .dk .acct{background:#1a2029;-webkit-box-shadow:none;box-shadow:none}
+  .acctAv{width:52px;height:52px;border-radius:50%;-webkit-flex-shrink:0;flex-shrink:0;
+    background:linear-gradient(145deg,#3478f6,#2258c9);
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+  .acctAv svg{width:30px;height:30px}
+  .acctTx{margin-left:13px;-webkit-flex:1;flex:1}
+  .acctTx b{display:block;font-size:15.5px;color:#1c2330}
+  .acctTx span{display:block;font-size:12px;color:#8a93a3;margin-top:2px}
+  .dk .acctTx b{color:#eef2f6}
+  .acctHero{text-align:center;padding:26px 0 8px}
+  .acctHero .acctAv{width:64px;height:64px;margin:0 auto}
+  .acctHero b{display:block;font-size:18px;color:#1c2330;margin-top:10px}
+  .dk .acctHero b{color:#eef2f6}
+  .acctHero span{display:block;font-size:12.5px;color:#8a93a3;margin-top:3px}
+  .cloudbar{height:10px;border-radius:99px;background:#00000012;overflow:hidden;margin-top:6px}
+  .cloudbar i{display:block;height:100%;background:#3478f6;border-radius:99px}
+  .creply{position:absolute;left:0;right:0;bottom:0;height:52px;background:#f7f8fa;
+    display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    padding:8px 12px;-webkit-box-sizing:border-box;box-sizing:border-box;border-top:1px solid #0000000f}
+  .appwin.dk .creply{background:#1a2029;border-color:#ffffff12}
+  .creply input{-webkit-flex:1;flex:1;height:36px;border:1px solid #0000001c;border-radius:18px;
+    background:#fff;padding:0 14px;font-size:14.5px;color:#1c2330;outline:none;
+    -webkit-box-sizing:border-box;box-sizing:border-box}
+  .appwin.dk .creply input{background:#242b36;color:#eef2f6;border-color:#ffffff1a}
+  .creply span{margin-left:9px;font-size:14.5px;font-weight:600;color:#2e8b57;cursor:pointer;padding:6px 4px}
+  #convPage .bubbles{bottom:52px}
+  /* 计算器 */
+  .cwrap{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-flex;display:flex;
+    -webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:flex-end;justify-content:flex-end;
+    padding:0 14px 16px;-webkit-box-sizing:border-box;box-sizing:border-box}
+  .cscr{font-size:64px;font-weight:300;color:#1c2330;text-align:right;padding:0 10px 8px;
+    white-space:nowrap;overflow:hidden;-webkit-box-sizing:border-box;box-sizing:border-box}
+  #app_calc.dk .cscr{color:#eef2f6}
+  .cgrid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .cbt{width:25%;height:64px;-webkit-box-sizing:border-box;box-sizing:border-box;padding:5px}
+  .cbt i{display:block;height:100%;border-radius:16px;background:#0000000a;font-size:24px;font-style:normal;
+    color:#1c2330;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+    -webkit-justify-content:center;justify-content:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+  .cbt i:active{background:#00000018}
+  .cbt.fn i{background:#00000012;color:#2e8b57}
+  .cbt.op i{background:#2e8b57;color:#fff}
+  .cbt.op i:active{background:#24704a}
+  #app_calc.dk .cbt i{background:#ffffff0f;color:#eef2f6}
+  #app_calc.dk .cbt.fn i{background:#ffffff1a;color:#6ecfa0}
+  #app_calc.dk .cbt.op i{background:#2e8b57}
   /* 浏览器 */
   .bnav{position:absolute;top:0;left:0;right:0;height:74px;background:#eef1f5;z-index:3;
     display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
@@ -734,6 +782,12 @@
       <div class="pg" id="pgSettings">
         <div class="nav"><h1>设置</h1></div>
         <div class="pbody">
+          <div class="acct" id="cellAcct">
+            <div class="acctAv" id="acctAv"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="4.1" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M4.6 20c1.2-3.6 4-5.4 7.4-5.4s6.2 1.8 7.4 5.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="acctTx"><b id="acctName">MegAccount</b><span id="acctSub">登录账号，同步你的数据</span></div>
+            <div class="chev"></div>
+          </div>
+
         <div class="list">
           <div class="cell" id="cellWifi">
             <div class="cico" style="background:#3478f61a">
@@ -754,6 +808,13 @@
               <svg viewBox="0 0 24 24"><rect x="4" y="14" width="3" height="6" rx="1" fill="#7c5cff"/><rect x="10.5" y="9" width="3" height="11" rx="1" fill="#7c5cff"/><rect x="17" y="4" width="3" height="16" rx="1" fill="#7c5cff"/></svg>
             </div>
             <div class="ct">移动网络</div>
+            <div class="chev"></div>
+          </div>
+          <div class="cell navopt" id="cellScut">
+            <div class="cico" style="background:#f2a33c1a">
+              <svg viewBox="0 0 24 24"><path d="M13 3l6 6-9.5 9.5a2.2 2.2 0 0 1-3.1 0l-2.9-2.9a2.2 2.2 0 0 1 0-3.1L13 3z" stroke="#f2a33c" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="ct">捷径</div>
             <div class="chev"></div>
           </div>
           <div class="cell navopt" id="cellPerf">
@@ -954,6 +1015,37 @@
         </div>
       </div>
 
+      <div class="pg" id="pgAcct">
+        <div class="nav">
+          <span class="back" data-back="pgAcct"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>MegAccount</h1>
+        </div>
+        <div class="pbody" id="acctBody"></div>
+      </div>
+
+      <div class="pg" id="pgScut">
+        <div class="nav">
+          <span class="back" data-back="pgScut"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>捷径</h1>
+        </div>
+        <div class="pbody">
+          <div class="row" style="border-bottom:none"><span class="k">启用捷径</span><span class="sw" id="swScut"><b></b></span></div>
+          <div class="hint" style="padding:2px 22px 10px">开启后，长按导航栏按键执行捷径。仅在虚拟按键导航下生效（当前为手势导航时捷径不工作）。</div>
+          <div class="grp" id="scutRows">
+            <div class="row navopt" id="rowScutMt"><span class="k">长按「多任务」键</span><span class="v" id="vScutMt">无</span><span class="chev"></span></div>
+            <div class="row navopt" id="rowScutBk"><span class="k">长按「返回」键</span><span class="v" id="vScutBk">无</span><span class="chev"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg" id="pgScutPick">
+        <div class="nav">
+          <span class="back" data-back="pgScutPick"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h1>选择动作</h1>
+        </div>
+        <div class="pbody"><div class="grp" id="scutPickBody"></div></div>
+      </div>
+
       <div class="pg" id="pgPerf">
         <div class="nav">
           <span class="back" data-back="pgPerf"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" class="acc-s" stroke="#2e8b57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -1134,10 +1226,20 @@
           <h1 id="convName">信息</h1>
         </div>
         <div class="bubbles" id="convBubbles"></div>
+        <div class="creply" id="crBar">
+          <input id="crIn" type="text" placeholder="短信" style="-webkit-user-select:text;user-select:text"/>
+          <span id="crSend">发送</span>
+        </div>
       </div>
     </div>
 
     <!-- 应用商店 App -->
+    <div class="appwin" id="app_calc">
+      <div class="cwrap">
+        <div class="cscr" id="cScr">0</div>
+        <div class="cgrid" id="cGrid"></div>
+      </div>
+    </div>
     <div class="appwin" id="app_browser">
       <div class="bnav">
         <input class="burl" id="burl" type="text" placeholder="输入网址，如 baidu.com"/>
@@ -1640,7 +1742,7 @@
     /* 不重置页面：后台保留界面，点图标恢复原本停留的页 */
     /* curPage 与 DOM 实际 show 的页对齐（多级推页后变量可能失同步） */
     (function(){
-      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage','pgPerf'];
+      var ids=['pgTheme','pgMore','pgAbout','pgBattery','pgApps','pgLock','pgHealth','pgWifi','pgBt','pgCellular','pgUpdate','pgStorage','pgPerf','pgScut','pgScutPick','pgAcct'];
       pageStack=[];
       for(var i=0;i<ids.length;i++){
         var el=document.getElementById(ids[i]);
@@ -1722,7 +1824,7 @@
     pgSettings.className='pg';
     pgMore.className='pg'; pgBattery.className='pg'; pgAbout.className='pg';
     pgApps.className='pg'; pgLock.className='pg'; pgHealth.className='pg';
-    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg'; pgPerf.className='pg';
+    pgWifi.className='pg'; pgBt.className='pg'; pgCellular.className='pg'; pgUpdate.className='pg'; pgStorage.className='pg'; pgPerf.className='pg'; pgScut.className='pg'; pgScutPick.className='pg'; pgAcct.className='pg';
     curPage='pgSettings'; pageStack=[];
   }
   /* ===== 多任务：多卡后台模式 ===== */
@@ -1865,7 +1967,7 @@
   /* ===== 页面导航（推入时底层页做视差后缩） ===== */
   var pageStack=[];
   function showPage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct};
     if(!map[id])return;
     if(pageStack[pageStack.length-1]===id)return;
     pageStack.push(id);
@@ -1874,7 +1976,7 @@
     map[id].className='pg show';pgSettings.className='pg under';
   }
   function hidePage(id){
-    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf};
+    var map={pgMore:pgMore,pgAbout:pgAbout,pgBattery:pgBattery,pgApps:pgApps,pgLock:pgLock,pgHealth:pgHealth,pgWifi:pgWifi,pgBt:pgBt,pgCellular:pgCellular,pgUpdate:pgUpdate,pgStorage:pgStorage,pgPerf:pgPerf,pgScut:pgScut,pgScutPick:pgScutPick,pgAcct:pgAcct};
     if(pageStack[pageStack.length-1]!==id)return;
     map[id].className='pg';
     map[id].style.zIndex='';
@@ -1910,6 +2012,7 @@
   },false);
   /* 虚拟按键功能 */
   document.getElementById('nbBack').addEventListener('click',function(){
+    if(lpHold)return;
     if(ncOpen){ closeNcenter(); return; }
     if(animating)return;
     if(mtMode){ exitMtask(); return; }
@@ -1924,6 +2027,7 @@
     if(inApp&&!animating)goHome();
   },false);
   document.getElementById('nbMt').addEventListener('click',function(){
+    if(lpHold)return;
     if(mtMode){ exitMtask(); return; }
     if(animating)return;
     openMtask();   /* 应用内/主屏直达多任务（无后台时展示全部应用） */
@@ -2170,6 +2274,8 @@
   ];
   /* 第三方应用（安装后进桌面） */
   var EXTAPPS={
+    calc:{id:'calc',name:'计算器',bg:'linear-gradient(145deg,#2e8b57,#1d6e40)',
+     svg:'<rect x="5" y="3.5" width="14" height="17" rx="3" stroke="#fff" stroke-width="1.7" fill="none"/><path d="M8.5 7.5h7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.6" cy="12" r="1.15" fill="#fff"/><circle cx="12" cy="12" r="1.15" fill="#fff"/><circle cx="15.4" cy="12" r="1.15" fill="#fff"/><circle cx="8.6" cy="15.8" r="1.15" fill="#fff"/><circle cx="12" cy="15.8" r="1.15" fill="#fff"/><circle cx="15.4" cy="15.8" r="1.15" fill="#fff"/>'},
     browser:{id:'browser',name:'浏览器',bg:'linear-gradient(145deg,#3b8cf7,#1f5fd0)',
      svg:'<circle cx="12" cy="12" r="8.6" stroke="#fff" stroke-width="1.7" fill="none"/><path d="M3.4 12h17.2M12 3.4c2.6 2.3 3.9 5.2 3.9 8.6s-1.3 6.3-3.9 8.6c-2.6-2.3-3.9-5.2-3.9-8.6s1.3-6.3 3.9-8.6z" stroke="#fff" stroke-width="1.5" fill="none"/>'},
     boost:{id:'boost',name:'一键清理',bg:'linear-gradient(145deg,#ffb340,#ff8a00)',
@@ -2185,7 +2291,8 @@
     {id:'widgetpack',type:'ext',name:'桌面小组件包',desc:'解锁桌面长按添加小组件',ico:'#2f7cf6'},
     {id:'starnote',type:'app',name:'星象笔记',desc:'记录每天的心情与天气',ico:'#f2a33c'},
     {id:'boost',type:'app',name:'一键清理',desc:'清理后台内存，让系统更快',ico:'linear-gradient(145deg,#ffb340,#ff8a00)'},
-    {id:'browser',type:'app',name:'浏览器',desc:'访问互联网上的真实网页',ico:'linear-gradient(145deg,#3b8cf7,#1f5fd0)'}
+    {id:'browser',type:'app',name:'浏览器',desc:'访问互联网上的真实网页',ico:'linear-gradient(145deg,#3b8cf7,#1f5fd0)'},
+    {id:'calc',type:'app',name:'计算器',desc:'快速精确的四则计算',ico:'linear-gradient(145deg,#2e8b57,#1d6e40)'}
   ];
   var APPS=BASEAPPS.slice(0);
   var INSTK='skyos_inst';
@@ -2602,6 +2709,166 @@
   }
   document.getElementById('cellPerf').addEventListener('click',function(){showPage('pgPerf');renderVm();},false);
   document.getElementById('rowStorageAbout').addEventListener('click',function(){showPage('pgStorage');},false);
+  /* ===== 捷径 ===== */
+  var scutTarget=null;
+  function getScut(){return getJson('skyos_scut',{on:0,mt:'',bk:''});}
+  var SCUT_LABELS={'':'无','clear':'清空后台','nc':'打开通知中心','lock':'锁定屏幕'};
+  function scutLabel(v){if(!v)return '无';if(SCUT_LABELS[v])return SCUT_LABELS[v];if(v.indexOf('app:')===0){var nm=v.slice(4),i;for(i=0;i<APPS.length;i++)if(APPS[i].id===nm)return '打开「'+APPS[i].name+'」';return '打开应用';}return '无';}
+  function renderScut(){
+    var S=getScut();
+    var sw=document.getElementById('swScut');
+    sw.className='sw'+(S.on?' on':'');paintSw(sw);
+    document.getElementById('vScutMt').innerHTML=scutLabel(S.mt);
+    document.getElementById('vScutBk').innerHTML=scutLabel(S.bk);
+  }
+  document.getElementById('swScut').addEventListener('click',function(){
+    var S=getScut();S.on=S.on?0:1;setJson('skyos_scut',S);renderScut();
+    if(S.on&&P.nav!=='buttons')showBanner('捷径','捷径已开启：请到"系统导航方式"切换为虚拟按键后生效','#f2a33c',false);
+  },false);
+  document.getElementById('cellScut').addEventListener('click',function(){showPage('pgScut');renderScut();},false);
+  function openScutPick(t){
+    scutTarget=t;
+    var h='',opts=['','clear','nc','lock'];
+    var i;
+    for(i=0;i<opts.length;i++)h+='<div class="row navopt scutopt" data-v="'+opts[i]+'"><span class="k">'+scutLabel(opts[i])+'</span><span class="chev"></span></div>';
+    for(i=0;i<APPS.length;i++)h+='<div class="row navopt scutopt" data-v="app:'+APPS[i].id+'"><span class="k">打开「'+APPS[i].name+'」</span><span class="chev"></span></div>';
+    var bd=document.getElementById('scutPickBody');bd.innerHTML=h;
+    var rows=bd.querySelectorAll('.scutopt');
+    for(var r=0;r<rows.length;r++)(function(el){
+      el.addEventListener('click',function(){
+        var S=getScut();S[scutTarget]=el.getAttribute('data-v');setJson('skyos_scut',S);
+        renderScut();hidePage('pgScutPick');
+      },false);
+    })(rows[r]);
+    showPage('pgScutPick');
+  }
+  document.getElementById('rowScutMt').addEventListener('click',function(){openScutPick('mt');},false);
+  document.getElementById('rowScutBk').addEventListener('click',function(){openScutPick('bk');},false);
+  function runScut(v){
+    if(!v)return;
+    if(v==='clear'){
+      var nb=bgList.length;bgList.length=0;renderMcards();
+      showBanner('捷径','已清空后台（'+nb+' 个应用）','#2e8b57',false);
+    }else if(v==='nc'){openNcenter();}
+    else if(v==='lock'){lockNow();}
+    else if(v.indexOf('app:')===0){
+      var id=v.slice(4),i,ok=false;
+      for(i=0;i<APPS.length;i++)if(APPS[i].id===id)ok=true;
+      if(!ok){showBanner('捷径','该应用未安装','#e0483e',false);return;}
+      if(inApp)goHome();
+      setTimeout(function(){(id==='settings')?openSettings():openExtra(id);},60);
+    }
+  }
+  /* 三键导航长按（550ms） */
+  var lpHold=false;   /* 长按触发后抑制随后的 click */
+  function bindNavLP(el,which){
+    var t=null,fired=false;
+    el.addEventListener('touchstart',function(){
+      var S=getScut();
+      if(!S.on||P.nav!=='buttons')return;
+      fired=false;
+      t=setTimeout(function(){
+        fired=true;
+        if(navigator.vibrate)navigator.vibrate(18);
+        runScut(which==='mt'?S.mt:S.bk);
+      },550);
+    },false);
+    function cancel(){if(t){clearTimeout(t);t=null;}}
+    el.addEventListener('touchend',function(){cancel();if(fired){fired=false;lpHold=true;setTimeout(function(){lpHold=false;},400);}},false);
+    el.addEventListener('touchcancel',cancel,false);
+  }
+  bindNavLP(document.getElementById('nbMt'),'mt');
+  bindNavLP(document.getElementById('nbBack'),'bk');
+
+  /* ===== MegAccount ===== */
+  var pendCode=null,pendPhone='';
+  function getAcct(){return getJson('skyos_acct',{u:'',phone:'',find:1});}
+  function renderAcctCell(){
+    var A=getAcct();
+    if(A.u){document.getElementById('acctName').innerHTML=A.u;
+      document.getElementById('acctSub').innerHTML='已登录 · '+A.phone.replace(/(\d{3})\d{4}(\d{4})/,'$1****$2');}
+  }
+  function renderAcctPage(){
+    var A=getAcct(),h='',bd=document.getElementById('acctBody');
+    if(!A.u){
+      h='<div class="acctHero">'+
+        '<div class="acctAv"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="4.1" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M4.6 20c1.2-3.6 4-5.4 7.4-5.4s6.2 1.8 7.4 5.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>'+
+        '<b>登录 MegAccount</b><span>同步你的主题、笔记与设置</span></div>'+
+        '<div class="grp">'+
+        '<div class="row"><span class="k">用户名</span><input id="acUser" type="text" placeholder="设置用户名" class="acin"/></div>'+
+        '<div class="row"><span class="k">手机号</span><input id="acPhone" type="tel" placeholder="11 位手机号" class="acin"/></div>'+
+        '<div class="row"><span class="k">验证码</span><input id="acCode" type="text" placeholder="6 位验证码" class="acin" style="width:90px"/><span class="getb" id="acGet" style="padding:6px 12px;font-size:12.5px">获取验证码</span></div>'+
+        '</div>'+
+        '<div style="padding:20px 40px"><span class="getb" id="acLogin" style="display:inline-block;padding:11px 52px;font-size:15px">登录</span></div>';
+    }else{
+      h='<div class="acctHero">'+
+        '<div class="acctAv"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="4.1" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M4.6 20c1.2-3.6 4-5.4 7.4-5.4s6.2 1.8 7.4 5.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>'+
+        '<b>'+esc(A.u)+'</b><span>'+A.phone.replace(/(\d{3})\d{4}(\d{4})/,'$1****$2')+'</span></div>'+
+        '<div class="sec">云同步</div>'+
+        '<div class="grp">'+
+        '<div class="row"><span class="k">云空间</span><span class="v">已用 5.8 GB / 10 GB</span></div>'+
+        '<div style="padding:2px 22px 12px"><div class="cloudbar"><i style="width:58%"></i></div></div>'+
+        '<div class="row"><span class="k">本月剩余</span><span class="v">4.2 GB</span></div>'+
+        '<div class="row navopt" id="acSync"><span class="k">立即同步</span><span class="v" id="acSyncV"></span><span class="chev"></span></div>'+
+        '</div>'+
+        '<div class="sec">查找</div>'+
+        '<div class="grp">'+
+        '<div class="row"><span class="k">查找我的手机</span><span class="sw'+(A.find?' on':'')+'" id="swFind"><b></b></span></div>'+
+        '<div class="hint" style="padding:2px 22px 10px">开启后可在 cloud.megpoid.find 上定位这台设备。</div>'+
+        '</div>'+
+        '<div style="padding:16px 40px 26px;text-align:center"><span id="acOut" style="color:#e0483e;font-size:13.5px;cursor:pointer">退出登录</span></div>';
+    }
+    bd.innerHTML=h;
+    if(!A.u){
+      var ins=bd.querySelectorAll('.acin');
+      for(var i=0;i<ins.length;i++)ins[i].style.background='transparent';
+      document.getElementById('acGet').addEventListener('click',function(){
+        var ph=document.getElementById('acPhone').value.replace(/\D/g,'');
+        if(ph!=='17666666666'){
+          showBanner('MegAccount','该手机号暂时无法接收验证码','#e0483e',false);
+          return;
+        }
+        showBanner('MegAccount','验证码已发送，请注意查收','#3478f6',false);
+        setTimeout(function(){
+          pendCode=(''+(100000+Math.floor(Math.random()*900000)));
+          pendPhone=ph;
+          showBanner('MegAccount','您的验证码是 '+pendCode+'，5 分钟内有效。','#3478f6',false,true);
+          addMsg('__c_svc','in','【MegAccount】您的验证码是 '+pendCode+'，5 分钟内有效，请勿泄露。');
+          renderMsgDyn();
+        },2000);
+      },false);
+      document.getElementById('acLogin').addEventListener('click',function(){
+        var un=document.getElementById('acUser').value.replace(/^\s+|\s+$/g,'');
+        var ph=document.getElementById('acPhone').value.replace(/\D/g,'');
+        var cd=document.getElementById('acCode').value.replace(/\D/g,'');
+        if(!un){showBanner('MegAccount','请输入用户名','#e0483e',false);return;}
+        if(!pendCode||pendPhone!==ph){showBanner('MegAccount','请先获取验证码','#e0483e',false);return;}
+        if(cd!==pendCode){showBanner('MegAccount','验证码不正确','#e0483e',false);return;}
+        var A2=getAcct();A2.u=un;A2.phone=ph;setJson('skyos_acct',A2);
+        pendCode=null;
+        renderAcctCell();renderAcctPage();
+        pushNote('MegAccount','欢迎，'+un+'！云同步已就绪。');
+        showBanner('MegAccount','登录成功','#2e8b57',false);
+      },false);
+    }else{
+      document.getElementById('acSync').addEventListener('click',function(){
+        var v=document.getElementById('acSyncV');
+        v.innerHTML='同步中…';
+        setTimeout(function(){v.innerHTML='刚刚';showBanner('MegAccount','同步完成','#2e8b57',false);},1500);
+      },false);
+      document.getElementById('swFind').addEventListener('click',function(e){
+        e.stopPropagation();
+        var A2=getAcct();A2.find=A2.find?0:1;setJson('skyos_acct',A2);renderAcctPage();
+      },false);
+      document.getElementById('acOut').addEventListener('click',function(){
+        var A2=getAcct();A2.u='';A2.phone='';setJson('skyos_acct',A2);
+        renderAcctCell();renderAcctPage();
+        showBanner('MegAccount','已退出登录','#8a93a3',false);
+      },false);
+    }
+  }
+  document.getElementById('cellAcct').addEventListener('click',function(){showPage('pgAcct');renderAcctPage();},false);
+  renderAcctCell();
   function renderVm(){
     var V=getJson('skyos_vmem',{on:1});
     var sw=document.getElementById('swVm'),v=document.getElementById('pfVmV');
@@ -2699,6 +2966,53 @@
       ['in','系统已自动优化后台，电量消耗降低 12%。']]}
   };
   var convs=qsAll('conv');
+  var curConv=null;   /* {store:cookie键或null, name, svc} */
+  var REPLY_POOL=['收到！','好呀','哈哈哈','嗯嗯','晚点回你','在忙，等下说','可以呀','知道了','真的吗？','没问题！','好耶','23333'];
+  function convExtra(key){   /* 内置会话的追加消息 */
+    var u=usrConvs();
+    return (u&&u[key]&&u[key].msgs)?u[key].msgs:[];
+  }
+  function paintConv(storeKey,staticMsgs){
+    var ex=storeKey?convExtra(storeKey):[];
+    var h='',i;
+    for(i=0;i<staticMsgs.length;i++)h+='<div class="bub '+staticMsgs[i][0]+'">'+staticMsgs[i][1]+'</div>';
+    for(i=0;i<ex.length;i++)h+='<div class="bub '+ex[i][0]+'">'+esc(ex[i][1])+'</div>';
+    var bb=document.getElementById('convBubbles');
+    bb.innerHTML=h;
+    bb.scrollTop=bb.scrollHeight;
+  }
+  function addMsg(storeKey,dir,text){
+    var u=usrConvs();
+    if(!u[storeKey])u[storeKey]={msgs:[]};
+    u[storeKey].msgs.push([dir,text]);
+    saveUsrConvs(u);
+  }
+  function scheduleReply(){
+    if(!curConv||curConv.svc)return;
+    var key=curConv.store,name=curConv.name;
+    setTimeout(function(){
+      var t=REPLY_POOL[Math.floor(Math.random()*REPLY_POOL.length)];
+      addMsg(key,'in',t);
+      pushNote('信息',name+'：'+t);
+      if(curConv&&curConv.store===key&&document.getElementById('convPage').className.indexOf('show')>=0){
+        paintConv(key,curConv.staticMsgs);
+      }
+      renderMsgDyn();
+    },1400+Math.random()*1600);
+  }
+  document.getElementById('crSend').addEventListener('click',function(){
+    if(!curConv||curConv.svc)return;
+    var inp=document.getElementById('crIn');
+    var body=(inp.value||'').replace(/^\s+|\s+$/g,'');
+    if(!body)return;
+    addMsg(curConv.store,'out',body);
+    inp.value='';
+    paintConv(curConv.store,curConv.staticMsgs);
+    scheduleReply();
+  },false);
+  document.getElementById('crIn').addEventListener('keyup',function(e){
+    if(e.keyCode===13)document.getElementById('crSend').click();
+  },false);
   for(var ci=0;ci<convs.length;ci++){
     (function(row){
       row.addEventListener('click',function(){
@@ -2708,10 +3022,10 @@
         markRead(cid);
         var u=row.querySelector?row.querySelector('.unread'):null;
         if(u)u.style.display='none';
+        curConv={store:'__c_'+cid,name:c.name,svc:cid==='svc',staticMsgs:c.msgs};
         document.getElementById('convName').innerHTML=c.name;
-        var h='';
-        for(var i=0;i<c.msgs.length;i++)h+='<div class="bub '+c.msgs[i][0]+'">'+c.msgs[i][1]+'</div>';
-        document.getElementById('convBubbles').innerHTML=h;
+        document.getElementById('crBar').style.display=cid==='svc'?'none':'';
+        paintConv('__c_'+cid,c.msgs);
         document.getElementById('convPage').className='pgx show';
       },false);
     })(convs[ci]);
@@ -2764,10 +3078,10 @@
   }
   function openUsrConv(key){
     var u=usrConvs(),c=u[key];if(!c)return;
+    curConv={store:key,name:key,svc:false,staticMsgs:[]};
     document.getElementById('convName').innerHTML=key;
-    var h='';
-    for(var i=0;i<c.msgs.length;i++)h+='<div class="bub '+c.msgs[i][0]+'">'+esc(c.msgs[i][1])+'</div>';
-    document.getElementById('convBubbles').innerHTML=h;
+    document.getElementById('crBar').style.display='';
+    paintConv(key,[]);
     document.getElementById('convPage').className='pgx show';
   }
   renderMsgDyn();
@@ -2792,12 +3106,13 @@
     saveUsrConvs(u);
     document.getElementById('newMsgPage').className='pgx';
     renderMsgDyn();
+    curConv={store:to,name:to,svc:false,staticMsgs:[]};
     document.getElementById('convName').innerHTML=to;
-    var h='';
-    for(var i=0;i<u[to].msgs.length;i++)h+='<div class="bub '+u[to].msgs[i][0]+'">'+esc(u[to].msgs[i][1])+'</div>';
-    document.getElementById('convBubbles').innerHTML=h;
+    document.getElementById('crBar').style.display='';
+    paintConv(to,[]);
     document.getElementById('convPage').className='pgx show';
     showBanner('信息','短信已发送至 '+to,'#3478f6',false);
+    scheduleReply();
   },false);
 
   /* ===== 通知数据 ===== */
@@ -3098,6 +3413,61 @@
     updateHomebar();
   }
   renderStore();
+
+  /* ===== 计算器 App ===== */
+  (function(){
+    var KEYS=[['AC','fn'],['±','fn'],['%','fn'],['÷','op'],
+      ['7'],['8'],['9'],['×','op'],
+      ['4'],['5'],['6'],['−','op'],
+      ['1'],['2'],['3'],['+','op'],
+      ['0'],['.'],['⌫','fn'],['=','op']];
+    var g=document.getElementById('cGrid'),scr=document.getElementById('cScr');
+    var cur='0',prev=null,op=null,fresh=true;
+    function fmt(v){
+      var x=parseFloat(v);
+      if(!isFinite(x))return '错误';
+      var str=(''+x);
+      if(str.length>9)str=x.toPrecision(8).replace(/\.?0+$/,'');
+      return str;
+    }
+    function show(){scr.innerHTML=fmt(cur);}
+    function apply(){
+      if(prev===null||op===null||fresh)return;
+      var a=parseFloat(prev),b=parseFloat(cur),r=b;
+      if(op==='+')r=a+b;
+      else if(op==='−')r=a-b;
+      else if(op==='×')r=a*b;
+      else if(op==='÷')r=b===0?NaN:a/b;
+      cur=(''+r);prev=null;op=null;fresh=true;show();
+    }
+    function press(k){
+      if(k>='0'&&k<='9'){
+        if(fresh){cur=k;fresh=false;}
+        else if(cur.replace('-','').replace('.','').length<9)cur=(cur==='0'?k:cur+k);
+      }else if(k==='.'){
+        if(fresh){cur='0.';fresh=false;}
+        else if(cur.indexOf('.')<0)cur+='.';
+      }else if(k==='AC'){cur='0';prev=null;op=null;fresh=true;}
+      else if(k==='±'){cur=cur.charAt(0)==='-'?cur.slice(1):(cur!=='0'?'-'+cur:cur);}
+      else if(k==='%'){cur=(''+(parseFloat(cur)/100));fresh=true;}
+      else if(k==='⌫'){cur=(cur.length>1?cur.slice(0,-1):'0');if(cur==='-')cur='0';}
+      else if(k==='='){apply();}
+      else{ /* op */
+        if(!fresh&&prev!==null&&op!==null)apply();
+        prev=cur;op=k;fresh=true;
+      }
+      show();
+    }
+    var h='';
+    for(var i=0;i<KEYS.length;i++){
+      h+='<div class="cbt'+(KEYS[i][1]?' '+KEYS[i][1]:'')+'" data-k="'+KEYS[i][0]+'"><i>'+KEYS[i][0]+'</i></div>';
+    }
+    g.innerHTML=h;
+    g.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==g){if(t.getAttribute&&t.getAttribute('data-k')){press(t.getAttribute('data-k'));return;}t=t.parentNode;}
+    },false);
+  })();
 
   /* ===== 浏览器 App ===== */
   (function(){
